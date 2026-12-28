@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>United by Rail</title>
-<meta name="claude:search" content="An interactive map of United by Rail, an imagined single passenger rail network for all of Europe. Trains move live to a full timetable. You browse lines, see departure boards, plan trips with exact times between about 380 stations, look up any of 50 countries, and see the network grow from 2030 to 2050. White land on a strong blue sea with coloured line bundles, like a poster transit map.">
+<meta name="claude:search" content="A trip planner and map for United by Rail, an imagined single passenger rail network for all of Europe. Type two places to get trains with exact times, or tap a station on the quiet blue and white map for its next departures. Lines, countries, moving trains and the years 2030 to 2050 are one tap away.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Sans+Condensed:wght@500;600&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -9,16 +9,16 @@
 <main>
 <section id="mapbox">
  <canvas id="map" tabindex="0" role="application" aria-label="Map of the network. Drag to move, scroll or pinch to zoom, arrow keys and plus or minus also work."></canvas>
- <div id="layers" role="group" aria-label="Lines shown on the map"></div>
- <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" aria-label="Show all of Europe"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
- <div id="dock"><div id="now"><div><b id="clock">00:00</b><span> in Brussels</span><small id="count"></small></div><div id="speed" role="group" aria-label="Clock speed"><button data-rate="1">Now</button><button data-rate="60">Fast</button><button data-rate="600">Faster</button></div></div><label for="year">Network in <output id="yout">2050</output></label><input id="year" type="range" min="2030" max="2050" step="5" value="2050"><div id="ticks"><span>2030</span><span>2035</span><span>2040</span><span>2045</span><span>2050</span></div></div>
+ <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+ <button id="more" aria-expanded="false" aria-controls="sheet">Layers</button>
+ <div id="sheet" hidden><h2>Show on the map</h2><div id="layers"></div>
+  <div id="now"><div><b id="clock">00:00</b> in Brussels<small id="count"></small></div><div id="speed" role="group" aria-label="Clock speed"><button data-rate="1">Now</button><button data-rate="60">Fast</button><button data-rate="600">Faster</button></div></div>
+  <label for="year">Network in <output id="yout">2050</output></label><input id="year" type="range" min="2030" max="2050" step="5" value="2050"><button class="text" id="zall">Show all of Europe</button></div>
  <div id="key" hidden></div>
 </section>
 <aside>
- <header><svg viewBox="0 0 64 40" width="58" height="36" aria-hidden="true"><path d="M2 5h12c11 0 11 15 22 15h26" stroke="#ffd23c"/><path d="M2 20h60" stroke="#fff"/><path d="M2 35h12c11 0 11-15 22-15" stroke="#ff5a6e"/></svg>
- <div><h1>United by Rail</h1><p>One railway for all of Europe</p></div></header>
- <nav role="tablist"><button role="tab" id="t-needs" data-t="needs">Why Europe</button><button role="tab" id="t-lines" data-t="lines">Lines</button><button role="tab" id="t-trip" data-t="trip">Trip</button><button role="tab" id="t-countries" data-t="countries">Countries</button></nav>
- <div id="panel" role="tabpanel" tabindex="-1"></div>
+ <header><button id="brand"><svg viewBox="0 0 64 40" width="42" height="26" aria-hidden="true"><path d="M2 5h12c11 0 11 15 22 15"/><path d="M2 20h60"/><path d="M2 35h12c11 0 11-15 22-15"/></svg><h1>United by Rail</h1></button></header>
+ <div id="panel" tabindex="-1"></div>
 </aside>
 </main>
 <datalist id="stations"></datalist>
