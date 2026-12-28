@@ -1,1 +1,1 @@
-{"private":true,"type":"module","scripts":{"build":"python3 geo.py && node build.mjs","times":"node times.mjs"},"dependencies":{"d3-geo":"^3.1.1","topojson-client":"^3.1.0"}}
+{"private":true,"type":"module","scripts":{"build":"python3 geo.py && node build.mjs","times":"node times.mjs","local":"python3 depth.py && node local-times.mjs"},"dependencies":{"d3-geo":"^3.1.1","topojson-client":"^3.1.0"}}

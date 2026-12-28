@@ -2,3 +2,4 @@ node_modules/
 source/geo/
 source/raw.json
 source/package-lock.json
+__pycache__

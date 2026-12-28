@@ -6,7 +6,7 @@ function makeTimetable(T,L,open,runMin){
  // arrival and departure at every stop, counted from the first
  const profile=(l,a=0,b=l.s.length-1)=>{const arr=[0],dep=[0];for(let j=a+1;j<=b;j++){const t=dep.at(-1)+Math.max(4,Math.round(runMin(l,l.e[j-1])));arr.push(t);dep.push(j===b?t:t+dwell(l,j))}return{arr,dep}};
  const flip=p=>{const z=p.arr.at(-1);return{arr:[...p.dep].reverse().map(x=>z-x),dep:[...p.arr].reverse().map(x=>z-x)}};
- const hourly=l=>'XIB'.includes(l.k);
+ const hourly=l=>'XIBR'.includes(l.k);
  const ferryTimes=d=>d<=150?[6,8,10,12,14,16,18,20,22]:d<=420?[7,13,19]:d<=1000?[9,21]:[19];
  function build(year,off,offsets){
   const routes=[],at=T.map(()=>[]);
@@ -16,7 +16,7 @@ function makeTimetable(T,L,open,runMin){
      let st=l.s.slice(a,b+1),arr=p.arr.slice(a,b+1).map(x=>x+o),dep=p.dep.slice(a,b+1).map(x=>x+o);
      if(d<0){st.reverse();const A=dep.map(x=>-x).reverse();dep=arr.map(x=>-x).reverse();arr=A}
      const lo=st.map(s=>off(T[s])),trips=[];
-     for(let h=0;h<24;h++){const A=arr.map(x=>x+h*60),D=dep.map(x=>x+h*60);let s0=null,sd=0;
+     for(let h=0;h<1440;h+=l.h||60){const A=arr.map(x=>x+h),D=dep.map(x=>x+h);let s0=null,sd=0;
       for(let i=0;i<st.length;i++){const ld=D[i]+lo[i]-300,day=Math.floor(ld/DAY);const ok=i<st.length-1&&A[i+1]+lo[i+1]<=day*DAY+1500&&(s0===null||day===sd);
        if(ok&&s0===null){s0=i;sd=day}else if(!ok&&s0!==null){trips.push({a:s0,b:i,arr:A,dep:D});s0=null;i--}}}
      add(l,d,st,trips)}}
