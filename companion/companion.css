@@ -1,0 +1,6 @@
+#stage{position:absolute;inset:0;overflow:auto;background:var(--sea);display:grid;place-items:center;padding:24px;z-index:3}#stage svg{aspect-ratio:600/850;height:100%;max-width:100%;min-height:0;box-shadow:0 6px 30px #0003}
+.home input{min-height:52px;font-size:18px}
+.know{list-style:none;padding:0;margin:0 0 14px}.know li{padding:9px 0;border-bottom:1px solid var(--rule)}.know b{font-weight:600}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin:8px 0 16px}.stamps div{border:2px dashed var(--field);border-radius:10px;padding:8px 4px;text-align:center;font-size:12.5px;line-height:1.2;color:var(--soft);min-height:62px;display:grid;align-content:center;overflow-wrap:anywhere;hyphens:auto}.stamps b{display:block;font-size:19px}.stamps .on{border:2px solid var(--hot);color:var(--hot);transform:rotate(-3deg)}.stamps .on:nth-child(3n){transform:rotate(4deg);border-color:var(--link);color:var(--link)}
+.pick{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;width:100%}.board td:first-child{font-weight:600;font-size:18px;white-space:nowrap}
+.card{border:1.5px solid var(--field);border-radius:10px;padding:14px;margin:0 0 12px}.card h3{margin:0 0 4px}.card .act{width:100%;margin-top:8px}

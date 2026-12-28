@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Rail Builder: Europe</title>
+<meta name="claude:search" content="Rail Builder is a drawing tool for making your own rail network on a map of Europe. Pick a kind of train and tap towns to draw a line; it follows real tracks and works out length, time, cost and passengers. Plan trips on your network, save it, or try a budget challenge in one region.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Sans+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="../suite/suite.css"><link rel="stylesheet" href="builder.css">
+</head><body class="app">
+<main>
+<section id="mapbox"><canvas id="map" class="map" tabindex="0" role="application" aria-label="Map of Europe. Tap towns to draw a line."></canvas></section>
+<aside><header></header><nav id="tabs" aria-label="Rail Builder"><button data-a="tab:draw">Draw</button><button data-a="tab:lines">Lines</button><button data-a="tab:trip">Trip</button><button data-a="tab:save">Saved</button></nav><div id="panel" tabindex="-1"></div></aside>
+</main>
+<script src="../map/land.js"></script><script src="../map/data.js"></script><script src="../map/times.js"></script><script src="../map/timetable.js"></script>
+<script src="../suite/towns.js"></script><script src="../suite/core.js"></script>
+<script src="model.js"></script><script src="builder.js"></script>
+</body></html>

@@ -90,7 +90,7 @@ function createMap(cv,opt={}){
  function draw(){raf=0;if(!W)return;const k=v.k,o=M.o;cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=C.sea;cx.fillRect(0,0,W,H);
   cx.setTransform(dpr*k,0,0,dpr*k,dpr*(W/2-v.x*k),dpr*(H/2-v.y*k));cx.lineJoin=cx.lineCap='round';
   cx.fillStyle=C.other;cx.fill(land.o);
-  for(const c in land.c){const f=o.fills&&o.fills[c==='NI'?'GB':c];cx.fillStyle=f?css(f):C.land;cx.fill(land.c[c])}
+  for(const c in land.c){const f=o.fills&&(o.fills[c]??o.fills[c==='NI'?'GB':c]);cx.fillStyle=f?css(f):C.land;cx.fill(land.c[c])}
   cx.strokeStyle=C.border;cx.lineWidth=1/k;for(const c in land.c)cx.stroke(land.c[c]);cx.fillStyle=C.sea;cx.fill(land.k);
   if(o.lines){cx.strokeStyle=C.line;cx.globalAlpha=o.faint?.28:.8;for(const kd of o.lines){cx.lineWidth=(kd==='X'?(o.faint?1.3:2):1)/k;cx.setLineDash(kd==='F'?[5/k,4/k]:[]);if(kd!=='X'&&k<.13&&!o.faint)cx.globalAlpha=.35;cx.beginPath();const seen=new Set();for(const l of L)if(l.k===kd)for(const e of l.e)if(!seen.has(e.i)){seen.add(e.i);edge(e)}cx.stroke();cx.globalAlpha=o.faint?.28:.8}cx.setLineDash([]);cx.globalAlpha=1}
   for(const p of o.paths){cx.strokeStyle=css(p.c||'hot');cx.lineWidth=(p.w||4.5)/k;cx.globalAlpha=p.a||1;cx.setLineDash(p.dash?p.dash.map(d=>d/k):[]);cx.beginPath();if(p.xy)p.xy.forEach((q,i)=>i?cx.lineTo(...q):cx.moveTo(...q));else M.trace(p.seq);cx.stroke()}cx.setLineDash([]);cx.globalAlpha=1;
