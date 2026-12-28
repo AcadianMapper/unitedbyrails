@@ -1,0 +1,101 @@
+intro: Fast trains follow the Danube, and slower ones climb into the Alps. The valleys in between get a train every hour.
+fact: The line over the Semmering opened in 1854. It was the first main railway built across high mountains.
+fact: The Koralm Tunnel, opened in December 2025, is 33 km long and puts Graz and Klagenfurt under an hour apart.
+fact: The little line to Mariazell has run on electricity since 1911.
+trip: Over the Semmering|Vienna|Mürzzuschlag|Stone viaducts and tight curves on the oldest mountain railway of its kind.
+trip: The salt lakes|Gmunden|Hallstatt|Three lakes, old salt towns, and a boat across to the village at the end.
+trip: Across the Arlberg|Innsbruck|Bludenz|Up a long valley, under the pass, and down the other side.
+trip: To Mariazell|St. Pölten|Mariazell|A narrow line that winds up through forest to a pilgrim town.
+name: Wiener Neustadt = Wiener Neustadt Hbf||3
+name: Semmering = Semmering Bahnhof||4
+name: Bruck an der Mur = Bruck/Mur||4
+name: Leoben = Leoben Hbf||3
+name: Kitzbühel = Kitzbühel||3
+name: Mayrhofen = Mayrhofen im Zillertal||4
+name: Landeck = Landeck-Zams||4
+name: St. Anton = St. Anton am Arlberg||4
+name: Hallstatt = Hallstatt Bahnhof||4
+name: Stainach = Stainach-Irdning||4
+name: Spittal = Spittal-Millstättersee||4
+name: Mallnitz = Mallnitz-Obervellach||4
+name: Lienz = Lienz in Osttirol||4
+name: Steyr = Steyr||3
+name: Wels = Wels Hbf||3
+name: St. Pölten = St. Pölten Hbf||3
+name: Krems = Krems an der Donau||3
+name: Braunau = Braunau/Inn||4
+name: Mariazell = Mariazell Bahnhof||4
+name: Amstetten = Amstetten NÖ||4
+name: Gmünd = Gmünd NÖ||4
+name: Eisenstadt = Eisenstadt||3
+name: Leibnitz = Leibnitz Bahnhof||4
+name: Seefeld = Seefeld in Tirol||4
+name: Reutte = Reutte in Tirol||4
+name: Ehrwald = Ehrwald Zugspitzbahn||4
+name: Tamsweg = Tamsweg Bahnhof||4
+name: Murau = Murau Bahnhof||4
+name: Krimml = Krimml Bahnhof||4
+name: Mittersill = Mittersill Bahnhof||4
+name: Waidhofen = Waidhofen/Ybbs Bahnhof||4
+name: Freistadt = Freistadt Bahnhof||4
+name: St. Veit = St. Veit/Glan||4
+name: Schwarzach = Schwarzach-St. Veit||4
+name: Fehring = Fehring Bahnhof||4
+name: Fürstenfeld = Fürstenfeld Bahnhof||4
+name: Hartberg = Hartberg Bahnhof||4
+name: Deutschlandsberg = Deutschlandsberg Bahnhof||4
+name: Köflach = Köflach Bahnhof||4
+name: Tulln = Tulln/Donau Bahnhof||4
+name: Laa = Laa/Thaya||4
+name: Mistelbach = Mistelbach/Zaya Bahnhof||4
+name: Ried = Ried im Innkreis||4
+name: Puchberg = Puchberg am Schneeberg||4
+name: Imst = Imst-Pitztal||4
+name: Hieflau = Hieflau Bahnhof||4
+name: Baden = Baden bei Wien Bahnhof||4
+name: San Candido = San Candido/Innichen@IT|Innichen|4
+name: Garmisch = Garmisch-Partenkirchen@DE||4
+name: Passau = Passau Hbf@DE||4
+name: Sopron = Sopron@HU||4
+name: Znojmo = Znojmo@CZ||4
+name: České Budějovice = České Budějovice@CZ||4
+name: Szentgotthárd = Szentgotthárd@HU||4
+# Line: name|kind (fast 30 min, main, local, mountain)|stations, with places the track passes in brackets
+line: Western|fast|Vienna,St. Pölten,Amstetten,Linz,Wels,Attnang-Puchheim,Salzburg
+line: Vienna Woods|fast|Vienna,Baden,Wiener Neustadt
+line: Old Semmering|local|Vienna,Wiener Neustadt,(Payerbach-Reichenau Bahnhof),Semmering,Mürzzuschlag,Bruck an der Mur
+line: Mur|main|Graz,Bruck an der Mur,Leoben,Judenburg,Unzmarkt,Friesach,St. Veit,Klagenfurt,Villach
+line: Arlberg|main|Innsbruck,Ötztal,Imst,Landeck,St. Anton,Bludenz,Feldkirch,Dornbirn,Bregenz
+line: Lower Inn|fast|Innsbruck,Jenbach,Wörgl,Kufstein
+line: Kitzbühel Alps|main|Wörgl,Kitzbühel,Saalfelden,Zell am See,Schwarzach,Bischofshofen,Salzburg
+line: Gastein|main|Salzburg,Hallein,Bischofshofen,Schwarzach,Bad Gastein,Mallnitz,Spittal,Villach
+line: Enns|main|Bischofshofen,Radstadt,Schladming,Stainach,Selzthal,Leoben
+line: Salt Lakes|local|Attnang-Puchheim,Gmunden,(Ebensee Bahnhof),Bad Ischl,Hallstatt,Bad Aussee,Stainach
+line: Pyhrn|main|Linz,(Kirchdorf/Krems),(Windischgarsten),Selzthal
+line: Gesäuse|local|Selzthal,(Admont Bahnhof),Hieflau,(Weyer/Enns Bahnhof),Steyr,Linz
+line: Ybbs|local|Amstetten,Waidhofen,(Weyer/Enns Bahnhof),Hieflau
+line: Drau|main|Villach,Spittal,Lienz,San Candido
+line: Gail|local|Villach,Hermagor
+line: Lavant|local|Klagenfurt,(Bleiburg Bahnhof),Wolfsberg
+line: Mariazell|mountain|St. Pölten,(Kirchberg/Pielach Bahnhof),(Laubenbachmühle Bahnhof),Mariazell
+line: Wachau|local|St. Pölten,Melk,(Spitz/Donau Bahnhof),Krems
+line: Danube Gardens|local|Vienna,Tulln,Krems,St. Pölten
+line: Waldviertel|main|Vienna,Tulln,(Eggenburg Bahnhof),Gmünd,České Budějovice
+line: Weinviertel|local|Vienna,Mistelbach,Laa
+line: Thaya|local|Vienna,(Hollabrunn),Retz,Znojmo
+line: Lake Neusiedl|main|Vienna,Neusiedl am See,Eisenstadt,Sopron,Wiener Neustadt
+line: Schneeberg|mountain|Wiener Neustadt,Puchberg
+line: Wechsel|local|Wiener Neustadt,(Aspang Markt Bahnhof),Hartberg,Fürstenfeld,Fehring
+line: Raab|local|Graz,(Gleisdorf Bahnhof),Fehring,Szentgotthárd
+line: Lower Mur|main|Graz,Leibnitz,Maribor
+line: Schilcher|local|Graz,(Lieboch Bahnhof),(Wettmannstätten Bahnhof),Deutschlandsberg
+line: Lipizzaner|local|Graz,(Lieboch Bahnhof),(Voitsberg Bahnhof),Köflach
+line: Murtal|mountain|Unzmarkt,(Teufenbach/Mur Bahnhof),(Frojach-Katschtal Bahnhof),Murau,(Stadl/Mur Bahnhof),(Ramingstein-Thomatal Bahnhof),Tamsweg
+line: Pinzgau|mountain|Zell am See,(Piesendorf Bahnhof),(Niedernsill Bahnhof),(Uttendorf-Stubachtal Bahnhof),Mittersill,(Bramberg am Wildkogel Bahnhof),(Neukirchen am Großvenediger Bahnhof),Krimml
+line: Ziller|mountain|Jenbach,(Zell am Ziller),Mayrhofen
+line: Karwendel|mountain|Innsbruck,Seefeld,(Mittenwald@DE),Garmisch
+line: Ausserfern|mountain|Garmisch,Ehrwald,Reutte
+line: Montafon|local|Bludenz,Schruns
+line: Mühlviertel|local|Linz,Freistadt,České Budějovice
+line: Innviertel|local|Wels,Ried,Schärding,Passau
+line: Mattig|local|Ried,Braunau,Salzburg

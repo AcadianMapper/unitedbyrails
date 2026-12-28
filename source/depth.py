@@ -65,6 +65,6 @@ for f in sorted(glob.glob('countries/*.txt')):
         for n in t[1:3]: assert n in ids or n in nat,n
     out[c]=pk;print(c,len(pk['st']),'stations',len(pk['ln']),'lines')
 js='// Towns and local lines for each country, built by source/depth.py. Loading this after data.js and times.js adds them to the network.\n// Station numbers from 10000 are the country\'s own.\nconst DEPTH={\n'+',\n'.join(json.dumps(c)+':'+json.dumps(p,ensure_ascii=False,separators=(',',':')) for c,p in out.items())+'\n};\n'
-js+='''for(const c in DEPTH){const p=DEPTH[c],b=ST.length,z=i=>i<10000?i:i-10000+b;ST.push(...p.st);TR.push(...p.tr.map(e=>({...e,a:z(e.a),b:z(e.b)})));LN.push(...p.ln.map(l=>({...l,s:l.s.map(z)})));OFFSETS.push(...p.off)}
+js+='''for(const c in DEPTH){const p=DEPTH[c],own=p.st.map(s=>{const i=ST.findIndex(t=>t[0]===s[0]&&t[2]===s[2]);return i<0?ST.push(s)-1:i}),z=i=>i<10000?i:own[i-10000];TR.push(...p.tr.map(e=>({...e,a:z(e.a),b:z(e.b)})));LN.push(...p.ln.map(l=>({...l,s:l.s.map(z)})));OFFSETS.push(...p.off)}
 '''
 open('../map/depth.js','w').write(js)
