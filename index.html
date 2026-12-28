@@ -1,4 +1,39 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>United by Rail</title><meta http-equiv="refresh" content="0;url=map/"></head>
-<body><p><a href="map/">Open the United by Rail map</a></p></body></html>
+<html lang="en"><head><meta charset="utf-8">
+<title>United by Rail</title>
+<meta name="claude:search" content="United by Rail is an imagined train network joining 50 European countries. From here you can open the map, plan trips, play games, read about each country and line, or draw a network of your own.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Sans+Condensed:wght@500;600&display=swap">
+<link rel="stylesheet" href="suite/suite.css">
+<style>
+#home h2{font-size:34px;line-height:1.08;margin:18px 0 10px}#home p{font-size:18px;margin-bottom:20px}
+#home a.row{text-decoration:none;color:inherit;min-height:66px}#home a.row b{font-size:18px;color:var(--link)}#home a.main{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-bottom:18px}
+#home .fine{font-size:14px;color:var(--soft);margin:22px 0 0}
+</style>
+</head><body class="app">
+<main>
+<section id="mapbox"><canvas id="map" class="map" tabindex="0" role="img" aria-label="Map of the Express lines joining Europe’s cities"></canvas></section>
+<aside><header></header><div id="panel"><div id="home">
+<h2>One train network for all of Europe</h2>
+<p>50 countries, joined by train.</p>
+<a class="act main wide" href="map/index.html">Open the map</a>
+<nav aria-label="More to do">
+<a class="row" href="companion/index.html"><span class="g"><b>Companion</b><small>Plan a trip and take it with you</small></span></a>
+<a class="row" href="rush/index.html"><span class="g"><b>Rail Rush</b><small>Games played on the network</small></span></a>
+<a class="row" href="wiki/index.html"><span class="g"><b>Wiki</b><small>Every country, line and station</small></span></a>
+<a class="row" href="builder/index.html"><span class="g"><b>Rail Builder</b><small>Draw a network of your own</small></span></a>
+</nav>
+<p class="fine">An imagined network, drawn over real places and real tracks. You cannot buy a ticket for it.</p>
+</div></div></aside>
+</main>
+<script src="map/land.js"></script><script src="map/data.js"></script><script src="map/times.js"></script><script src="map/timetable.js"></script>
+<script src="suite/towns.js"></script><script src="suite/core.js"></script>
+<script>
+UBR.header('United by Rail','Home');
+document.querySelectorAll('#menu a').forEach(a=>a.setAttribute('href',a.getAttribute('href').replace('../','')));
+UBR.$('brand').onclick=()=>scrollTo(0,0);
+const M=UBR.createMap(UBR.$('map'),{});
+M.set({lines:'X',faint:false});M.home();
+document.addEventListener('names',()=>M.paint());
+</script>
+</body></html>
