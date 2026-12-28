@@ -5,7 +5,7 @@ One imagined passenger railway for all of Europe: 50 countries, 382 stations and
 | Folder | What it is |
 |---|---|
 | [`map/`](map/) | The network map: lines, trip planner, countries, and views of what Europe needs |
-| [`country/`](country/) | One country at a time. Switzerland has its towns and local lines, and more will follow |
+| [`country/`](country/) | One country at a time. Switzerland and Austria have their towns and local lines, and more will follow |
 | [`source/`](source/) | The lists of stations and lines, and the scripts that turn them into the map's data |
 
 ## Putting it online
