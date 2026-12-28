@@ -6,6 +6,10 @@ One imagined passenger railway for all of Europe: 50 countries, 382 stations and
 |---|---|
 | [`map/`](map/) | The network map: lines, trip planner, countries, and views of what Europe needs |
 | [`country/`](country/) | One country at a time. Switzerland, Austria and Italy have their towns and local lines, and more will follow |
+| [`companion/`](companion/) | Rail Companion: trips, live trains, departures, passport, tickets, station words, posters and a small tycoon game |
+| [`rush/`](rush/) | Rail Rush: travel games, daily puzzles, Case File and the Lisbon to Istanbul journey |
+| [`wiki/`](wiki/) | The Wiki: an article for every country, line and station |
+| [`builder/`](builder/) | Rail Builder: draw your own network, or try the budget challenge |
 | [`suite/`](suite/) | The look and the bar shared by every page, and the home page's script |
 | [`source/`](source/) | The lists of stations and lines, and the scripts that turn them into the map's data |
 
