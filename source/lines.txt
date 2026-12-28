@@ -4,7 +4,7 @@ X3|Seine|2035|London,Lille,Paris,Lyon,Chambéry,Turin,Milan,Bologna,Florence,Rom
 X4|Rhône|2030|Amsterdam,Rotterdam,Antwerp,Brussels,Lille,Lyon,Avignon,Marseille,Nice
 X5|Ebro|2030|Paris,Lyon,Montpellier,Perpignan,Girona,Barcelona,Zaragoza,Madrid,Córdoba,Seville
 X6|Tagus|2035|Brussels,Lille,Paris,Bordeaux,Bayonne,San Sebastián,Vitoria,Valladolid,Madrid,Badajoz,Évora,Lisbon
-X7|Minho|2035|Lisbon,Coimbra,Porto,Braga,Vigo,Santiago,A Coruña
+X7|Vättern|2035|Stockholm,Linköping,Jönköping,Malmö,Copenhagen,Lübeck,Hamburg,Hanover,Kassel,Frankfurt
 X8|Danube|2030|Paris,Strasbourg,Karlsruhe,Stuttgart,Ulm,Munich,Salzburg,Linz,Vienna,Bratislava,Győr,Budapest,Szeged,Timișoara,Craiova,Bucharest,Constanța
 X9|Elbe|2030|Copenhagen,Lübeck,Hamburg,Berlin,Dresden,Prague,Brno,Vienna,Graz,Klagenfurt,Udine,Venice
 X10|Baltic|2035|Berlin,Poznań,Łódź,Warsaw,Białystok,Kaunas,Riga,Pärnu,Tallinn,Helsinki
@@ -13,28 +13,6 @@ X12|Dnipro|2035|Berlin,Wrocław,Katowice,Kraków,Rzeszów,Lviv,Vinnytsia,Kyiv,Kh
 X13|Adige|2030|Hamburg,Berlin,Leipzig,Erfurt,Nuremberg,Munich,Innsbruck,Bolzano,Verona,Bologna,Florence,Rome,Naples,Salerno,Reggio Calabria,Messina,Catania
 X14|Sava|2035|Turin,Milan,Verona,Venice,Trieste,Ljubljana,Zagreb,Belgrade,Niš,Skopje,Thessaloniki,Larissa,Athens
 X15|Maritsa|2035|Vienna,Bratislava,Győr,Budapest,Novi Sad,Belgrade,Niš,Sofia,Plovdiv,Edirne,Istanbul,Eskişehir,Ankara
-X16|Struma|2035|Bucharest,Ruse,Sofia,Thessaloniki,Larissa,Athens
-X17|Adriatic|2045|Trieste,Rijeka,Zadar,Split,Dubrovnik,Podgorica,Shkodër,Tirana,Ioannina,Patras,Athens
-X18|Bosna|2040|Vienna,Graz,Maribor,Zagreb,Banja Luka,Sarajevo,Novi Pazar,Pristina,Skopje,Thessaloniki
-X19|Kattegat|2035|Oslo,Gothenburg,Helsingborg,Malmö,Copenhagen,Lübeck,Hamburg,Bremen,Osnabrück,Münster,Düsseldorf,Cologne,Brussels,Paris
-X20|Vättern|2035|Stockholm,Linköping,Jönköping,Malmö,Copenhagen,Lübeck,Hamburg,Hanover,Kassel,Frankfurt
-X21|Mälaren|2035|Oslo,Karlstad,Örebro,Stockholm
-X22|Torne|2040|Stockholm,Sundsvall,Umeå,Luleå,Tornio,Oulu,Tampere,Helsinki
-X23|Vistula|2035|Gdańsk,Warsaw,Katowice,Ostrava,Brno,Bratislava,Győr,Budapest
-X24|Vltava|2040|Frankfurt,Nuremberg,Plzeň,Prague,Wrocław,Łódź,Warsaw
-X25|Liffey|2050|Cork,Dublin,Holyhead,Liverpool,Manchester,Birmingham,London,Lille,Paris
-X26|Garonne|2040|Bordeaux,Toulouse,Montpellier,Avignon,Marseille,Nice,Monaco,Genoa,Milan
-X27|Turia|2035|Barcelona,Valencia,Alicante,Murcia,Almería,Granada,Málaga,Algeciras,Tangier
-X28|Prut|2040|Kraków,Rzeszów,Lviv,Chernivtsi,Suceava,Iași,Chișinău,Odesa
-X29|Aare|2035|Lyon,Geneva,Lausanne,Bern,Zurich,St. Gallen,Bregenz,Munich,Regensburg,Plzeň,Prague
-X30|Moselle|2035|Amsterdam,Rotterdam,Antwerp,Brussels,Namur,Luxembourg,Metz,Strasbourg,Mulhouse,Basel,Bern,Brig,Milan,Genoa
-X31|Loire|2030|Nantes,Le Mans,Paris,Reims,Metz,Saarbrücken,Mannheim,Frankfurt,Erfurt,Leipzig,Berlin
-X32|Tiber|2035|Rome,Naples,Foggia,Bari,Brindisi,Lecce
-X33|Kızılırmak|2040|Istanbul,Eskişehir,Ankara,Sivas,Erzurum,Kars,Tbilisi,Gəncə,Baku
-X34|Neris|2050|Warsaw,Brest,Minsk,Smolensk,Moscow,Nizhny Novgorod
-X35|Neva|2050|Helsinki,Kouvola,St Petersburg,Moscow
-X36|Lagan|2035|Belfast,Dublin,Limerick
-X37|Transylvania|2040|Budapest,Oradea,Cluj-Napoca,Sibiu,Brașov,Bucharest,Varna,Burgas,Istanbul
 R1|Scottish Highlands|2030|Glasgow,Edinburgh,Aberdeen,Inverness
 R2|Severn|2030|London,Bristol,Cardiff
 R3|Pennine|2035|Liverpool,Manchester,Leeds,York,Newcastle
@@ -121,6 +99,52 @@ R83|Kiel|2030|Hamburg,Kiel
 R84|Balaton|2030|Budapest,Zagreb,Rijeka
 R85|Lyngen|2045|Narvik,Tromsø
 R86|Wadden|2030|Esbjerg,Odense,Copenhagen
+R87|Minho|2035|Lisbon,Coimbra,Porto,Braga,Vigo,Santiago,A Coruña
+R88|Struma|2035|Bucharest,Ruse,Sofia,Thessaloniki,Larissa,Athens
+R89|Adriatic|2045|Trieste,Rijeka,Zadar,Split,Dubrovnik,Podgorica,Shkodër,Tirana,Ioannina,Patras,Athens
+R90|Bosna|2040|Vienna,Graz,Maribor,Zagreb,Banja Luka,Sarajevo,Novi Pazar,Pristina,Skopje,Thessaloniki
+R91|Kattegat|2035|Oslo,Gothenburg,Helsingborg,Malmö,Copenhagen,Lübeck,Hamburg,Bremen,Osnabrück,Münster,Düsseldorf,Cologne,Brussels,Paris
+R92|Mälaren|2035|Oslo,Karlstad,Örebro,Stockholm
+R93|Torne|2040|Stockholm,Sundsvall,Umeå,Luleå,Tornio,Oulu,Tampere,Helsinki
+R94|Vistula|2035|Gdańsk,Warsaw,Katowice,Ostrava,Brno,Bratislava,Győr,Budapest
+R95|Vltava|2040|Frankfurt,Nuremberg,Plzeň,Prague,Wrocław,Łódź,Warsaw
+R96|Liffey|2050|Cork,Dublin,Holyhead,Liverpool,Manchester,Birmingham,London,Lille,Paris
+R97|Garonne|2040|Bordeaux,Toulouse,Montpellier,Avignon,Marseille,Nice,Monaco,Genoa,Milan
+R98|Turia|2035|Barcelona,Valencia,Alicante,Murcia,Almería,Granada,Málaga,Algeciras,Tangier
+R99|Prut|2040|Kraków,Rzeszów,Lviv,Chernivtsi,Suceava,Iași,Chișinău,Odesa
+R100|Aare|2035|Lyon,Geneva,Lausanne,Bern,Zurich,St. Gallen,Bregenz,Munich,Regensburg,Plzeň,Prague
+R101|Moselle|2035|Amsterdam,Rotterdam,Antwerp,Brussels,Namur,Luxembourg,Metz,Strasbourg,Mulhouse,Basel,Bern,Brig,Milan,Genoa
+R102|Loire|2030|Nantes,Le Mans,Paris,Reims,Metz,Saarbrücken,Mannheim,Frankfurt,Erfurt,Leipzig,Berlin
+R103|Tiber|2035|Rome,Naples,Foggia,Bari,Brindisi,Lecce
+R104|Kızılırmak|2040|Istanbul,Eskişehir,Ankara,Sivas,Erzurum,Kars,Tbilisi,Gəncə,Baku
+R105|Neris|2050|Warsaw,Brest,Minsk,Smolensk,Moscow,Nizhny Novgorod
+R106|Neva|2050|Helsinki,Kouvola,St Petersburg,Moscow
+R107|Lagan|2035|Belfast,Dublin,Limerick
+R108|Transylvania|2040|Budapest,Oradea,Cluj-Napoca,Sibiu,Brașov,Bucharest,Varna,Burgas,Istanbul
+N1|Aurora|2035|Hamburg,Malmö,Stockholm,Sundsvall,Umeå,Luleå,Kiruna,Narvik
+N2|Orion|2030|London,Lille,Lyon,Avignon,Barcelona
+N3|Lyra|2030|Paris,Frankfurt,Leipzig,Berlin,Warsaw
+N4|Vega|2030|Amsterdam,Cologne,Munich,Innsbruck,Verona,Rome
+N5|Cassiopeia|2030|Brussels,Cologne,Berlin,Prague,Vienna
+N6|Andromeda|2035|Paris,Munich,Vienna,Budapest,Bucharest
+N7|Perseus|2035|Vienna,Budapest,Belgrade,Sofia,Istanbul
+N8|Pegasus|2035|Munich,Ljubljana,Zagreb,Belgrade,Skopje,Thessaloniki,Athens
+N9|Cygnus|2035|Paris,Bordeaux,Madrid,Lisbon
+N10|Aquila|2030|Zurich,Milan,Rome,Naples,Palermo
+N11|Draco|2035|Berlin,Warsaw,Vilnius,Riga,Tallinn
+N12|Ursa|2035|Warsaw,Lviv,Kyiv,Odesa
+N13|Corona|2030|Zurich,Lyon,Barcelona,Zaragoza,Madrid,Málaga
+N14|Hydra|2035|Kraków,Budapest,Zagreb,Split
+N15|Phoenix|2045|Berlin,Prague,Bratislava,Budapest,Sarajevo,Dubrovnik,Podgorica,Tirana
+N16|Polaris|2030|Oslo,Trondheim,Bodø
+N17|Delphinus|2030|Paris,Marseille,Nice,Genoa,Florence,Rome
+N18|Gemini|2035|Edinburgh,London,Paris
+N19|Leo|2030|Hamburg,Cologne,Basel,Zurich,Milan
+N20|Lynx|2030|Helsinki,Tampere,Oulu,Rovaniemi
+N21|Columba|2040|Istanbul,Ankara,Erzurum,Tbilisi,Baku
+N22|Cepheus|2035|Copenhagen,Hamburg,Brussels,Paris
+N23|Sagitta|2040|Sofia,Bucharest,Chișinău,Kyiv
+N24|Volans|2050|Berlin,Warsaw,Minsk,Moscow
 B1|Three Countries|2030|Liège,Maastricht,Aachen
 B2|Upper Rhine|2035|Colmar,Freiburg
 B3|Saar–Moselle|2030|Luxembourg,Trier,Saarbrücken
@@ -166,27 +190,3 @@ F22|Black Sea Boat|2035|Constanța,Odesa,Batumi
 F23|Ionian|2030|Brindisi,Patras
 F24|Sardinia South|2030|Palermo,Cagliari
 F25|Piraeus Link|2030|Athens,Piraeus
-N1|Aurora|2035|Hamburg,Malmö,Stockholm,Sundsvall,Umeå,Luleå,Kiruna,Narvik
-N2|Orion|2030|London,Lille,Lyon,Avignon,Barcelona
-N3|Lyra|2030|Paris,Frankfurt,Leipzig,Berlin,Warsaw
-N4|Vega|2030|Amsterdam,Cologne,Munich,Innsbruck,Verona,Rome
-N5|Cassiopeia|2030|Brussels,Cologne,Berlin,Prague,Vienna
-N6|Andromeda|2035|Paris,Munich,Vienna,Budapest,Bucharest
-N7|Perseus|2035|Vienna,Budapest,Belgrade,Sofia,Istanbul
-N8|Pegasus|2035|Munich,Ljubljana,Zagreb,Belgrade,Skopje,Thessaloniki,Athens
-N9|Cygnus|2035|Paris,Bordeaux,Madrid,Lisbon
-N10|Aquila|2030|Zurich,Milan,Rome,Naples,Palermo
-N11|Draco|2035|Berlin,Warsaw,Vilnius,Riga,Tallinn
-N12|Ursa|2035|Warsaw,Lviv,Kyiv,Odesa
-N13|Corona|2030|Zurich,Lyon,Barcelona,Zaragoza,Madrid,Málaga
-N14|Hydra|2035|Kraków,Budapest,Zagreb,Split
-N15|Phoenix|2045|Berlin,Prague,Bratislava,Budapest,Sarajevo,Dubrovnik,Podgorica,Tirana
-N16|Polaris|2030|Oslo,Trondheim,Bodø
-N17|Delphinus|2030|Paris,Marseille,Nice,Genoa,Florence,Rome
-N18|Gemini|2035|Edinburgh,London,Paris
-N19|Leo|2030|Hamburg,Cologne,Basel,Zurich,Milan
-N20|Lynx|2030|Helsinki,Tampere,Oulu,Rovaniemi
-N21|Columba|2040|Istanbul,Ankara,Erzurum,Tbilisi,Baku
-N22|Cepheus|2035|Copenhagen,Hamburg,Brussels,Paris
-N23|Sagitta|2040|Sofia,Bucharest,Chișinău,Kyiv
-N24|Volans|2050|Berlin,Warsaw,Minsk,Moscow
