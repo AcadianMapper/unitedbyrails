@@ -17,7 +17,7 @@ Spain and Portugal mostly use 1,668 mm. Ireland uses 1,600 mm. Finland uses 1,52
 Passengers change trains at the border, or the train has its wheels changed or moved while people stay on board. Spain has built its high-speed lines to the 1,435 mm width, so those trains can run on into France. Rail Baltica is doing the same through Estonia, Latvia and Lithuania.
 
 ## In this network
-Express lines run on 1,435 mm track all the way, which is why a line like [[x10|the Baltic]] is new for much of its length. InterCity and local lines keep the width their country has, so the change happens in the middle of a city, across a platform, rather than at a fence.`],
+Express lines run on 1,435 mm track all the way, which is why a line like [[x10|the Baltic]] is new for much of its length. InterCity and local lines keep the width their country has, so the change happens in the middle of a city, across a platform, rather than at a fence. The few InterCity lines that run on over a change of width use trains with adjustable wheels.`],
 'topic-links':['Tunnels and bridges','The links that make one network possible','LINKS'],
 'topic-borders':['Borders','Passports, clocks and customs',`Trains cross borders all over Europe without anyone noticing. In other places the border decides everything.
 
@@ -82,7 +82,7 @@ All of them are on this network: [[country-andorra|Andorra]], [[country-liechten
 'topic-opening':['Opening year by year','How the network grows from 2030 to 2050','YEARS'],
 'topic-line-names':['How lines get their names','Rivers, regions and stars',`Express lines are named after waters: rivers, a few seas and a lake they pass or run towards. A river does not belong to one country, which makes it a good name for a train that does not either.
 
-InterCity lines are named after landscapes and regions. Night trains are named after stars and constellations. Borderland lines take the name of what the two sides share, and sea lines the name of the water.`],
+InterCity lines are named after landscapes and regions, or after a river when they follow one across a border. Night trains are named after stars and constellations. Borderland lines take the name of what the two sides share, and sea lines the name of the water.`],
 'topic-rail-rush':['Rail Rush','The games',`[Rail Rush](../rush/index.html) is a set of games played on this network with its own timetable. You can race a rival, claim countries, hide, chase, trade, or follow someone who slipped away by train. There are short daily puzzles too, and a journey of nine games from Lisbon to Istanbul.`],
 'topic-glossary':['Words used here','A short list',`**Express (X)**: fast trains between countries, every hour, on their own track where they need it.
 
