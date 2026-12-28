@@ -15,7 +15,7 @@ function newGame(cfg){
  const team=(n,cpu,role)=>({n,cpu,role,at:start,t:t0,tl:[],st:[start],km:0,trains:0,no:{}});
  if(m.solo)G.teams=[team('You',0)];
  else if(m.chase){const run=team(G.role==='runner'?'You':'Runner',G.role==='runner'?0:1,'runner');const ch=team(G.role==='chaser'?'You':'Chaser',G.role==='chaser'?0:1,'chaser');G.teams=G.role==='runner'?[run,ch]:[ch,run];
-  if(m.two2){G.teams.push(team(G.role==='chaser'?'Partner':'Second chaser',1,'chaser'));const far=shuffle(r,T.filter(s=>s.t<3&&dist(s.i,start)>300&&dist(s.i,start)<700));G.teams.filter(t=>t.role==='chaser').forEach((t,i)=>{t.at=far[i].i;t.st=[t.at]})}else ch.t+=90;run.power=m.power||0;run.cloak=[];run.done=[]}
+  if(m.two2){G.teams.push(team(G.role==='chaser'?'Partner':'Second chaser',1,'chaser'));const far=shuffle(r,T.filter(s=>s.t<3&&dist(s.i,start)>300&&dist(s.i,start)<700));G.teams.filter(t=>t.role==='chaser').forEach((t,i)=>{t.at=far[i].i;t.st=[t.at]})}else{ch.t+=45;if(G.level==='hard'){const x=team(G.role==='chaser'?'Partner':'Second chaser',1,'chaser');x.at=pick(r,T.filter(s=>s.t<3&&dist(s.i,start)>250&&dist(s.i,start)<500)).i;x.st=[x.at];G.teams.push(x)}}run.power=m.power||0;run.cloak=[];run.done=[]}
  else if(m.hide){G.role==='seeker'||(G.role='seeker')}
  else G.teams=[team(cfg.opp==='two'?'Player 1':'You',0),team(cfg.opp==='two'?'Player 2':'Rival',cfg.opp==='two'?0:1)];
  if(m.hide){G.teams=[team('You',0)];G.role=cfg.role==='hider'?'hider':'seeker';const q=UBR.quick(start);G.cand=T.filter(s=>s.i!==start&&q[s.i]<=180).map(s=>s.i);if(G.cand.length<6)G.cand=T.map(s=>s.i).filter(s=>s!==start).sort((a,b)=>q[a]-q[b]).slice(0,12);G.pool=[...G.cand];if(G.role==='seeker')G.hid=pick(r,G.cand);G.qs=[];G.delay=3}
@@ -34,16 +34,18 @@ function ride(t,q,j){
  spend(t,5)}
 const wait=(t,m)=>{spend(t,m)};
 // ---------- where was someone ----------
-function posAt(t,m){let e=null;for(const x of t.tl)if(x.a<=m&&m<x.b){e=x;break}if(!e)return{s:t.tl.length&&m<t.t?t.tl.at(-1).s??t.at:t.at,still:true};if(e.s!==undefined)return{s:e.s,still:true};const n=e.c.find(c=>c[1]>=m&&c[2])||e.c.at(-1),p=[...e.c].reverse().find(c=>c[1]<=m)||e.c[0];return{s:n[0],from:p[0],l:e.l,arr:n[1]}}
+function posAt(t,m){let e=null;for(const x of t.tl)if(x.a<=m&&m<x.b){e=x;break}if(!e)return{s:t.tl.length&&m<t.t?t.tl.at(-1).s??t.at:t.at,still:true};if(e.s!==undefined)return{s:e.s,still:true};const n=e.c.find(c=>c[1]>=m&&c[2])||e.c.at(-1),p=[...e.c].reverse().find(c=>c[1]<=m)||e.c[0];return{s:n[0],from:p[0],l:e.l,arr:n[1],e}}
 const cloaked=(t,m)=>(t.cloak||[]).some(([a,b])=>m>=a&&m<b);
 // the latest thing the chasers know at minute m
 function sighting(run,m){const mo=mode();let x=null;
  if(mo.always){let q=m;const c=(run.cloak||[]).find(([a,b])=>m>=a&&m<b);if(c)q=c[0];x=q}
- else if(mo.cross){let prev=T[G.start].c;for(const e of run.tl)if(e.c)for(const c of e.c){if(c[1]>m)break;if(T[c[0]].c!==prev){prev=T[c[0]].c;x=c[1]}}if(x===null)return{t:G.t0,s:G.start,c:T[G.start].c,vague:1,first:1};return{t:x,c:T[posAt(run,x+.1).s].c,s:posAt(run,x+.1).s,vague:1}}
+ else if(mo.cross){let prev=T[G.start].c;for(const e of run.tl)if(e.c)for(const c of e.c){if(c[1]>m)break;if(T[c[0]].c!==prev){prev=T[c[0]].c;x=c[1]}}if(x===null)return{t:G.t0,s:G.start,c:T[G.start].c,vague:1,first:1};return{t:x,...posAt(run,x+.1),c:T[posAt(run,x+.1).s].c}}
  else if(mo.ping){x=G.t0+Math.floor((m-G.t0)/mo.ping)*mo.ping;while(x>G.t0&&cloaked(run,x))x-=mo.ping}
  if(mo.job){const d=run.done.filter(d=>d.t<=m).at(-1);x=d?d.t:G.t0}
  const p=posAt(run,Math.min(x,run.t-.1));return{t:x,...p,c:T[p.s].c,vague:mo.vague}}
-function clash(a,b){let best=null;for(const x of a.tl)for(const y of b.tl){const s=Math.max(x.a,y.a),e=Math.min(x.b,y.b);if(e<=s)continue;if(x.s!==undefined&&x.s===y.s||x.r&&x.r===y.r)if(best===null||s<best.t)best={t:s,s:x.s??x.c.find(c=>c[1]>=s)[0],train:!!x.r}}return best}
+function clash(a,b){let best=null;for(const x of a.tl)for(const y of b.tl){const s=Math.max(x.a,y.a),e=Math.min(x.b,y.b);if(e<=s)continue;if(x.s!==undefined&&x.s===y.s||x.r&&x.r===y.r){if(best===null||s<best.t)best={t:s,s:x.s??(x.c.find(c=>c[1]>=s)||x.c.at(-1))[0],train:!!x.r}}
+ // one is on the platform when the other's train calls there
+ else for(const[st,tr]of[[x,y],[y,x]])if(st.s!==undefined&&tr.c)for(const c of tr.c)if(c[2]&&c[0]===st.s&&c[1]>=st.a&&c[1]<st.b&&c[1]>tr.a&&(best===null||c[1]<best.t))best={t:c[1],s:c[0]}}return best}
 const runner=()=>G.teams.find(t=>t.role==='runner'),chasers=()=>G.teams.filter(t=>t.role==='chaser');
 function chaseCheck(){const r=runner(),m=mode();let end=null;
  for(const c of chasers()){const q=clash(r,c);if(q&&q.t<G.end&&(!end||q.t<end.t))end={...q,by:c}}
@@ -65,11 +67,12 @@ function check(){const m=mode();if(m.chase)return chaseCheck();if(m.hide)return 
  if(m.race&&!m.solo){const f=G.teams.filter(t=>t.fin).sort((a,b)=>a.fin-b.fin)[0];if(f&&G.teams.every(t=>t.fin||t.t>=f.fin)){finish(G.teams.indexOf(f));return true}}
  if(m.solo&&G.teams[0].fin){finish();return true}return false}
 function finish(w){const m=mode();if(m.solo){const t=G.teams[0],s=m.stars(G,t);return over(s>0,m.result?.(G,t)||`${m.money?'€':''}${fmt(m.score(G,0))}${m.unit==='€'?'':' '+m.unit}.`,s)}
- if(m.chase)return chaseCheck();
+ if(m.chase)return chaseCheck();if(m.hide)return over(false,`Time ran out. They were in ${nm(G.hid)}.`);
  const v=G.teams.map((t,i)=>val(m,i));if(w===undefined)w=v[0]===v[1]?-1:v[0]>v[1]?0:1;
  over(w===0,w<0?'A draw.':`${G.teams[w].n==='You'?'You win':G.teams[w].n+' wins'}${m.race?'':`, ${v[0]} to ${v[1]} ${m.unit==='€'?'euros':m.unit}`}.`)}
 const val=(m,i)=>m.race?m.score(G,G.teams[i]):m.score(G,i);
 function over(win,txt,stars){G.over={win,txt,stars};const h=store.get('rush-stats',{p:0,w:0,best:{}});h.p++;if(win)h.w++;if(stars!==undefined)h.best[G.mode]=Math.max(h.best[G.mode]||0,stars);if(MODES[G.mode].solo&&!MODES[G.mode].race){const s=MODES[G.mode].score(G,0);(h.top??={})[G.mode]=Math.max(h.top[G.mode]||0,s)}store.set('rush-stats',h);if(win&&G.camp!==undefined)campDone(G.camp);return true}
+const mP=()=>mode().ping||120;
 // ---------- computer players ----------
 const SKILL={easy:[.45,35,.5],normal:[.62,12,.25],hard:[.82,0,.08]};
 function cpuTurn(t){const m=mode(),r=rng(G.seed+t.t+t.n),[luck,slow,noise]=SKILL[G.level];
@@ -77,15 +80,16 @@ function cpuTurn(t){const m=mode(),r=rng(G.seed+t.t+t.n),[luck,slow,noise]=SKILL
  if(slow&&t.trains)wait(t,Math.round(slow*r()*2));if(t.t>=G.end)return;
  for(const a of m.acts?.(G,t)||[]){if(a.off)continue;const d=m.do(G,t,a.id);if(d&&d.quiz){let ok=true;for(let i=0;i<d.n;i++)ok=ok&&r()<luck;ok?d.ok():d.bad()}return}
  goFor(t,r,noise)}
-function bestMove(t,noise=0,r=()=>.5){const m=mode(),gs=m.goals(G,t),run=TT.run(netOf(G),t.at,t.t,-1,5);let b=null;for(const g of gs){if(g.s===t.at)continue;const a=run.best[g.s];if(a===Infinity||a>G.end||g.by&&a>g.by)continue;const v=g.v/(a-t.t+(g.x||0)+20)*(1-noise*r());if(!b||v>b.v)b={v,g,a}}return b&&{...b,j:run.to(b.g.s).sort((x,y)=>x.arr-y.arr)[0]}}
+function bestMove(t,noise=0,r=()=>.5){const m=mode(),gs=m.goals(G,t),run=TT.run(netOf(G),t.at,t.t,-1,9);let b=null;for(const g of gs){if(g.s===t.at)continue;const a=run.best[g.s];if(a===Infinity||a>G.end||g.by&&a>g.by)continue;const v=g.v/(a-t.t+(g.x||0)+20)*(1-noise*r());if(!b||v>b.v)b={v,g,a}}return b&&{...b,j:run.to(b.g.s).sort((x,y)=>x.arr-y.arr)[0]}}
 function goFor(t,r,noise){const b=bestMove(t,noise,r);if(!b){wait(t,Math.min(180,G.end-t.t));return}let leg=b.j?.legs[0];if(b.g.l!==undefined){const q=ridesFrom(t.at,t.t,40).find(q=>q.l===b.g.l&&q.stops.at(-1).s===b.g.s);if(q){ride(t,q,q.stops.at(-1).j);return}}if(!leg){wait(t,60);return}ride(t,fromLeg(leg),leg.j)}
-function cpuChase(t,r,slow){const run=runner(),s=sighting(run,t.t),rounds=chasers().indexOf(t);if(slow)wait(t,Math.round(slow*r()*1.4));if(t.t>=G.end)return;
- let aim=s.s;if(s.first){aim=pick(r,T.filter(x=>dist(x.i,G.start)<500&&x.i!==t.at)).i}else if(s.vague){const c=byCountry[s.c].filter(x=>x!==t.at);const n=c.sort((a,b)=>dist(a,s.s)-dist(b,s.s));aim=r()<.45?s.s:pick(r,n.slice(0,6))??s.s}
- else if(!mode().always&&(t.at===s.s||t.t-s.t>70)){const n=T.filter(x=>x.t<3&&x.i!==t.at&&dist(x.i,s.s)<120+(t.t-s.t)*1.6&&dist(x.i,s.s)>30);aim=n.length?pick(r,n).i:s.s}
- if(G.safe&&!mode().job&&(rounds===1||r()<.3)){const left=G.safe.filter(x=>!run.done.some(d=>d.s===x));aim=left.sort((a,b)=>dist(a,s.s)-dist(b,s.s))[0]}
+function cpuChase(t,r,slow){const run=runner(),s=sighting(run,t.t),rounds=chasers().indexOf(t);if(G.level==='easy')wait(t,Math.round(slow*r()*1.4));if(t.t>=G.end)return;
+ let aim=s.s;if(s.first){aim=pick(r,T.filter(x=>dist(x.i,G.start)<500&&x.i!==t.at)).i}else if(s.vague){const c=byCountry[s.c].filter(x=>x!==t.at);const n=c.sort((a,b)=>dist(a,s.s)-dist(b,s.s));const b=TT.run(netOf(G),t.at,t.t).best;n.sort((x,y)=>b[x]-b[y]);aim=pick(r,n.slice(0,mode().cross?3:4))??s.s}
+ else if(!mode().always&&t.at===s.s){const n=ridesFrom(s.s,s.t,8).map(q=>q.stops.filter(x=>x.arr<t.t+240).at(-1)).filter(Boolean);aim=n.length?pick(r,n).s:s.s}
+ else if(s.e){const best=TT.run(netOf(G),t.at,t.t).best,c=s.e.c.filter(c=>c[2]&&c[1]>s.t&&best[c[0]]<c[1]-2)[0];if(c&&r()<SKILL[G.level][0]+.2){aim=c[0];if(aim===t.at){wait(t,Math.max(10,Math.ceil(c[1]-t.t+3)));return}}else aim=s.e.c.at(-1)[0]}
+ if(G.safe&&!mode().job&&(rounds===1||r()<.5)){const left=G.safe.filter(x=>!run.done.some(d=>d.s===x));aim=left.sort((a,b)=>dist(a,s.s)-dist(b,s.s))[0]}
  if(aim===t.at){wait(t,30+Math.round(r()*30));return}
  const j=trip(t.at,aim,t.t);if(!j){wait(t,45);return}if(j.legs[0].dep-t.t>150){wait(t,60);return}ride(t,fromLeg(j.legs[0]),j.legs[0].j)}
-function cpuRun(t,r){const m=mode(),cs=chasers().map(c=>posAt(c,Math.max(G.t0,Math.min(c.t-.1,G.t0+Math.floor((t.t-G.t0)/120)*120))).s),far=s=>Math.min(...cs.map(c=>dist(c,s)));let b=null;
+function cpuRun(t,r){const m=mode(),cs=chasers().map(c=>posAt(c,Math.max(G.t0,Math.min(c.t-.1,G.t0+Math.floor((t.t-G.t0)/mP())*mP()))).s),far=s=>Math.min(...cs.map(c=>dist(c,s)));let b=null;
  let goals=null;if(G.need){goals=G.safe.filter(s=>!t.done.some(d=>d.s===s));const run=TT.run(netOf(G),t.at,t.t,-1,5);const g=goals.filter(s=>run.best[s]<G.end).sort((x,y)=>run.best[x]-Math.min(600,far(x))*.5-run.best[y]+Math.min(600,far(y))*.5)[0];if(g!==undefined){const j=run.to(g).sort((x,y)=>x.arr-y.arr)[0];if(j&&(j.legs[0].s.at(-1)===g||far(j.legs[0].s.at(-1))>60)&&r()<.85){ride(t,fromLeg(j.legs[0]),j.legs[0].j);runnerStop(t);return}}}
  for(const q of ridesFrom(t.at,t.t,14))for(const e of q.stops){const h=(e.arr-G.t0)/60;if(m.radius&&dist(e.s,G.start)>m.radius(h+1.5))continue;if(e.arr-t.t>400)continue;const v=Math.min(500,far(e.s))+T[e.s].lines.length*12-(q.dep-t.t)*1.5-(t.st.includes(e.s)?120:0)+r()*220-(e.arr-q.dep>200?60:0);if(!b||v>b.v)b={v,q,j:e.j}}
  if(!b||b.v<-50){wait(t,30);return}ride(t,b.q,b.j);runnerStop(t)}
@@ -128,7 +132,7 @@ function draw(){if(!G)return;const m=mode();if(G.over)return drawOver();if(m.hid
  panel(h);mapGame(t)}
 function chaseInfo(t){const m=mode(),r=runner();let h='';
  if(t.role==='runner'){const c=chasers();if(m.always)h+=`<p>The chaser can see you. ${t.power?`You have ${t.power} power-up${t.power>1?'s':''} left.`:'You have no power-ups left.'}</p>${t.power?`<div class="acts">${act('radar','Look for the chaser')}${act('cloak','Go dark for 90 min')}</div>`:''}${UI.radar?`<div class="note"><p>${UI.radar}</p></div>`:''}`;
-  else{const k=Math.max(G.t0,G.t0+Math.floor((t.t-G.t0)/120)*120);h+=`<div class="note">${c.map(c=>{const p=posAt(c,Math.min(k,c.t-.1));return`<p>${c.n} at ${at(k,p.s)}: ${p.l!==undefined?`on ${L[p.l].i}, next stop ${esc(nm(p.s))}`:`in ${esc(nm(p.s))}`}.</p>`}).join('')}${m.ping?`<p>They next hear ${m.vague?'which country you are in':'where you are'} in ${dur(m.ping-(t.t-G.t0)%m.ping)}.</p>`:m.cross?'<p>They only hear when you cross a border.</p>':'<p>They only hear about the alarms.</p>'}</div>`}
+  else{const k=Math.max(G.t0,G.t0+Math.floor((t.t-G.t0)/mP())*mP());h+=`<div class="note">${c.map(c=>{const p=posAt(c,Math.min(k,c.t-.1));return`<p>${c.n} at ${at(k,p.s)}: ${p.l!==undefined?`on ${L[p.l].i}, next stop ${esc(nm(p.s))}`:`in ${esc(nm(p.s))}`}.</p>`}).join('')}${m.ping?`<p>They next hear ${m.vague?'which country you are in':'where you are'} in ${dur(m.ping-(t.t-G.t0)%m.ping)}.</p>`:m.cross?'<p>They only hear when and where you cross a border.</p>':'<p>They only hear about the alarms.</p>'}</div>`}
   if(G.need)h+=`<p>${m.job?`Jobs done: ${t.done.length} of 3. Targets`:mode().two2?'Your goal':'Safe houses'}: ${G.safe.filter(s=>!t.done.some(d=>d.s===s)).map(s=>`<button class="text" style="display:inline;min-height:0" data-a="to:${s}">${esc(nm(s))}</button>`).join(', ')}</p>`}
  else{const s=sighting(r,t.t);h+=`<div class="note"><p>${s.first?'The runner has not crossed a border yet.':`At ${at(s.t,s.s)} the runner was ${s.vague?'in '+the(s.c):s.l!==undefined?`on ${L[s.l].i}, next stop ${esc(nm(s.s))}`:'in '+esc(nm(s.s))}.`}</p></div>`;if(G.need)h+=`<p>The runner wants to reach ${joinList(G.safe.map(s=>esc(nm(s))))}${m.job?', three of them':''}.</p>`}
  if(m.radius){const hr=(t.t-G.t0)/60;h+=`<p>The net reaches ${m.radius(hr)} km from ${esc(nm(G.start))}. It ${hr<12?`shrinks to ${m.radius(hr+3)} km in ${dur(180-(t.t-G.t0)%180)}`:'will not shrink again'}.</p>`}
@@ -147,14 +151,14 @@ function drawHider(){const t=G.teams[0];if(G.hid===undefined){panel(`<h2>Where w
  panel(`<div class="where"><div><small>You are hiding in</small><h2>${esc(nm(G.hid))}</h2></div><div class="clock">${dur(t.t-G.t0)}<small>so far</small></div></div><p>The seeker is in <b>${esc(nm(t.at))}</b> and thinks ${G.cand.length} ${G.cand.length===1?'place is':'places are'} possible. Last five hours to win.</p>${act('hstep','What do they do next?','main wide')}<div class="acts">${act('delay',`Delay their next train (${G.delay} left)`,'',!G.delay||G.held)}</div><ul class="feed">${G.log.slice(0,12).map(e=>`<li>They ${esc(e.x)}</li>`).join('')}</ul><button class="text" data-a="quit">Stop this game</button>`);
  M.set({only:new Set(G.cand),marks:[{s:G.hid,c:'gold',n:nm(G.hid)},{s:t.at,c:'line',n:'Seeker'}],paths:(t.path||[]).slice(-3).map(s=>({seq:s,c:'line'})),fills:null,extra:null})}
 function mapGame(t){const m=mode(),ti=G.teams.indexOf(t);const marks=[...(m.marks?.(G,t)||[])];if(G.safe)G.safe.forEach(s=>marks.push({s,c:'gold',n:nm(s)}));
- if(m.chase){if(t.role==='chaser'){const s=sighting(runner(),t.t);if(!s.vague)marks.push({s:s.s,c:'hot',n:'Runner '+at(s.t,s.s)})}else if(!m.always){const k=G.t0+Math.floor((t.t-G.t0)/120)*120;chasers().forEach(c=>{const p=posAt(c,Math.min(k,c.t-.1));marks.push({s:p.s,c:'hot',n:c.n})})}else if(UI.radarS!==undefined)marks.push({s:UI.radarS,c:'hot',n:'Chaser'})}
- else G.teams.forEach((o,i)=>{if(i!==ti)marks.push({s:o.at,c:DOT[i],n:o.n})});marks.push({s:t.at,c:DOT[ti],r:9,n:nm(t.at)});
+ if(m.chase){if(t.role==='chaser'){const s=sighting(runner(),t.t);if(!s.vague)marks.push({s:s.s,c:'hot',n:'Runner '+at(s.t,s.s)})}else if(!m.always){const k=G.t0+Math.floor((t.t-G.t0)/mP())*mP();chasers().forEach(c=>{const p=posAt(c,Math.min(k,c.t-.1));marks.push({s:p.s,c:'hot',n:c.n})})}else if(UI.radarS!==undefined)marks.push({s:UI.radarS,c:'hot',n:'Chaser'})}
+ else G.teams.forEach((o,i)=>{if(i!==ti&&o.at!==t.at)marks.push({s:o.at,c:DOT[i],n:o.n})});marks.push({s:t.at,c:DOT[ti],r:9,n:nm(t.at)});
  let fills=m.fills?.(G)||null;if(m.chase&&t.role==='chaser'){const s=sighting(runner(),t.t);if(s.vague&&!s.first)fills={[s.c]:'rgba(226,19,47,.3)'}}
  const rad=m.radius?m.radius((t.t-G.t0)/60):0;
  M.set({fills,marks,paths:[...(m.paths?.(G)||[]),...(m.paths?[]:(t.path||[]).slice(-6).map(s=>({seq:s,c:DOT[ti],w:3,a:.55})))],only:m.hide?new Set(G.cand):null,extra:rad?(cx,M)=>{const s=T[G.start],[x,y]=M.scr(s.x,s.y);cx.beginPath();cx.arc(x,y,rad*2*M.v.k,0,7);cx.strokeStyle=M.C.hot;cx.lineWidth=3;cx.setLineDash([8,7]);cx.stroke();cx.setLineDash([])}:null});
  if(UI.at!==t.at||UI.who!==ti){UI.at=t.at;UI.who=ti;const near=T.filter(s=>dist(s.i,t.at)<520).map(s=>s.i);M.fit(m.hide?[...G.pool,t.at]:near,.7)}}
-const FAMR={race:['Get off in each place, in any order you like, and then go to the finish.','Whoever gets there earliest on the clock wins.'],chase:['You are caught when you and a chaser are off the train in the same station at the same time, or on the same train.','The runner has a 90 minute start, except in Three-Way Tag, where the chasers begin somewhere else.','Trains passing through do not count. Only where you get off matters.'],hide:['Each question takes five or ten minutes.','You find them by getting off where they are hiding.','Red dots are the places that still fit the answers.']};
-const rulesOf=k=>{const m=MODES[k];return`<p>${m.b}</p><ul class="feed">${(m.chase?FAMR.chase:m.hide?FAMR.hide:m.race?FAMR.race:[]).concat(['Ride any train on the board and choose where to get off. The clock moves to when you arrive.',m.solo||m.hide?'It is all on real timetable time, with each country in its own time zone.':'Whoever is earliest on the clock moves next, so waiting and slow trains cost you turns.']).map(x=>`<li>${x}</li>`).join('')}</ul>`};
+const FAMR={race:['Get off in each place, in any order you like, and then go to the finish.','Whoever gets there earliest on the clock wins.'],chase:['You are caught when you and a chaser are in the same station at the same time, or on the same train.','The runner has a 45 minute start, except in Three-Way Tag, where the chasers begin somewhere else. If the computer plays to win, there are two chasers.','A chaser on the platform also catches you when your train calls there.'],hide:['Each question takes five or ten minutes.','You find them by getting off where they are hiding.','Red dots are the places that still fit the answers.']};
+const rulesOf=k=>{const m=MODES[k];return`<p>${m.b}</p><ul class="feed">${(m.chase?FAMR.chase:m.hide?FAMR.hide:m.race?FAMR.race:[]).concat(['Ride any train on the board and choose where to get off. The clock moves to when you arrive.',m.solo||m.hide?'Trains run to the same timetable as the map, with each country in its own time zone.':'Whoever is earliest on the clock moves next, so waiting and slow trains cost you turns.']).map(x=>`<li>${x}</li>`).join('')}</ul>`};
 const ACT={
  dep(i){UI.dep=+i;draw()},back(){UI.dep=undefined;UI.plan=null;UI.at=null;draw()},more(){UI.shown=(UI.shown||8)+12;draw()},
  off(i){const q=UI.deps[UI.dep];moveTo(q,q.stops[+i].j)},go1(){const g=UI.plan.j.legs[0];moveTo(fromLeg(g),g.j)},

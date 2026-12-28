@@ -3,6 +3,7 @@
 .feed{list-style:none;margin:0;padding:0;font-size:15px}.feed li{padding:6px 0;border-bottom:1px solid var(--rule)}
 .bingo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:6px 0 14px}.bingo div{background:var(--tint);border-radius:5px;padding:6px 4px;font-size:12.5px;line-height:1.2;min-height:66px;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere;hyphens:auto}.bingo .a{background:#1b43bd;color:#fff}.bingo .b{background:#c25e00;color:#fff}
 .go{display:flex;gap:8px;align-items:flex-start}.go input{margin:0}.go .act{min-height:46px;flex:none}
+.opts .tag{margin:2px 4px 2px 0;vertical-align:middle}
 .score{font-size:44px;font-weight:600;line-height:1.1;margin:4px 0}.stars{color:var(--gold);font-size:30px;letter-spacing:3px;line-height:1.2}.stars span{color:var(--rule)}
 .chap{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center}.chap .num{width:30px;height:30px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-weight:600}.chap.done .num{background:var(--good);color:var(--bg)}
 .pulse{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}.pulse .act{min-width:64px}
