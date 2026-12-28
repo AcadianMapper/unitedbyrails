@@ -1,0 +1,127 @@
+intro: Fast trains run down the spine of the country. Slower ones follow both coasts, cross the hills between them, and serve the islands.
+fact: Italy's first railway opened in 1839, from Naples to Portici on the bay.
+fact: Trains reach Venice over a bridge across the lagoon that dates from 1846.
+fact: Today, trains to Sicily are rolled onto a ferry to cross the strait.
+trip: The five villages|La Spezia|Levanto|Tunnels and sea views, with a stop at two of the Cinque Terre.
+trip: Into the Dolomites|Bolzano|San Candido|Up a green valley to pale peaks near the Austrian border.
+trip: Trulli country|Bari|Martina Franca|Olive groves and little stone houses with cone roofs.
+trip: Under Etna|Messina|Syracuse|Down the coast between the sea and the volcano.
+name: La Spezia = La Spezia Centrale||3
+name: Ventimiglia = Ventimiglia||4
+name: Monterosso = Monterosso||4
+name: Como = Como San Giovanni||3
+name: Bergamo = Bergamo||3
+name: Brescia = Brescia||3
+name: Mantua = Mantova|Mantova|4
+name: Parma = Parma||3
+name: Modena = Modena||3
+name: Reggio Emilia = Reggio Emilia||4
+name: Ferrara = Ferrara||3
+name: Ravenna = Ravenna||3
+name: Vicenza = Vicenza||4
+name: Padua = Padova|Padova|3
+name: Treviso = Treviso Centrale||4
+name: Trento = Trento||3
+name: Merano = Merano/Meran|Merano / Meran|4
+name: Malles = Malles / Mals|Malles / Mals|4
+name: Brunico = Brunico/Bruneck|Brunico / Bruneck|4
+name: Fortezza = Fortezza/Franzensfeste|Fortezza / Franzensfeste|4
+name: San Candido = San Candido/Innichen|Innichen|4
+name: Calalzo = Calalzo-Pieve di Cadore-Cortina||4
+name: Siena = Siena||3
+name: Lucca = Lucca||4
+name: Perugia = Perugia||3
+name: L'Aquila = L’Aquila||3
+name: Campobasso = Campobasso||4
+name: Taranto = Taranto||3
+name: Matera = Matera||3
+name: Potenza = Potenza Centrale||4
+name: Caserta = Caserta||4
+name: Sorrento = Sorrento||4
+name: Pompeii = Pompei Scavi Archeologici|Pompei|4
+name: Cosenza = Cosenza||3
+name: Lamezia Terme = Lamezia Terme Centrale||4
+name: Catanzaro = Catanzaro Lido||3
+name: Taormina = Taormina-Giardini||4
+name: Syracuse = Siracusa|Siracusa|3
+name: Agrigento = Agrigento Centrale||3
+name: Caltanissetta = Caltanissetta Centrale||4
+name: Trapani = Trapani||3
+name: Aosta = Aosta||3
+name: Novara = Novara||4
+name: Biella = Biella San Paolo||4
+name: Verbania = Verbania-Pallanza||4
+name: Cuneo = Cuneo||4
+name: Carbonia = Carbonia Serbariu||4
+name: Alghero = Alghero||4
+name: Porto Torres = Porto Torres Marittima||4
+name: Martina Franca = Martina Franca||4
+name: Bassano = Bassano del Grappa||4
+# Line: name|kind (fast 30 min, main, local, mountain)|stations, with places the track passes in brackets
+line: Po Plain|fast|Turin,Vercelli,Novara,Milan
+line: Emilia|fast|Milan,Piacenza,Parma,Reggio Emilia,Modena,Bologna
+line: Romagna|fast|Bologna,Faenza,Rimini,Pesaro,Ancona
+line: Veneto|fast|Verona,Vicenza,Padua,Venice
+line: Lombard Lakes|main|Milan,Bergamo,Brescia,Verona
+line: Aosta Valley|local|Turin,Ivrea,Aosta
+line: Biella|local|Novara,Biella
+line: Lake Maggiore|main|Milan,(Gallarate),Stresa,Verbania,Domodossola
+line: Lake Como|main|Milan,Como
+line: Valtellina|main|Milan,(Monza),(Carnate-Usmate),Lecco,(Varenna-Esino-Perledo),(Colico),(Morbegno),Sondrio,(Tresenda-Aprica-Teglio),Tirano
+line: Piedmont Hills|main|Turin,Asti,Alessandria,Genoa
+line: Langhe|local|Alessandria,(Borgoratto),Acqui Terme,(Dego),(San Giuseppe di Cairo),Savona
+line: Maritime Alps|local|Turin,(Fossano),Cuneo,Limone
+line: Riviera dei Fiori|main|Genoa,Savona,Imperia,Sanremo,Ventimiglia
+line: Cinque Terre|local|Genoa,(Sestri Levante),Levanto,Monterosso,Vernazza,La Spezia
+line: Tyrrhenian Coast|main|La Spezia,Viareggio,Pisa,Livorno,Grosseto,Civitavecchia,Rome
+line: Cisa|local|Parma,(Borgo Val di Taro),(Pontremoli),La Spezia
+line: Lower Po|local|Milan,Pavia,Alessandria
+line: Violins|local|Milan,(Codogno),Cremona,Mantua,Verona
+line: Este|main|Venice,Padua,Rovigo,Ferrara,Bologna
+line: Mosaics|local|Ferrara,Ravenna,Rimini
+line: Ravenna|local|Ravenna,Faenza
+line: Brenner Valley|main|Verona,Trento,Bolzano,Fortezza
+line: Vinschgau|mountain|Bolzano,(Terlano-Andriano Terlan-Andrian),Merano,(Naturno/Naturns),(Laces/Latsch),(Silandro/Schlanders),Malles
+line: Pusteria|local|Bolzano,Fortezza,Brunico,San Candido
+line: Valsugana|local|Trento,(Borgo Valsugana Centro),Bassano,Venice
+line: Piave|local|Padua,(Montebelluna),Belluno,Calalzo
+line: Friuli|main|Venice,Treviso,Pordenone,Udine,Gorizia,Trieste
+line: Lombards|local|Udine,Cividale
+line: Arno|fast|Florence,Empoli,Pisa,Livorno
+line: Puccini|local|Florence,Pistoia,Lucca,Viareggio
+line: Chianti|local|Florence,Empoli,Siena
+line: Crete Senesi|local|Siena,(Buonconvento),Grosseto
+line: Umbria|main|Florence,Arezzo,Perugia,Assisi,Foligno
+line: Tiber Valley|main|Arezzo,(Chiusi-Chianciano Terme),Orvieto,Rome
+line: Apennine|main|Rome,Terni,Spoleto,Foligno,(Fabriano),(Jesi),Ancona
+line: Gran Sasso|local|Terni,Rieti,L'Aquila,Sulmona
+line: Abruzzo|main|Rome,(Tivoli),Avezzano,Sulmona,Chieti,Pescara
+line: Piceno|local|Ancona,(San Benedetto del Tronto),Ascoli Piceno
+line: Etruria|local|Rome,Viterbo
+line: Ciociaria|main|Rome,Frosinone,Cassino,Caserta,Naples
+line: Pontine|main|Rome,Latina,(Formia),Naples
+line: Molise|local|Caserta,(Vairano-Caianello),(Venafro),Isernia,Campobasso,Termoli
+line: Sannio|main|Naples,Caserta,Benevento,Foggia
+line: Vesuvius|local|Naples,Pompeii,(Castellammare di Stabia),(Vico Equense),Sorrento
+line: Irpinia|local|Salerno,Avellino,Benevento
+line: Lucania|main|Salerno,Potenza,(Metaponto),Taranto
+line: Sassi|local|Bari,(Altamura),Matera
+line: Adriatic Puglia|main|Foggia,Barletta,Bari,Monopoli,Ostuni,Brindisi,Lecce
+line: Trulli|local|Bari,(Putignano),Alberobello,(Locorotondo),Martina Franca,Taranto
+line: Ionian Gate|main|Bari,(Gioia del Colle),Taranto,Brindisi
+line: Salento|local|Lecce,(Zollino),(Nardò Centrale),Gallipoli
+line: Calabrian Coast|main|Salerno,(Sapri),Paola,Lamezia Terme,Tropea,Reggio Calabria
+line: Sila|local|Paola,Cosenza
+line: Ionian|local|Taranto,(Metaponto),(Trebisacce),(Sibari),(Rossano),(Cariati),Crotone,Catanzaro,(Soverato),(Roccella Jonica),(Locri),Reggio Calabria
+line: Isthmus|local|Lamezia Terme,(Lamezia Terme-Nicastro),(Feroleto Antico-Pianopoli),(Marcellinara),Catanzaro
+line: Etna|main|Messina,Taormina,Catania,Syracuse
+line: Baroque|local|Syracuse,Noto,Modica,Ragusa,(Gela),Caltanissetta
+line: Sicilian Heart|main|Palermo,(Termini Imerese),Caltanissetta,Enna,Catania
+line: Temples|main|Palermo,(Termini Imerese),(Roccapalumba-Alia),Agrigento
+line: Salt Pans|local|Palermo,(Castelvetrano),Marsala,Trapani
+line: North Sicily|main|Palermo,Cefalù,(Milazzo),Messina
+line: Campidano|main|Cagliari,Oristano,Macomer,Sassari,Porto Torres
+line: Gallura|main|Golfo Aranci,Olbia,(Ozieri-Chilivani),Macomer
+line: Nuraghe|mountain|Macomer,(Bolotana),(Tirso),Nuoro
+line: Coral Coast|local|Sassari,(Olmedo),Alghero
+line: Sulcis|local|Cagliari,Iglesias,Carbonia

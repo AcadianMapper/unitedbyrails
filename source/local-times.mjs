@@ -18,12 +18,17 @@ T.forEach(s=>{const v=at[s.i],w=[0,3,1.7,1,.8][s.t];for(const a of v)for(const b
 const need=l=>L[l].k==='F'?40:7;
 const cost=(x,o)=>{const A=x.a.g*o[x.a.l],B=x.b.g*o[x.b.l];if(x.m){const h=Math.min(HW(x.a.l),HW(x.b.l)),g=M(x.b.d+B-x.a.d-A)%h,q=Math.min(g,h-g);return q<4?160*x.W:q<8?15*x.W:0}const h=Math.min(HW(x.a.l),HW(x.b.l)),w=M(x.b.d+B-x.a.a-A-need(x.b.l))%h;return x.W*w};
 const all=[...new Set(pairs.flat())],total=o=>all.reduce((s,x)=>s+cost(x,o),0);const waitAvg=o=>{let s=0,w=0;for(const x of all)if(!x.m){s+=cost(x,o);w+=x.W}return s/w};
-const mine=U.map((l,i)=>i).filter(i=>U[i].k==='R'),part=[...new Set(mine.flatMap(i=>pairs[i]))],sum=o=>part.reduce((s,x)=>s+cost(x,o),0);
-let seed=7;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;let best=null,bv=1e18;const t0=Date.now(),base=[...c.OFFSETS];
-while(Date.now()-t0<+(process.argv[2]||10)*1000){const o=[...(best||base)];mine.forEach(i=>{if(!best||rnd()<.25)o[U[i].ix]=Math.floor(rnd()*60)});
- for(let n=0;n<12;n++){let ch=0;for(const i of [...mine].sort(()=>rnd()-.5)){const l=U[i].ix,was=o[l];let bo=was,bc=1e18;for(let q=0;q<HW(l);q++){o[l]=q;let s=0;for(const x of pairs[i])s+=cost(x,o);if(s<bc-1e-9){bc=s;bo=q}}o[l]=bo;if(bo!==was)ch++}if(!ch)break}
- const v=sum(o);if(v<bv){bv=v;best=o}}
-let s=0,w=0;for(const x of part)if(!x.m){s+=cost(x,best);w+=x.W}console.log('local lines:',mine.length,'average wait',(s/w).toFixed(1));
+let seed=7;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;let best=[...c.OFFSETS];const local=U.map((l,i)=>i).filter(i=>U[i].k==='R'),lands=[...new Set(local.map(i=>c.LN[U[i].ix].c))];
+// changes on the trips each country page suggests matter most
+for(const k in c.DEPTH)for(const[,p,q]of c.DEPTH[k].trips){const at=n=>c.ST.findIndex(s=>s[0]===n),a=at(p),b=at(q),on=(l,s)=>L[l].k==='R'&&L[l].s.includes(s);
+ for(const x of new Set(pairs.flat()))if(!x.m&&(on(x.a.l,a)&&on(x.b.l,b)||on(x.a.l,b)&&on(x.b.l,a)))x.W*=8}
+// one country at a time, so adding a new one hardly moves the trains in the others
+for(const land of lands){const mine=local.filter(i=>c.LN[U[i].ix].c===land),part=[...new Set(mine.flatMap(i=>pairs[i]))],sum=o=>part.reduce((s,x)=>s+cost(x,o),0);let first=true,bv=1e18;const t0=Date.now();
+ while(Date.now()-t0<+(process.argv[2]||30)*1000/lands.length){const o=[...best];mine.forEach(i=>{if(first||rnd()<.15)o[U[i].ix]=Math.floor(rnd()*60)});first=false;
+  for(let n=0;n<12;n++){let ch=0;for(const i of [...mine].sort(()=>rnd()-.5)){const l=U[i].ix,was=o[l];let bo=was,bc=1e18;for(let q=0;q<HW(l);q++){o[l]=q;let s=0;for(const x of pairs[i])s+=cost(x,o);if(s<bc-1e-9){bc=s;bo=q}}o[l]=bo;if(bo!==was)ch++}if(!ch)break}
+  const v=sum(o);if(v<bv){bv=v;best=o}}}
+const part=[...new Set(local.flatMap(i=>pairs[i]))];
+let s=0,w=0;for(const x of part)if(!x.m){s+=cost(x,best);w+=x.W}console.log('local lines:',local.length,'average wait',(s/w).toFixed(1));
 let n=c.LN.length;for(const k in c.DEPTH)n-=c.DEPTH[k].ln.length;for(const k in c.DEPTH)c.DEPTH[k].off=c.DEPTH[k].ln.map(()=>best[n++]);
 const f=fs.readFileSync('../map/depth.js','utf8'),a=f.indexOf('const DEPTH='),z=f.indexOf('for(const c in DEPTH)');
 fs.writeFileSync('../map/depth.js',f.slice(0,a)+'const DEPTH={\n'+Object.entries(c.DEPTH).map(([k,p])=>JSON.stringify(k)+':'+JSON.stringify(p)).join(',\n')+'\n};\n'+f.slice(z));

@@ -55,7 +55,14 @@ for f in sorted(glob.glob('countries/*.txt')):
                     if key not in natlines and key not in seen:
                         g=gc(pos[a],pos[x]);r=None if via else route(pos[a],pos[x])
                         if r and r[1]<g*1.9+4:pts,km=r
-                        else:pts=[pos[a]]+via+[pos[x]];km=sum(gc(*q) for q in zip(pts,pts[1:]))*(1.22 if via else 1.15);(via or print(c,'straight',a,x,round(g)))
+                        else:
+                            # follow real track between the places given, and go straight where there is none
+                            w=[pos[a]]+via+[pos[x]];pts=[w[0]];km=0
+                            for u,z in zip(w,w[1:]):
+                                d=gc(u,z);r=route(u,z) if via else None
+                                if r and r[1]<d*1.6+3:pts+=r[0][1:];km+=r[1]
+                                else:pts.append(z);km+=d*(1.22 if via else 1.15)
+                            (via or print(c,'straight',a,x,round(g)))
                         q=[[round(z) for z in w] for w in dp([proj(w) for w in pts],.6)];fl=q[0][:]
                         for u,w in zip(q,q[1:]):fl+=[w[0]-u[0],w[1]-u[1]]
                         seen[key]=1;pk['tr'].append(dict(a=ids[a],b=ids[x],k=max(1,round(km)),g=max(1,round(g)),n=0,y=0,p=fl))
