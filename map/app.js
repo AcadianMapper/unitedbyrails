@@ -27,7 +27,7 @@ const colour=l=>S.colours&&l.col?l.col:`var(${kindVar[l.k]})`;
 const TAG={X:'#1b43bd',I:'#5d6377',N:'#6a1fd0',B:'#00806f',F:'#1b43bd'},DARK={'#e8a900':'#946b00','#f07c00':'#b85800','#5aa800':'#3f7700'};
 const tag=l=>`<span class="tag" style="background:${S.colours&&l.col?DARK[l.col]||l.col:TAG[l.k]}">${l.i}</span>`;
 // ---------- state ----------
-const S={tab:'trip',colours:false,more:false,train:null,live:false,rate:1,clock:0,rev:false,date:'',time:'08:00',mode:'dep',pick:0,year:2050,line:null,station:null,country:null,need:null,from:'',to:'',on:{X:1,I:0,B:0,F:0,N:0},local:store.get('local')==='1',trip:null,q:''};
+const S={tab:'trip',colours:false,more:false,train:null,live:false,rate:1,clock:0,rev:false,date:'',time:'08:00',mode:'dep',pick:0,year:2050,line:null,station:null,need:null,from:'',to:'',on:{X:1,I:0,B:0,F:0,N:0},local:store.get('local')==='1',trip:null,q:''};
 const open=(l,e)=>S.year>=Math.max(l.y,e.y);
 const nm=s=>S.local&&s.l?s.l:s.n;
 const legMin=(l,e)=>{const km=l.k==='X'?Math.min(e.k,e.g*1.12):l.k==='N'||l.k==='I'||l.k==='B'?Math.min(e.k,e.g*1.6):e.k;return km/SPEED[l.k]*60};
@@ -85,7 +85,6 @@ function draw(){raf=0;const f=focus(),nd=need(),k=v.k;
  for(const c in countryPath){cx.fillStyle=nd==='gauge'&&c!=='FO'?GCOL[gauge(c)]:C.land;cx.globalAlpha=nd==='gauge'?.55:1;if(nd==='gauge'){cx.globalAlpha=1;cx.fillStyle=C.land;cx.fill(countryPath[c]);cx.globalAlpha=.5;cx.fillStyle=GCOL[gauge(c)]}cx.fill(countryPath[c])}
  cx.globalAlpha=1;cx.strokeStyle=C.border;cx.lineWidth=.8/k;for(const c in countryPath)cx.stroke(countryPath[c]);
  cx.fillStyle=C.sea;cx.fill(lakeP);
- if(S.tab==='countries'&&S.country){cx.strokeStyle='#ffb800';cx.lineWidth=3/k;countryPath[S.country]&&cx.stroke(countryPath[S.country])}
  const wx=Math.max(1.7,Math.min(5,1.35+k*2.6))/k,wi=Math.max(.8,Math.min(3,.6+k*2))/k;
  E.forEach(e=>e.xo=e.x.filter(l=>open(l,e)));
  const dim=f||['nights','local','links','borders'].includes(nd);cx.globalAlpha=dim?.16:nd==='gauge'?.75:1;
@@ -140,7 +139,7 @@ function tap(px,py){let bq=null,qd=13;for(const[x,y,q]of dots){const d=Math.hypo
  if(b&&bd<=qd){showStation(b.i);return}if(bq){showTrain(bq.t);return}
  const[wx,wy]=inv(px,py);let be=null,m=9/v.k;E.forEach(e=>{const p=shape(e);for(let i=1;i<p.length;i++){const a=p[i-1],c=p[i],dx=c[0]-a[0],dy=c[1]-a[1],t=Math.max(0,Math.min(1,((wx-a[0])*dx+(wy-a[1])*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(a[0]+t*dx-wx,a[1]+t*dy-wy);if(d<m){const l=L.find(l=>shows(l.k)&&l.e.includes(e)&&open(l,e));if(l){m=d;be=l}}}});
  if(be){showLine(be.ix,false);return}
- if(S.train||S.station!=null||S.line!=null){S.train=S.station=S.line=null;render()}else if(S.tab==='countries'){cx.setTransform(1,0,0,1,0,0);const hit=COUNTRIES.find(c=>countryPath[c]&&cx.isPointInPath(countryPath[c],wx,wy));if(hit)showCountry(hit)}}
+ if(S.train||S.station!=null||S.line!=null){S.train=S.station=S.line=null;render()}}
 // ---------- content ----------
 const STAT={Open:'#0a8f4a','Under construction':'#f07c00',Planned:'#8e24c9',Proposed:'#8e24c9',Invented:'#e2132f'};
 const id2=(a,b)=>byName[a]+'_'+byName[b];
@@ -175,9 +174,7 @@ const stats=()=>{let km=0;E.forEach(e=>{if(L.some(l=>l.k!=='F'&&l.e.includes(e)&
 const P={
 needs(){if(S.need)return needView();const s=stats();return back+`<h2>What Europe needs</h2><div class="big"><div><b>${s.cs}</b>countries</div><div><b>${s.n}</b>lines</div><div><b>${s.km.toLocaleString('en')}</b>km of route</div></div>${NEEDS.map(n=>`<button class="row" data-need="${n[0]}"><span><b>${n[1]}</b></span></button>`).join('')}<p class="soft" style="margin-top:16px">United by Rail is an imagined network. Most of it follows real railway routes; new links are marked. Trains run to the times shown here, every day.</p>`},
 lines(){if(S.line!=null)return lineView();const q=S.q.toLowerCase();let h=back+`<h2>Lines</h2><label for="lq">Find a line, city or country</label><input type="search" id="lq" value="${esc(S.q)}" placeholder="Danube, Kraków, Portugal">`;for(const k of'XINBF'){const ls=L.filter(l=>l.k===k&&live(l)&&(!q||(l.i+' '+l.n+' '+(l.t||l.s).map(s=>T[s].n+' '+T[s].l).join(' ')+' '+l.cs.map(c=>NAMES[c]).join(' ')).toLowerCase().includes(q)));if(ls.length)h+=`<details${k==='X'||q?' open':''}><summary>${KIND[k]}</summary><p class="soft">${KINDTEXT[k]}</p>${ls.map(lineRow).join('')}</details>`}return h+(h.includes('class="row"')?'':'<p>No line matches that in '+S.year+'. Try a later year or another name.</p>')},
-trip(){return tripView()},
-countries(){if(S.country)return countryView();return back+`<h2>Countries</h2>${COUNTRIES.map(c=>{const n=T.filter(s=>s.c===c).length;return`<button class="row" data-country="${c}"><span class="tag" style="background:var(--brand)">${c}</span><span><b>${NAMES[c]}</b></span></button>`}).join('')}`}};
-const joins={};function joinYear(c){return joins[c]??=Math.min(...L.flatMap(l=>l.e.filter(e=>T[e.a].c===c||T[e.b].c===c).map(e=>Math.max(l.y,e.y))))}
+trip(){return tripView()}};
 const back='<button class="back" data-back>Back</button>';
 function needView(){const n=NEEDS.find(n=>n[0]===S.need);let h=back+`<h2>${n[1]}</h2><p>${n[2]}</p>`;
  if(n[0]==='borders'){const ce=E.filter(e=>T[e.a].c!==T[e.b].c&&L.some(l=>l.k!=='F'&&l.k!=='N'&&l.e.includes(e)&&open(l,e))),nw=ce.filter(e=>e.n);const top=L.filter(l=>l.k==='X'&&live(l)).sort((a,b)=>b.cs.length-a.cs.length).slice(0,6);h+=`<div class="big"><div><b>${ce.length}</b>links across a border</div><div><b>${nw.length}</b>need new track</div></div><p>One control system and drivers cleared for both sides mean no engine change and no wait. On the map, red links need track that isn't there today.</p><h3>Lines that cross the most countries</h3>${top.map(lineRow).join('')}<h3>New links</h3>${nw.map(e=>`<button class="row" data-edge="${e.i}"><span class="tag" style="background:#c5102a">New</span><span>${esc(nm(T[e.a]))} to ${esc(nm(T[e.b]))}</span><span class="r">${e.k} km</span></button>`).join('')}`}
@@ -205,16 +202,13 @@ const today=()=>S.date===todayIso();
 function tripView(){const t=S.trip;
  if(!t)return`<div class="home"><label for="from">From</label><input list="stations" id="from" placeholder="Paris" value="${esc(S.from)}" autocomplete="off"><label for="to">To</label><input list="stations" id="to" placeholder="Budapest" value="${esc(S.to)}" autocomplete="off">${S.err?`<p class="err">${esc(S.err)}</p>`:''}
  <details id="whenbox"${S.when?' open':''}><summary>${S.mode==='arr'?'Arrive by':'Leave after'} ${esc(S.time)}${today()?' today':', '+new Date(S.date+'T12:00').toLocaleDateString('en',{day:'numeric',month:'short'})}</summary><div class="when"><select id="mode" aria-label="Leave or arrive"><option value="dep"${S.mode==='dep'?' selected':''}>Leave after</option><option value="arr"${S.mode==='arr'?' selected':''}>Arrive by</option></select><input type="time" id="time" aria-label="Time" value="${esc(S.time)}"><input type="date" id="date" aria-label="Date" value="${esc(S.date)}"></div></details>
- <button class="act main wide" id="go">Find trains</button></div><p class="links"><button data-t="lines">Lines</button><button data-t="countries">Countries</button><button data-t="needs">Why Europe</button></p>`;
+ <button class="act main wide" id="go">Find trains</button></div><p class="links"><button data-t="lines">Lines</button><a href="../country/">Countries</a><button data-t="needs">Why Europe</button></p>`;
  let h=back+`<h2>${esc(nm(T[t.a]))} to ${esc(nm(T[t.b]))}</h2>`;if(!t.js.length)return h+`<p>These two aren't linked yet in ${S.year}. Open Layers and move the year forward.</p>`;
  const N=t.N,j=t.js[S.pick]||t.js[0],sl=t.js.find(o=>o!==j&&TT.night(o)),few=S.all?t.js:[...new Set([...t.js.slice(0,3),j,...(sl?[sl]:[])])].sort((a,b)=>t.js.indexOf(a)-t.js.indexOf(b));
  h+=`<div class="opts">${few.map(o=>{const d=dayOf(o.arr,t.b,N)-dayOf(o.dep,t.a,N);return`<button data-pick="${t.js.indexOf(o)}" aria-pressed="${o===j}"><span class="tm"><b>${at(o.dep,t.a,N)}</b> to <b>${at(o.arr,t.b,N)}</b>${d?` <small>+${d}</small>`:''}</span><span class="du">${hm1(o.arr-o.dep)}</span><small>${o.ch?o.ch+(o.ch>1?' changes':' change'):'Direct'}${TT.night(o)?', sleeper':''}</small></button>`}).join('')}</div>`;
  const z=N.off(T[t.b])-N.off(T[t.a]);
  h+=legsHtml(j,N);if(j.legs.some(g=>g.s.filter((s,i)=>TT.calls(g.t,g.i+i)).length>2))h+=`<button class="text" data-stops>${S.stops?'Hide the stops':'Show every stop'}</button>`;
  if(few.length<t.js.length)h+=`<button class="text" data-all>More times</button>`;h+=`<button class="text" id="swap">Return trip</button>`;if(z)h+=`<p class="soft">Local times. ${esc(nm(T[t.b]))} is ${Math.abs(z)/60} hour${Math.abs(z)>60?'s':''} ${z>0?'ahead':'behind'}.</p>`;return h}
-function countryView(){const c=S.country,ss=T.filter(s=>s.c===c),ls=L.filter(l=>live(l)&&(l.t||l.s).some(s=>T[s].c===c)),g=gauge(c);const nb=new Set();L.filter(live).forEach(l=>l.e.forEach(e=>{if(!open(l,e))return;const a=T[e.a].c,b=T[e.b].c;if(a===c&&b!==c)nb.add(b);if(b===c&&a!==c)nb.add(a)}));
- const note={IS:'Iceland has no railway today. A new ring line meets the North Atlantic ferry at Seyðisfjörður.',MT:'Malta joins by ferry from Sicily, on the same ticket.',CY:'Cyprus joins by ferry from Rhodes and Mersin, with a new line inland to Nicosia.',AD:'Andorra gets its first railway, by tunnel from Foix.',LI:'A fast link between Zurich and Innsbruck stops at Vaduz.',VA:'The Vatican already has a station, and here it gets regular trains.',SM:'San Marino gets its mountain railway to Rimini back.',RU:'Russia joins last. Its lines assume peace and an agreement with its neighbours.',BY:'Belarus joins last. Its lines assume an agreement with its neighbours.',UA:'Ukraine gets standard-gauge express lines to Kyiv and Kharkiv, tying it to Poland and Germany.',XK:'Pristina sits on the Bosna express between Sarajevo and Skopje.',IE:'Ireland joins by ferry first, then by tunnel in 2050.',AL:'Tirana goes from no international passenger trains to a stop on the Adriatic express.'}[c];
- return back+`<h2>${NAMES[c]}</h2>${note?`<p>${note}</p>`:''}<details><summary>Facts</summary><p>Joins the network in ${joinYear(c)}.</p><div class="big"><div><b>${ss.length}</b>${ss.length>1?'stations':'station'}</div><div><b>${ls.length}</b>${ls.length===1?'line':'lines'}</div><div><b>${nb.size}</b>direct ${nb.size===1?'neighbour':'neighbours'}</div></div><p class="soft">${g?`Main track gauge today: ${g.toLocaleString('en')} mm${g===1435?', the European standard':''}.`:'No national railway today.'}${nb.size?` Linked to ${[...nb].map(n=>NAMES[n]).sort().join(', ')}.`:''}</p></details>${ls.length?'':`<p>No lines yet in ${S.year}.</p>`}${ls.map(lineRow).join('')}`}
 function clockFace(s,N){const ev=[];for(const[R,i]of N.at[s.i]){const l=L[R.l];if(!TT.hourly(l))continue;const t=R.trips.find(t=>i<t.b&&i>=t.a),u=R.trips.find(t=>i>t.a&&i<=t.b);if(t)ev.push([TT.mod(t.dep[i],60),l,1]);if(u)ev.push([TT.mod(u.arr[i],60),l,0])}if(ev.filter(e=>e[2]).length<3)return'';
  const p=(m,r)=>{const a=m/30*Math.PI;return[(100+Math.sin(a)*r).toFixed(1),(100-Math.cos(a)*r).toFixed(1)]};return`<h3>Every hour here</h3><div class="clock"><svg viewBox="0 0 200 200" role="img" aria-label="Clock showing the minutes when trains arrive and leave each hour"><circle cx="100" cy="100" r="66" fill="none" stroke="var(--border)" stroke-width="1.5"/>${[0,15,30,45].map(m=>{const[x,y]=p(m,18);return`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${pad(m)}</text>`}).join('')}${ev.map(([m,l,d])=>{const a=p(m,d?70:62),b=p(m,d?94:38);return`<path d="M${a}L${b}" style="stroke:${colour(l)}" stroke-width="4" stroke-linecap="round"/>`}).join('')}</svg><p class="soft">Marks inside the ring are trains arriving. Marks outside are trains leaving. Close together means a short wait.</p></div>`}
 function stationView(){const s=T[S.station],N=liveNet(),b=TT.board(N,s.i,S.clock,5),r=quick(s.i);const caps=Object.values(CAPS).map(n=>byName[n]).filter(i=>i!==s.i&&r[i]<1e9).sort((a,b)=>r[a]-r[b]).slice(0,8);const ls=s.lines.map(i=>L[i]).filter(live);
@@ -228,16 +222,15 @@ function render(keep){const p=$('panel'),y=p.scrollTop;p.innerHTML=S.train?train
 function showTrain(t){S.train={t,R:t.r};S.live=true;render()}
 function showLine(i,f=true){S.train=S.station=null;S.rev=false;S.tab='lines';S.line=i;render();if(f)fit(L[i].s)}
 function showStation(i){S.train=null;S.station=i;render()}
-function showCountry(c){S.train=S.station=null;S.tab='countries';S.country=c;render();const ids=T.filter(s=>s.c===c).map(s=>s.i);fit(ids,1.1)}
 const find=q=>{q=q.trim().toLowerCase();const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const z=plain(q);if(!z)return null;return(T.find(s=>plain(s.n)===z||plain(s.l)===z)||T.find(s=>plain(s.n).startsWith(z)||s.l.split(' / ').some(l=>plain(l).startsWith(z)))||null)};
 function doTrip(f=true){const a=find(S.from),b=find(S.to);S.all=false;S.err=!S.from.trim()||!S.to.trim()?'Fill in both places first.':!a?`No station called "${S.from}". Pick one from the list.`:!b?`No station called "${S.to}". Pick one from the list.`:a===b?'Pick two different stations.':'';S.trip=S.err?null:plan(a.i,b.i);S.pick=0;if(S.trip){S.from=a.n;S.to=b.n;if(f)fit([a.i,b.i,...(S.trip.js[0]?.legs||[]).flatMap(g=>g.s)])}render()}
 const goTrip=(a,b)=>{S.train=S.station=null;S.tab='trip';S.from=a;S.to=b;doTrip()};
-const goHome=()=>{S.train=S.station=S.need=S.line=S.country=S.trip=null;S.tab='trip';render();home()};$('brand').onclick=goHome;$('more').onclick=()=>{S.more=!S.more;render(true)};
+const goHome=()=>{S.train=S.station=S.need=S.line=S.trip=null;S.tab='trip';render();home()};$('brand').onclick=goHome;$('more').onclick=()=>{S.more=!S.more;render(true)};
 $('panel').addEventListener('toggle',e=>{if(e.target.id==='whenbox')S.when=e.target.open},true);
 $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if('back'in d){if(S.train)S.train=null;else if(S.station!=null)S.station=null;else{const k={needs:'need',lines:'line',countries:'country'}[S.tab];if(!k||S[k]==null){goHome();return}S[k]=null}render()}
+ if('back'in d){if(S.train)S.train=null;else if(S.station!=null)S.station=null;else{const k={needs:'need',lines:'line'}[S.tab];if(!k||S[k]==null){goHome();return}S[k]=null}render()}
  else if(d.t){S.tab=d.t;render()}else if('stops'in d){S.stops=!S.stops;render(true)}else if('all'in d){S.all=true;render(true)}
- else if(d.line)showLine(+d.line);else if(d.station)showStation(+d.station);else if(d.country)showCountry(d.country);
+ else if(d.line)showLine(+d.line);else if(d.station)showStation(+d.station);
  else if(d.need){S.need=d.need;render();home()}
  else if(d.edge){const x=E[d.edge];fit([x.a,x.b],.9)}else if(d.link){fit(LINKS[d.link].p.flat().map(n=>byName[n]),.9)}
  else if(d.pair)goTrip(...d.pair.split('|'));else if('local'in d)setLocal();

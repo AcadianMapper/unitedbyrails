@@ -5,6 +5,7 @@ One imagined passenger railway for all of Europe: 50 countries, 382 stations and
 | Folder | What it is |
 |---|---|
 | [`map/`](map/) | The network map: lines, trip planner, countries, and views of what Europe needs |
+| [`country/`](country/) | One country at a time. Switzerland has its towns and local lines, and more will follow |
 | [`source/`](source/) | The lists of stations and lines, and the scripts that turn them into the map's data |
 
 ## Putting it online
@@ -26,6 +27,19 @@ npm run build
 ```
 
 The departure minutes are in `map/times.js`. After changing lines, run `npm run times` to choose new ones, so that trains still meet at the big stations. How the timetable works is in `map/timetable.js`.
+
+### Adding a country's local lines
+
+Copy `source/countries/CH.txt`, change it, and rebuild:
+
+```sh
+curl -L -o geo/stations-eu.csv https://raw.githubusercontent.com/trainline-eu/stations/master/stations.csv
+npm run local
+```
+
+That writes `map/depth.js`. The outlines in `country/shapes/` come from `node shapes.mjs`, which needs `geo/countries-10m.json` from the same place as the 50m file.
+
+Run `sh source/stamp.sh` before each push, so browsers pick up the new files.
 
 Each line is `id|name|opening year|stations`. IDs start with X for express, R for InterCity (shown as IC), N for night, B for borderland and F for sea.
 

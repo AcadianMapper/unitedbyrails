@@ -1,0 +1,73 @@
+intro: Trains meet in the big stations at about the same minute, so changing rarely means waiting. United by Rail borrowed the idea from here.
+fact: Station signs come in German, French, Italian and Romansh.
+fact: Many mountain lines use rails only one metre apart, so trains can take tighter curves.
+fact: The Gotthard Base Tunnel, opened in 2016, is 57 km long.
+trip: Over the Bernina|St. Moritz|Tirano|Past a glacier at 2,253 m, then down to Italy.
+trip: Up to the Matterhorn|Geneva|Zermatt|Along the lake and up a steep valley to a town without petrol cars.
+trip: Lake to lake|Montreux|Interlaken|Vineyards, alpine villages and two mountain lakes.
+trip: The hundred valleys|Locarno|Domodossola|A little line of bridges and gorges between two countries.
+# Name = name in the station list | local name | size
+name: Lucerne = Luzern|Luzern|3
+name: Zug = Zug Bahnhof||4
+name: Arth-Goldau = Arth-Goldau Bahnhof||4
+name: Biel = Biel/Bienne|Biel/Bienne|3
+name: La Chaux-de-Fonds = La-Chaux-de-Fonds||4
+name: Fribourg = Fribourg|Fribourg / Freiburg|3
+name: Yverdon = Yverdon-les-Bains||4
+name: St. Moritz = St. Moritz Bahnhof|San Murezzan|3
+name: Davos = Davos Platz||3
+name: Klosters = Klosters Platz||4
+name: Disentis = Disentis/Muster|Mustér|4
+name: Scuol = Scuol-Tarasp||4
+name: Wil = Wil SG||4
+name: Buchs = Buchs SG||4
+name: Interlaken = Interlaken Ost||3
+name: Zurich Airport = Zürich Flughafen|Zürich Flughafen|4
+name: Langnau = Langnau im Emmental||4
+name: Chur = Chur|Chur / Cuira|3
+name: Winterthur = Winterthur||3
+name: Olten = Olten||3
+name: Bellinzona = Bellinzona||3
+name: Zermatt = Zermatt||3
+name: Neuchâtel = Neuchâtel||3
+name: Chamonix = @45.923,6.870,FR||4
+name: Tirano = Tirano@IT||4
+name: Domodossola = Domodossola@IT||4
+name: Konstanz = Konstanz@DE||4
+# Line: name|kind (fast 30 min, main, local, mountain)|stations, with places the track passes in brackets
+line: Mittelland|fast|Geneva,Nyon,Lausanne,Fribourg,Bern,Olten,Aarau,Zurich,Zurich Airport,Winterthur,Wil,St. Gallen
+line: Jura Foot|main|Geneva,Yverdon,Neuchâtel,Biel,Solothurn,Olten,Zurich
+line: Gotthard|main|Basel,Olten,Lucerne,Arth-Goldau,(Flüelen),(Erstfeld),Göschenen,(Airolo),(Faido),(Biasca),Bellinzona,Lugano,Chiasso
+line: Zug|fast|Zurich,Zug,Lucerne
+line: Bernese Oberland|fast|Bern,Thun,Spiez,Interlaken
+line: Eiger|mountain|Interlaken,(Zweilütschinen),Grindelwald
+line: Staubbach|mountain|Interlaken,(Zweilütschinen),Lauterbrunnen
+line: Brünig|mountain|Lucerne,(Sarnen),(Giswil),(Brünig-Hasliberg),Meiringen,Brienz,Interlaken
+line: Golden Pass|mountain|Spiez,Zweisimmen,Gstaad,Montbovon,(Les Avants),Montreux
+line: Lötschberg|local|Spiez,(Frutigen),Kandersteg,(Goppenstein),(Hohtenn),Brig
+line: Rhône Valley|fast|Lausanne,Vevey,Montreux,Martigny,Sion,Visp,Brig
+line: Matterhorn|mountain|Visp,(Stalden-Saas),(St. Niklaus),Zermatt
+line: Furka–Oberalp|mountain|Brig,(Fiesch),(Oberwald),(Realp),Andermatt,(Oberalppass),(Sedrun),Disentis,(Trun),Ilanz,(Reichenau-Tamins),Chur
+line: Schöllenen|mountain|Göschenen,Andermatt
+line: Lake Zurich|fast|Zurich,Ziegelbrücke,Sargans,Landquart,Chur
+line: Albula|mountain|Chur,(Reichenau-Tamins),Thusis,(Tiefencastel),(Filisur),(Bergün/Bravuogn),(Preda),Samedan,St. Moritz
+line: Bernina|mountain|St. Moritz,Pontresina,(Morteratsch),(Ospizio Bernina),(Alp grüm),Poschiavo,(Le Prese),Tirano
+line: Schanfigg|mountain|Chur,(Langwies GR),Arosa
+line: Prättigau|mountain|Landquart,(Küblis),Klosters,Davos
+line: Vereina|mountain|Klosters,(Sagliains),Scuol
+line: Lake Maggiore|local|Bellinzona,Locarno
+line: Centovalli|mountain|Locarno,(Intragna),(Camedo),(Santa Maria Maggiore@IT),Domodossola
+line: Mont Blanc|mountain|Martigny,(Finhaut),(Vallorcine@FR),Chamonix
+line: Birs|main|Basel,Delémont,(Moutier),Biel
+line: Watchmakers|local|Biel,La Chaux-de-Fonds,Neuchâtel
+line: Three Lakes|local|Bern,Neuchâtel
+line: Gruyère|local|Fribourg,Bulle,Gruyères,Montbovon
+line: Rhine Falls|fast|Zurich,Winterthur,Schaffhausen
+line: Thurgau|main|Winterthur,Frauenfeld,Romanshorn
+line: Lake Constance|local|Schaffhausen,(Stein am Rhein),Konstanz,Romanshorn,Rorschach,St. Gallen
+line: Pre-Alps|main|St. Gallen,(Wattwil),Rapperswil,Arth-Goldau,Lucerne
+line: Säntis|mountain|St. Gallen,Herisau,(Urnäsch),Appenzell
+line: Glarus|local|Ziegelbrücke,Glarus,Linthal
+line: Titlis|mountain|Lucerne,(Stans),(Wolfenschiessen),Engelberg
+line: Emmental|local|Bern,Langnau,Lucerne
+line: Rhine Valley|main|St. Gallen,Rorschach,Buchs,Sargans,Chur
