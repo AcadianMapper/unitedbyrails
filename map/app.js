@@ -22,9 +22,9 @@ const L=LN.map((l,i)=>{const k=l.i[0],o={...l,k,ix:i,e:[]};for(let j=1;j<l.s.len
  o.col=k==='X'?PAL[xi++%PAL.length]:null;const st=l.t||l.s;st.forEach(s=>{if(!T[s].lines.includes(i))T[s].lines.push(i)});
  o.cs=[...new Set(st.map(s=>T[s].c))];return o});
 L.forEach(l=>l.e.forEach(e=>{e.kinds.add(l.k);if(l.k==='X')e.x.push(l)}));
-const kindVar={X:'--line',I:'--ic',N:'--night',B:'--bl',F:'--line'};
+const kindVar={X:'--hs',I:'--ic',N:'--night',B:'--bl',F:'--line'};
 const colour=l=>S.colours&&l.col?l.col:`var(${kindVar[l.k]})`;
-const TAG={X:'#1b43bd',I:'#5d6377',N:'#6a1fd0',B:'#00806f',F:'#1b43bd'},DARK={'#e8a900':'#946b00','#f07c00':'#b85800','#5aa800':'#3f7700'};
+const TAG={X:'#c8202d',I:'#0d6f8e',N:'#6b4fa3',B:'#00806f',F:'#1b43bd'},DARK={'#e8a900':'#946b00','#f07c00':'#b85800','#5aa800':'#3f7700'};
 const tag=l=>`<span class="tag" style="background:${S.colours&&l.col?DARK[l.col]||l.col:TAG[l.k]}">${l.i}</span>`;
 // ---------- state ----------
 const S={tab:'trip',colours:false,more:false,train:null,live:false,rate:1,clock:0,rev:false,date:'',time:'08:00',mode:'dep',pick:0,year:2050,line:null,station:null,need:null,from:'',to:'',on:{X:1,I:0,B:0,F:0,N:0},local:store.get('local')==='1',trip:null,q:''};
@@ -62,7 +62,7 @@ function plan(a,b){const N=net(),mm=/^(\d\d):(\d\d)/.exec(S.time)||[0,8,0],m=+mm
 const cv=$('map'),cx=cv.getContext('2d'),box=$('mapbox');let W=0,H=0,dpr=1,v={x:0,y:0,k:.2},raf=0,C={};
 const countryPath=Object.fromEntries(Object.entries(LAND).map(([c,d])=>[c,new Path2D(d)])),otherP=new Path2D(OTHER),lakeP=new Path2D(LAKES);
 const probe=document.createElement('span');probe.hidden=true;document.body.append(probe);
-const readColours=()=>{for(const n of['line','hot','sea','land','other','border','ink','halo','ic','night','bl','soft']){probe.style.color=`var(--${n})`;C[n]=getComputedStyle(probe).color}};
+const readColours=()=>{for(const n of['line','hs','hot','sea','land','other','border','ink','halo','ic','night','bl','soft']){probe.style.color=`var(--${n})`;C[n]=getComputedStyle(probe).color}};
 const dp=(p,e)=>{if(p.length<3)return p;let m=0,j=0;const a=p[0],b=p.at(-1),dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy||1;for(let i=1;i<p.length-1;i++){const t=Math.max(0,Math.min(1,((p[i][0]-a[0])*dx+(p[i][1]-a[1])*dy)/l)),d=Math.hypot(p[i][0]-a[0]-t*dx,p[i][1]-a[1]-t*dy);if(d>m){m=d;j=i}}return m<e?[a,b]:[...dp(p.slice(0,j+1),e).slice(0,-1),...dp(p.slice(j),e)]};
 const smooth=p=>{for(let n=0;n<2&&p.length>2;n++){const r=[p[0]];for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];if(i)r.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25]);if(i<p.length-2)r.push([a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}r.push(p.at(-1));p=r}return p};
 E.forEach(e=>{e.lod=[smooth(dp(e.p,2)),smooth(dp(e.p,6)),smooth(dp(e.p,16))]});
@@ -91,7 +91,7 @@ function draw(){raf=0;const f=focus(),nd=need(),k=v.k;
  const plain=(kd,col,w,dash)=>{cx.strokeStyle=col;cx.lineWidth=w;cx.setLineDash(dash||[]);cx.beginPath();const seen=new Set();L.forEach(l=>{if(l.k!==kd||l.y>S.year)return;l.e.forEach(e=>{if(seen.has(e)||!open(l,e)||(kd!=='N'&&kd!=='X'&&S.on.X&&e.xo.length))return;seen.add(e);shape(e).forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]))})});cx.stroke();cx.setLineDash([])};
  if(shows('F'))plain('F',C.line,1.2/k,[5/k,4/k]);
  if(shows('I'))plain('I',C.ic,wi);if(shows('B'))plain('B',C.bl,wi*1.3);
- if(S.on.X&&!S.colours)plain('X',C.line,wx);else if(S.on.X)L.forEach(l=>{if(l.k!=='X'||l.y>S.year)return;cx.strokeStyle=l.col;cx.lineWidth=wx;trace(l,l.s,wx,true);cx.stroke()});
+ if(S.on.X&&!S.colours)plain('X',C.hs,wx);else if(S.on.X)L.forEach(l=>{if(l.k!=='X'||l.y>S.year)return;cx.strokeStyle=l.col;cx.lineWidth=wx;trace(l,l.s,wx,true);cx.stroke()});
  cx.globalAlpha=1;
  if(S.on.N&&!f||nd==='nights')plain('N',C.night,Math.max(wi*1.6,2.4/k),[9/k,3.5/k]);
  if(nd==='local')plain('B',C.bl,4.5/k);
@@ -106,7 +106,7 @@ function draw(){raf=0;const f=focus(),nd=need(),k=v.k;
   cx.globalAlpha=f&&!hot?.35:1;cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=C.halo;cx.fill();cx.strokeStyle=C.ink;cx.lineWidth=main||hot?1.8:1.2;cx.stroke()}
  if(S.live)drawTrains(f);
  cx.globalAlpha=1;cand.sort((a,b)=>a.pr-b.pr);cx.textBaseline='middle';
- for(const q of cand){const{s,x,y,r}=q;const minor=s.t>1&&!q.hot;if(minor&&k<(s.t===2?.3:.62))continue;const size=s.t===1?14.5:13;cx.font=`${s.t===1||q.hot?600:500} ${size}px "Fira Sans Condensed","Fira Sans",sans-serif`;const t=nm(s),w=cx.measureText(t).width,h=size+1;
+ for(const q of cand){const{s,x,y,r}=q;const minor=s.t>1&&!q.hot;if(minor&&k<(s.t===2?.3:.62))continue;const size=s.t===1?14.5:13;cx.font=`${s.t===1||q.hot?600:500} ${size}px "IBM Plex Sans",sans-serif`;const t=nm(s),w=cx.measureText(t).width,h=size+1;
   const opts=[[x+r+4,y],[x-r-4-w,y],[x-w/2,y-r-h/2-2],[x-w/2,y+r+h/2+2]];for(const[lx,ly]of opts){const b=[lx-1,ly-h/2,lx+w+1,ly+h/2];if(b[0]<2||b[2]>W-2||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;boxes.push(b);cx.strokeStyle=C.halo;cx.lineWidth=3.6;cx.lineJoin='round';cx.globalAlpha=f&&!q.hot?.4:1;cx.strokeText(t,lx,ly);cx.fillStyle=C.ink;cx.fillText(t,lx,ly);cx.globalAlpha=1;break}}
  if(nd==='gauge')E.forEach(e=>{const ga=s=>['Belfast','Derry'].includes(s.n)?1600:gauge(s.c),a=ga(T[e.a]),b=ga(T[e.b]);if(!a||!b||a===b||!e.kinds.size||[...e.kinds].every(q=>q==='F')||Math.abs(a-b)<5)return;const p=e.p[e.p.length>>1],[x,y]=scr(p[0],p[1]);cx.beginPath();cx.arc(x,y,6,0,7);cx.fillStyle='#ffd23c';cx.fill();cx.strokeStyle='#12141c';cx.lineWidth=2;cx.stroke()})}
 let dots=[],count=0;
@@ -114,7 +114,7 @@ E.forEach(e=>{const p=e.lod[0],c=[0];for(let i=1;i<p.length;i++)c.push(c[i-1]+Ma
 function along(e,f){const p=e.lod[0],c=e.cum,d=f*c.at(-1);let a=0,b=c.length-1;while(b-a>1){const m=(a+b)>>1;c[m]<=d?a=m:b=m}const u=(d-c[a])/((c[b]-c[a])||1);return[p[a][0]+(p[b][0]-p[a][0])*u,p[a][1]+(p[b][1]-p[a][1])*u]}
 function drawTrains(f){const N=liveNet(),all=TT.running(N,S.clock);count=all.length;dots=[];const k=v.k;for(const q of all){const l=L[q.R.l],sel=S.train&&q.t===S.train.t,mine=f&&f.lines.some(g=>g.l===q.R.l);if(!sel&&(!shows(l.k)&&!mine||f&&!mine||S.train))continue;if(!mine&&k<.3&&(l.k==='I'||l.k==='B'))continue;
  const a=q.R.st[q.i],b=q.R.st[q.i+1],e=ek[a+'_'+b],[wx,wy]=along(e,a===e.a?q.f:1-q.f),[x,y]=scr(wx,wy);if(x<-9||y<-9||x>W+9||y>H+9)continue;
- const r=sel?8:l.k==='X'||l.k==='N'?Math.min(5,2.6+k*2.2):Math.min(4.2,2+k*2);cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=f?C.hot:S.colours&&l.col||(l.k==='X'||l.k==='F'?C.line:l.k==='I'?C.ic:l.k==='N'?C.night:C.bl);cx.fill();cx.strokeStyle=C.halo;cx.lineWidth=sel?3:1.4;cx.stroke();dots.push([x,y,q])}}
+ const r=sel?8:l.k==='X'||l.k==='N'?Math.min(5,2.6+k*2.2):Math.min(4.2,2+k*2);cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=f?C.hot:S.colours&&l.col||(l.k==='X'?C.hs:l.k==='F'?C.line:l.k==='I'?C.ic:l.k==='N'?C.night:C.bl);cx.fill();cx.strokeStyle=C.halo;cx.lineWidth=sel?3:1.4;cx.stroke();dots.push([x,y,q])}}
 const ZOOM={I:.3,F:.2,B:.5},MAIN=new Set(['London','Paris','Madrid','Lisbon','Rome','Berlin','Vienna','Warsaw','Stockholm','Kyiv','Istanbul','Athens','Dublin','Oslo','Helsinki','Bucharest','Moscow']);
 const shows=k=>S.on[k]||v.k>(ZOOM[k]??9);
 const far=s=>v.k<.2&&!MAIN.has(s.n);
@@ -202,7 +202,7 @@ const today=()=>S.date===todayIso();
 function tripView(){const t=S.trip;
  if(!t)return`<div class="home"><label for="from">From</label><input list="stations" id="from" placeholder="Paris" value="${esc(S.from)}" autocomplete="off"><label for="to">To</label><input list="stations" id="to" placeholder="Budapest" value="${esc(S.to)}" autocomplete="off">${S.err?`<p class="err">${esc(S.err)}</p>`:''}
  <details id="whenbox"${S.when?' open':''}><summary>${S.mode==='arr'?'Arrive by':'Leave after'} ${esc(S.time)}${today()?' today':', '+new Date(S.date+'T12:00').toLocaleDateString('en',{day:'numeric',month:'short'})}</summary><div class="when"><select id="mode" aria-label="Leave or arrive"><option value="dep"${S.mode==='dep'?' selected':''}>Leave after</option><option value="arr"${S.mode==='arr'?' selected':''}>Arrive by</option></select><input type="time" id="time" aria-label="Time" value="${esc(S.time)}"><input type="date" id="date" aria-label="Date" value="${esc(S.date)}"></div></details>
- <button class="act main wide" id="go">Find trains</button></div><p class="links"><button data-t="lines">Lines</button><a href="../country/">Countries</a><button data-t="needs">Why Europe</button></p>`;
+ <button class="act main wide" id="go">Find trains</button></div><p class="links"><button data-t="lines">Lines</button><button data-t="needs">Why Europe</button></p>`;
  let h=back+`<h2>${esc(nm(T[t.a]))} to ${esc(nm(T[t.b]))}</h2>`;if(!t.js.length)return h+`<p>These two aren't linked yet in ${S.year}. Open Layers and move the year forward.</p>`;
  const N=t.N,j=t.js[S.pick]||t.js[0],sl=t.js.find(o=>o!==j&&TT.night(o)),few=S.all?t.js:[...new Set([...t.js.slice(0,3),j,...(sl?[sl]:[])])].sort((a,b)=>t.js.indexOf(a)-t.js.indexOf(b));
  h+=`<div class="opts">${few.map(o=>{const d=dayOf(o.arr,t.b,N)-dayOf(o.dep,t.a,N);return`<button data-pick="${t.js.indexOf(o)}" aria-pressed="${o===j}"><span class="tm"><b>${at(o.dep,t.a,N)}</b> to <b>${at(o.arr,t.b,N)}</b>${d?` <small>+${d}</small>`:''}</span><span class="du">${hm1(o.arr-o.dep)}</span><small>${o.ch?o.ch+(o.ch>1?' changes':' change'):'Direct'}${TT.night(o)?', sleeper':''}</small></button>`}).join('')}</div>`;
@@ -225,7 +225,7 @@ function showStation(i){S.train=null;S.station=i;render()}
 const find=q=>{q=q.trim().toLowerCase();const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const z=plain(q);if(!z)return null;return(T.find(s=>plain(s.n)===z||plain(s.l)===z)||T.find(s=>plain(s.n).startsWith(z)||s.l.split(' / ').some(l=>plain(l).startsWith(z)))||null)};
 function doTrip(f=true){const a=find(S.from),b=find(S.to);S.all=false;S.err=!S.from.trim()||!S.to.trim()?'Fill in both places first.':!a?`No station called "${S.from}". Pick one from the list.`:!b?`No station called "${S.to}". Pick one from the list.`:a===b?'Pick two different stations.':'';S.trip=S.err?null:plan(a.i,b.i);S.pick=0;if(S.trip){S.from=a.n;S.to=b.n;if(f)fit([a.i,b.i,...(S.trip.js[0]?.legs||[]).flatMap(g=>g.s)])}render()}
 const goTrip=(a,b)=>{S.train=S.station=null;S.tab='trip';S.from=a;S.to=b;doTrip()};
-const goHome=()=>{S.train=S.station=S.need=S.line=S.trip=null;S.tab='trip';render();home()};$('brand').onclick=goHome;$('more').onclick=()=>{S.more=!S.more;render(true)};
+const goHome=()=>{S.train=S.station=S.need=S.line=S.trip=null;S.tab='trip';render();home()};SITE.bar('United by Rail','One train network for all of Europe','map/');$('brand').onclick=goHome;$('more').onclick=()=>{S.more=!S.more;render(true)};
 $('panel').addEventListener('toggle',e=>{if(e.target.id==='whenbox')S.when=e.target.open},true);
 $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if('back'in d){if(S.train)S.train=null;else if(S.station!=null)S.station=null;else{const k={needs:'need',lines:'line'}[S.tab];if(!k||S[k]==null){goHome();return}S[k]=null}render()}
@@ -253,7 +253,11 @@ $('speed').onclick=e=>{const b=e.target.closest('[data-rate]');if(!b)return;S.ra
 $('zin').onclick=()=>zoomAt(W/2,H/2,1.5);$('zout').onclick=()=>zoomAt(W/2,H/2,1/1.5);$('zall').onclick=home;
 $('stations').innerHTML=[...T].sort((a,b)=>a.n.localeCompare(b.n)).map(s=>`<option value="${esc(s.n)}">${esc((s.l?s.l+', ':'')+NAMES[s.c])}</option>`).join('');
 function snap(){window.claude?.hot?.snapshot?.(()=>({...S,hadTrip:!!S.trip,trip:null,train:null,v}))}
-function start(d){if(d&&d.tab){const{v:vv,...r}=d;Object.assign(S,r);if(vv){v=vv;first=false}}if(S.rate===1){S.clock=nowBase();}clockUi();readColours();size();if(S.tab==='trip'&&d?.hadTrip)doTrip(false);else render();tick(performance.now())}
+// links from other pages: #trip-paris--vienna, #station-vienna, #line-x8
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/ø/g,'o').replace(/ı/g,'i').replace(/ð/g,'d').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function follow(){const m=/^#(trip|station|line)-(.+)$/.exec(decodeURIComponent(location.hash));if(!m)return;const st=q=>T.find(s=>slug(s.n)===q);if(m[1]==='trip'){const[a,b]=m[2].split('--').map(st);if(a&&b)goTrip(a.n,b.n)}else if(m[1]==='station'){const s=st(m[2]);if(s){showStation(s.i);goTo(s.x,s.y,.45)}}else{const l=L.find(l=>l.i.toLowerCase()===m[2]);if(l)showLine(l.ix)}}
+addEventListener('hashchange',follow);
+function start(d){if(d&&d.tab){const{v:vv,...r}=d;Object.assign(S,r);if(vv){v=vv;first=false}}if(S.rate===1){S.clock=nowBase();}clockUi();readColours();size();if(S.tab==='trip'&&d?.hadTrip)doTrip(false);else render();if(!d?.tab)follow();tick(performance.now())}
 new ResizeObserver(size).observe(box);
 const recolour=()=>{readColours();paint()};new MutationObserver(recolour).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',recolour);
 document.fonts?.ready.then(paint);

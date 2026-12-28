@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>United by Rail</title>
-<meta name="claude:search" content="A trip planner and map for United by Rail, an imagined single passenger rail network for all of Europe. Type two places to get trains with exact times, or tap a station on the quiet blue and white map for its next departures. Lines, countries, moving trains and the years 2030 to 2050 are one tap away.">
+<meta name="claude:search" content="A trip planner and map for United by Rail, an imagined single passenger rail network for all of Europe. Type two places to get trains with exact times, or tap a station on the map for its next departures. Lines, countries, moving trains and the years 2030 to 2050 are one tap away.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Sans+Condensed:wght@500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=5bd3b38e">
-</head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700;7..72,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=20e504eb">
+<link rel="stylesheet" href="../suite/site.css?v=80749dec">
+</head><body class="app map">
+<header></header>
 <main>
 <section id="mapbox">
  <canvas id="map" tabindex="0" role="application" aria-label="Map of the network. Drag to move, scroll or pinch to zoom, arrow keys and plus or minus also work."></canvas>
@@ -17,10 +19,10 @@
  <div id="key" hidden></div>
 </section>
 <aside>
- <header><button id="brand"><svg viewBox="0 0 64 40" width="42" height="26" aria-hidden="true"><path d="M2 5h12c11 0 11 15 22 15"/><path d="M2 20h60"/><path d="M2 35h12c11 0 11-15 22-15"/></svg><h1>United by Rail</h1></button></header>
+ 
  <div id="panel" tabindex="-1"></div>
 </aside>
 </main>
 <datalist id="stations"></datalist>
-<script src="land.js?v=a6b9d313"></script><script src="data.js?v=2143ef73"></script><script src="times.js?v=552d8c00"></script><script src="timetable.js?v=b73e0d3c"></script><script src="app.js?v=98b6532a"></script>
+<script src="../suite/site.js?v=7d36da8b"></script><script src="land.js?v=a6b9d313"></script><script src="data.js?v=2143ef73"></script><script src="times.js?v=552d8c00"></script><script src="timetable.js?v=b73e0d3c"></script><script src="app.js?v=5bb5d30d"></script>
 </body></html>

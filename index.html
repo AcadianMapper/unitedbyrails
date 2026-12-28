@@ -1,4 +1,26 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>United by Rail</title><meta http-equiv="refresh" content="0;url=map/"></head>
-<body><p><a href="map/">Open the United by Rail map</a></p></body></html>
+<html lang="en"><head><meta charset="utf-8">
+<title>United by Rail</title>
+<meta name="description" content="An imagined train network joining 50 European countries.">
+<meta name="claude:search" content="The front page of United by Rail, an imagined train network joining 50 European countries. It shows the network drawing itself in, a line, a trip and a station picked for today, a station finder, and a card for each part of the site.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700;7..72,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="suite/suite.css?v=642c3e92"><link rel="stylesheet" href="suite/site.css?v=80749dec"><link rel="stylesheet" href="suite/home.css?v=bda4d1e6">
+</head><body class="home">
+<div class="wrap top">
+ <div class="kick">An imagined passenger network · 50 countries · 2030–2050</div>
+ <h1>United by Rail</h1>
+ <p class="lead">One train network for all of Europe, from the Atlantic to the Caucasus, on one timetable and one ticket.</p>
+ <div class="hero" id="hero"></div>
+ <div class="nums" id="nums"></div>
+</div>
+<main class="wrap">
+ <h2>Today on the network</h2><p class="sub" id="day"></p><div class="today" id="today"></div>
+ <h2>Find a station</h2><p class="sub">Go straight to its trains, or start a trip from there.</p>
+ <div class="find"><input id="q" list="stations" autocomplete="off" placeholder="Type a city" aria-label="Station"><div id="res" aria-live="polite"></div></div>
+ <h2>Explore</h2><p class="sub" id="count"></p><div class="apps" id="apps"></div>
+</main>
+<footer class="wrap">United by Rail is an imagined network, drawn over real places and mostly along real tracks. The lines, times and prices are invented, and you cannot buy a ticket for it.</footer>
+<script src="suite/site.js?v=7d36da8b"></script><script src="map/land.js?v=a6b9d313"></script><script src="map/data.js?v=2143ef73"></script><script src="map/times.js?v=552d8c00"></script><script src="map/timetable.js?v=b73e0d3c"></script>
+<script src="suite/towns.js?v=afc9aa69"></script><script src="suite/core.js?v=583f15ab"></script><script src="suite/home.js?v=532fb156"></script>
+</body></html>
