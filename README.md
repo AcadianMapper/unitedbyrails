@@ -1,6 +1,6 @@
 # United by Rail
 
-One imagined passenger railway for all of Europe: 50 countries, 382 stations and 192 lines, growing from 2030 to 2050.
+One imagined passenger railway for all of Europe: 50 countries, 382 stations and 192 lines, growing from 2030 to 2050, with a full timetable.
 
 | Folder | What it is |
 |---|---|
@@ -25,8 +25,10 @@ curl -L -o geo/lakes.json https://raw.githubusercontent.com/nvkelso/natural-eart
 npm run build
 ```
 
+The departure minutes are in `map/times.js`. After changing lines, run `npm run times` to choose new ones, so that trains still meet at the big stations. How the timetable works is in `map/timetable.js`.
+
 Each line is `id|name|opening year|stations`. IDs start with X for express, R for InterCity (shown as IC), N for night, B for borderland and F for sea.
 
 ## Notes
 
-The network is fiction. Most lines follow real railway routes from [Natural Earth](https://www.naturalearthdata.com/), and lines that need new track are marked. Journey times are estimates.
+The network is fiction. Most lines follow real railway routes from [Natural Earth](https://www.naturalearthdata.com/), and lines that need new track are marked. The timetable is invented: running times come from distance and typical speeds.
