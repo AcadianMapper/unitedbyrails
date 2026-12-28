@@ -108,7 +108,7 @@ function hideStep(){const t=G.teams[0];if(G.over)return;if(G.held){spend(t,60);G
  if(t.t>=G.end)over(true,`You were never found. ${dur(G.end-G.t0)} free.`)}
 // ---------- screen ----------
 const act=(a,b,c='',off)=>`<button class="act ${c}" data-a="${a}"${off?' disabled':''}>${b}</button>`;
-const panel=h=>{const p=$('panel');p.innerHTML=h};
+const panel=h=>{document.body.classList.remove('browse');document.body.classList.toggle('playing',!!(G||P||C));$('panel').innerHTML=h};
 function scoreRows(){const m=mode();if(m.solo||m.hide)return'';return G.teams.map((t,i)=>{const x=m.chase?(t.role==='runner'?(G.need?`${t.done.length} of ${G.need}`:'running'):'chasing'):m.unit==='€'?'€'+fmt(val(m,i)):m.race?(t.fin?'finished':G.cps.length?`${m.score(G,t)} of ${G.cps.length+1}`:at(t.t,t.at)):`${fmt(val(m,i))} ${m.unit}`;return`<div class="team${!m.chase&&G.turn===i&&!G.over?' on':''}"><i style="background:${DOT[i]}"></i><b>${t.n}</b><span>${x}</span></div>`}).join('')}
 const feed=()=>G.log.length?`<details${UI.feed?' open':''} data-d="feed"><summary>What has happened</summary><ul class="feed">${G.log.slice(0,40).map(e=>`<li>${e.w>=0?`<b>${G.teams[e.w].n}</b> `:''}${esc(e.x)}</li>`).join('')}</ul></details>`:'';
 function draw(){if(!G)return;const m=mode();if(G.over)return drawOver();if(m.hide&&G.role==='hider')return drawHider();

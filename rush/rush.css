@@ -7,3 +7,10 @@
 .score{font-size:44px;font-weight:600;line-height:1.1;margin:4px 0}.stars{color:var(--gold);font-size:30px;letter-spacing:3px;line-height:1.2}.stars span{color:var(--rule)}
 .chap{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center}.chap .num{width:30px;height:30px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-weight:600}.chap.done .num{background:var(--good);color:var(--bg)}
 .pulse{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}.pulse .act{min-width:64px}
+/* Rail Rush keeps its own warmer look, as in America by Rail. */
+:root{--rushwall:light-dark(#f1eee8,#13120f)}
+.rush{--wall:var(--rushwall);--bg:light-dark(#fffdfa,#191814);--ink:light-dark(#1b1a17,#f1ede5);--soft:light-dark(#6a655c,#a39d92);--rule:light-dark(#ddd8cf,#2f2c27);--tint:light-dark(#f5f1ea,#22211d);--field:light-dark(#cfc8bc,#46423a);--brand:light-dark(#1b1a17,#c94a14);--link:light-dark(#b8420f,#ff8a5c);--head:"Bricolage Grotesque","Arial Black",sans-serif}
+.rush h1,.rush h2{font-weight:800}.rush h1 em{font-style:normal;color:light-dark(#c94a14,#ff7a45)}.rush #tabs [aria-current]{border-color:light-dark(#c94a14,#ff7a45)}.playing #tabs{display:none}
+.browse.app main{grid-template-columns:minmax(0,1fr) 34%}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:10px;margin:10px 0 18px}.gcard{display:flex;flex-direction:column;gap:4px;text-align:left;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:inherit;font:inherit;padding:13px 14px;text-decoration:none}button.gcard,a.gcard{cursor:pointer}button.gcard:hover,a.gcard:hover{border-color:light-dark(#c94a14,#ff7a45)}.gcard i{font:600 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:light-dark(#b8420f,#ff8a5c)}.gcard b{font:800 18px/1.2 var(--head)}.gcard>span{font-size:14px;line-height:1.45;color:var(--soft)}.gcard .acts{margin:auto 0 0;padding-top:8px}
+@media(max-width:860px){.browse.app main{grid-template:minmax(0,1fr)/minmax(0,1fr)}.browse #mapbox{display:none}.browse aside{grid-row:1}}

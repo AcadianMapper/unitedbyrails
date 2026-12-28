@@ -19,12 +19,13 @@ const box=c=>{const n=(LAND[c]||'').match(/-?\d+/g)||[];let a=1e9,b=1e9,x=-1e9,y
 const list=Object.keys(NAMES).sort((a,b)=>!!DEPTH[b]-!!DEPTH[a]||NAMES[a].localeCompare(NAMES[b])),tiny={VA:1,MC:1,SM:1};
 $('grid').innerHTML=list.map(c=>{const[a,b,w,h]=box(c),dot=tiny[c]||!(w>0);return`<button data-c="${c}" class="${DEPTH[c]?'deep':''}"><svg viewBox="${dot?'0 0 90 90':`${a} ${b} ${Math.max(1,w)} ${Math.max(1,h)}`}" aria-hidden="true"><path d="${dot?'M38 45a7 7 0 1 0 14 0a7 7 0 1 0-14 0Z':LAND[c]}"/></svg>${esc(NAMES[c])}</button>`}).join('');
 $('grid').insertAdjacentHTML('beforebegin','<p id="note"><i></i>Local lines and towns added. More countries are on the way.</p>');
+SITE.bar('Country by country','United by Rail, one country at a time','country/');$('brand').onclick=()=>{location.hash=''};
 $('q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#grid button').forEach(b=>b.hidden=!NAMES[b.dataset.c].toLowerCase().includes(q))});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=[...document.querySelectorAll('#grid button')].find(b=>!b.hidden);if(b)location.hash=b.dataset.c}});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.c});$('all').onclick=()=>{location.hash=''};
 // ---------- one country ----------
 let C=null,shape=null,parts=[],exits=[],inC=[],sel=null,W=0,H=0,dpr=1,v={x:0,y:0,k:1},kmin=.1,raf=0;const cv=$('map'),cx=cv.getContext('2d'),col={},probe=document.createElement('span');probe.hidden=true;document.body.append(probe);
-const colours=()=>{for(const n of['ground','land','line','local','hot','ink','soft']){probe.style.color=`var(--${n})`;col[n]=getComputedStyle(probe).color}};
+const colours=()=>{for(const n of['hs','ground','land','line','local','hot','ink','soft']){probe.style.color=`var(--${n})`;col[n]=getComputedStyle(probe).color}};
 const local=l=>l.k==='R'||l.k==='B',other=(e)=>T[e.a].c===C?e.b:e.a;
 async function openCountry(c){C=c;sel=null;$('pick').hidden=true;$('one').hidden=false;document.title=NAMES[c]+' by rail';scrollTo(0,0);let d=LAND[c]||'';try{const r=await fetch('shapes/'+c+'.txt');if(r.ok)d=await r.text()}catch{}if(C!==c)return;shape=new Path2D(d);
  inC=T.filter(s=>s.c===c);const its=new Set(inC.map(s=>s.i)),mine=l=>l.k!=='N'&&l.k!=='F';
@@ -41,14 +42,14 @@ const scr=(x,y)=>[(x-v.x)*v.k+W/2,(y-v.y)*v.k+H/2],paint=()=>{if(!raf)raf=reques
 const trace=p=>p.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));
 const route=()=>!sel?[]:sel.legs?sel.legs.map(g=>[L[g.l],g.s]):sel.line!=null?[[L[sel.line],L[sel.line].s]]:[];
 function draw(){raf=0;if(!shape)return;const k=v.k,rt=route();cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=col.ground;cx.fillRect(0,0,W,H);cx.setTransform(dpr*k,0,0,dpr*k,dpr*(W/2-v.x*k),dpr*(H/2-v.y*k));cx.fillStyle=col.land;cx.fill(shape);cx.lineJoin=cx.lineCap='round';
- cx.globalAlpha=rt.length?.3:1;for(const loc of[true,false]){cx.strokeStyle=loc?col.local:col.line;cx.lineWidth=(loc?1.8:3)/k;cx.beginPath();parts.forEach(p=>p.loc===loc&&trace(p.p));cx.stroke()}cx.globalAlpha=1;
+ cx.globalAlpha=rt.length?.3:1;for(const loc of[true,false]){cx.strokeStyle=loc?col.local:col.hs;cx.lineWidth=(loc?1.8:3)/k;cx.beginPath();parts.forEach(p=>p.loc===loc&&trace(p.p));cx.stroke()}cx.globalAlpha=1;
  const hot=new Set();if(rt.length){cx.strokeStyle=col.hot;cx.lineWidth=4.5/k;cx.beginPath();for(const[,s]of rt)for(let i=1;i<s.length;i++){const e=ek[s[i-1]+'_'+s[i]],p=parts.find(q=>q.e===e);if(p){trace(p.p);hot.add(s[i-1]);hot.add(s[i])}else if(sel.legs){trace(e.p);hot.add(s[i-1]);hot.add(s[i])}}cx.stroke()}
  cx.setTransform(dpr,0,0,dpr,0,0);const boxes=[];const put=(t,x,y,r,f,c,big)=>{cx.font=f;const w=cx.measureText(t).width,h=15;for(const over of big?[0,1]:[0])for(const[a,b]of[[x+r+4,y],[x-r-4-w,y],[x-w/2,y-r-10],[x-w/2,y+r+10],[x+r-1,y-r-9],[x+r-1,y+r+9],[x-r+1-w,y-r-9],[x-r+1-w,y+r+9]]){const q=[a-2,b-h/2,a+w+2,b+h/2];if(q[0]<2||q[2]>W-2||boxes.some(o=>!(over&&o.dot)&&q[0]<o[2]&&q[2]>o[0]&&q[1]<o[3]&&q[3]>o[1]))continue;boxes.push(q);cx.lineWidth=4;cx.strokeStyle=col.land;cx.strokeText(t,a,b);cx.fillStyle=c;cx.fillText(t,a,b);return}};cx.textBaseline='middle';
  const pts=[...inC,...(sel?.legs?[...hot].map(i=>T[i]).filter(s=>!inC.includes(s)):[])].sort((a,b)=>(hot.has(b.i)-hot.has(a.i))||a.t-b.t);const seen=[];
  const small=W<600&&k<kmin*3&&inC.length>40; // on a phone, small towns wait until you zoom in
  for(const s of pts){if(small&&s.t>3&&!hot.has(s.i)&&sel?.st!==s.i)continue;const[x,y]=scr(s.x,s.y);if(x<-9||y<-9||x>W+9||y>H+9)continue;const on=!rt.length||hot.has(s.i),r=s.t<3?5:s.t===3?4:3;cx.globalAlpha=on?1:.35;cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=col.land;cx.fill();cx.lineWidth=2;cx.strokeStyle=sel?.st===s.i?col.hot:col.ink;cx.stroke();boxes.push(Object.assign([x-r,y-r,x+r,y+r],{dot:s.t>2}));if(on)seen.push([s,x,y,r])}
- cx.globalAlpha=1;for(const[s,x,y,r]of seen)put(s.n,x,y,r,`${s.t<4?600:500} ${s.t<3?16:s.t===3?14.5:13}px "Fira Sans Condensed","Fira Sans",sans-serif`,col.ink,s.t<3);
- if(!rt.length){const done=new Set();for(const e of exits){if(done.has(e.s.i)||inC.includes(e.s))continue;done.add(e.s.i);const[x,y]=scr(e.x,e.y);put('to '+e.s.n,x,y,2,'500 13px "Fira Sans Condensed","Fira Sans",sans-serif',col.soft)}}}
+ cx.globalAlpha=1;for(const[s,x,y,r]of seen)put(s.n,x,y,r,`${s.t<4?600:500} ${s.t<3?16:s.t===3?14.5:13}px "IBM Plex Sans",sans-serif`,col.ink,s.t<3);
+ if(!rt.length){const done=new Set();for(const e of exits){if(done.has(e.s.i)||inC.includes(e.s))continue;done.add(e.s.i);const[x,y]=scr(e.x,e.y);put('to '+e.s.n,x,y,2,'500 13px "IBM Plex Sans",sans-serif',col.soft)}}}
 const size=()=>{const r=$('box').getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr};
 const zoom=(px,py,f)=>{const a=(px-W/2)/v.k+v.x,b=(py-H/2)/v.k+v.y;v.k=Math.max(kmin,Math.min(20,v.k*f));v.x=a-(px-W/2)/v.k;v.y=b-(py-H/2)/v.k;paint()};
 // ---------- panel ----------

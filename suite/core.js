@@ -61,21 +61,20 @@ const tripFor=(j,day)=>({f:fareOf(j),km:j.legs.reduce((a,g)=>a+legKm(g),0),x:j.l
 // ---------- small helpers ----------
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/ø/g,'o').replace(/ı/g,'i').replace(/ð/g,'d').replace(/ß/g,'ss');
 function find(q){q=plain((q||'').trim());if(!q)return null;const e=T.find(s=>plain(s.n)===q||plain(s.n.replace(/ FR$/,''))===q||s.l&&plain(s.l)===q||plain(label(s.i))===q);if(e)return e.i;const c=T.filter(s=>plain(s.n).startsWith(q)||s.l&&plain(s.l).startsWith(q)).sort((a,b)=>a.t-b.t||b.pop-a.pop)[0];return c?c.i:null}
+const slug=t=>plain(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const label=i=>nm(i)+', '+NAMES[T[i].c];
-const TAG={X:'#1b43bd',I:'#5d6377',N:'#6a1fd0',B:'#00806f',F:'#1b43bd'};
+const TAG={X:'#c8202d',I:'#0d6f8e',N:'#6b4fa3',B:'#00806f',F:'#1b43bd'};
 const tag=l=>`<span class="tag" style="background:${TAG[l.k]}">${l.i}</span>`;
 function rng(seed){let h=2166136261;for(const c of String(seed))h=Math.imul(h^c.charCodeAt(0),16777619);const f=()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296};f();return f}
 const pick=(r,a)=>a[Math.floor(r()*a.length)],shuffle=(r,a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let toastT;function toast(t){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.append(e)}e.textContent=t;e.className='on';clearTimeout(toastT);toastT=setTimeout(()=>e.className='',2800)}
 // ---------- header and station list ----------
-const PAGES=[['map/','Map'],['companion/','Companion'],['rush/','Rail Rush'],['wiki/','Wiki'],['builder/','Rail Builder']];
-function header(title,here){const h=document.querySelector('header');h.innerHTML=`<button id="brand"><svg viewBox="0 0 64 40" width="42" height="26" aria-hidden="true"><path d="M2 5h12c11 0 11 15 22 15"/><path d="M2 20h60"/><path d="M2 35h12c11 0 11-15 22-15"/></svg><h1>${title}</h1></button><details id="menu"><summary>Menu</summary><nav><a href="../index.html">Home</a>${PAGES.map(([u,n])=>`<a href="../${u}index.html"${n===here?' aria-current="page"':''}>${n}</a>`).join('')}<button id="localn">${local?'Show English names':'Show local names'}</button></nav></details>`;
- document.addEventListener('click',e=>{if(!e.target.closest('#menu'))$('menu').open=false});
- $('localn').onclick=()=>{local=!local;store.set('local-names',local);$('localn').textContent=local?'Show English names':'Show local names';$('menu').open=false;fillList();document.dispatchEvent(new Event('names'))}}
+function header(title,sub,here){const t=()=>local?'English names':'Local names';SITE.bar(title,sub,here,'<button class="ln"></button>');document.getElementById('site').insertAdjacentHTML('beforeend','<button class="ln"></button>');
+ const all=document.querySelectorAll('.ln');all.forEach(b=>{b.textContent=t();b.onclick=()=>{local=!local;store.set('local-names',local);all.forEach(b=>b.textContent=t());$('menu').open=false;fillList();document.dispatchEvent(new Event('names'))}})}
 function fillList(){let d=$('stations');if(!d){d=document.createElement('datalist');d.id='stations';document.body.append(d)}d.innerHTML=T.map(s=>`<option value="${esc(label(s.i))}">`).join('')}
 // ---------- map ----------
 let land;
-const PROBES=['line','hot','sea','land','other','border','ink','halo','soft','good','gold','night'];
+const PROBES=['hs','ic','line','hot','sea','land','other','border','ink','halo','soft','good','gold','night'];
 function createMap(cv,opt={}){
  land??={c:Object.fromEntries(Object.entries(LAND).map(([c,d])=>[c,new Path2D(d)])),o:new Path2D(OTHER),k:new Path2D(LAKES)};
  const cx=cv.getContext('2d'),box=cv.parentElement;let W=0,H=0,dpr=1,raf=0,C={},anim=0,first=true;const v={x:-250,y:250,k:.1};
@@ -92,15 +91,15 @@ function createMap(cv,opt={}){
   cx.fillStyle=C.other;cx.fill(land.o);
   for(const c in land.c){const f=o.fills&&(o.fills[c]??o.fills[c==='NI'?'GB':c]);cx.fillStyle=f?css(f):C.land;cx.fill(land.c[c])}
   cx.strokeStyle=C.border;cx.lineWidth=1/k;for(const c in land.c)cx.stroke(land.c[c]);cx.fillStyle=C.sea;cx.fill(land.k);
-  if(o.lines){cx.strokeStyle=C.line;cx.globalAlpha=o.faint?.28:.8;for(const kd of o.lines){cx.lineWidth=(kd==='X'?(o.faint?1.3:2):1)/k;cx.setLineDash(kd==='F'?[5/k,4/k]:[]);if(kd!=='X'&&k<.13&&!o.faint)cx.globalAlpha=.35;cx.beginPath();const seen=new Set();for(const l of L)if(l.k===kd)for(const e of l.e)if(!seen.has(e.i)){seen.add(e.i);edge(e)}cx.stroke();cx.globalAlpha=o.faint?.28:.8}cx.setLineDash([]);cx.globalAlpha=1}
+  const quiet=o.faint||o.paths.length>0;if(o.lines){const al=quiet?.22:.9;for(const kd of [...o.lines].sort((a,b)=>(a==='X')-(b==='X'))){cx.globalAlpha=al;cx.strokeStyle={X:C.hs,I:C.ic,N:C.night}[kd]||C.line;cx.lineWidth=(kd==='X'?(quiet?1.4:2.3):1)/k;cx.setLineDash(kd==='F'?[5/k,4/k]:[]);if(kd!=='X'&&k<.13&&!quiet)cx.globalAlpha=.55;cx.beginPath();const seen=new Set();for(const l of L)if(l.k===kd)for(const e of l.e)if(!seen.has(e.i)){seen.add(e.i);edge(e)}cx.stroke()}cx.setLineDash([]);cx.globalAlpha=1}
   for(const p of o.paths){cx.strokeStyle=css(p.c||'hot');cx.lineWidth=(p.w||4.5)/k;cx.globalAlpha=p.a||1;cx.setLineDash(p.dash?p.dash.map(d=>d/k):[]);cx.beginPath();if(p.xy)p.xy.forEach((q,i)=>i?cx.lineTo(...q):cx.moveTo(...q));else M.trace(p.seq);cx.stroke()}cx.setLineDash([]);cx.globalAlpha=1;
   cx.setTransform(dpr,0,0,dpr,0,0);
   if(o.extra)o.extra(cx,M);
   const marked=new Set(o.marks.filter(m=>m.s!==undefined).map(m=>m.s));
-  if(o.dots)for(const s of T){if(o.only&&!o.only.has(s.i))continue;if(s.t===3&&k<.17&&!o.only||s.t===2&&k<.09&&!o.only)continue;const[x,y]=scr(s.x,s.y);if(x<-9||y<-9||x>W+9||y>H+9||marked.has(s.i))continue;cx.beginPath();cx.arc(x,y,o.only?5:s.t===1?3.6:2.6,0,7);cx.fillStyle=o.only?C.hot:C.halo;cx.fill();cx.strokeStyle=o.only?C.halo:C.line;cx.lineWidth=1.4;cx.stroke()}
+  if(o.dots)for(const s of T){if(o.only&&!o.only.has(s.i))continue;if(s.t===3&&k<.17&&!o.only||s.t===2&&k<.09&&!o.only)continue;const[x,y]=scr(s.x,s.y);if(x<-9||y<-9||x>W+9||y>H+9||marked.has(s.i))continue;cx.beginPath();cx.arc(x,y,o.only?5:s.t===1?3.6:2.6,0,7);cx.fillStyle=o.only?C.hot:C.halo;cx.fill();cx.strokeStyle=o.only?C.halo:C.ink;cx.lineWidth=1.3;cx.stroke()}
   const boxes=[];const hit=(b)=>boxes.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]);
-  const text=(t,x,y,sz,wt,col,force,off=8)=>{cx.font=`${wt} ${sz}px "Fira Sans",system-ui,sans-serif`;const w=cx.measureText(t).width;for(const[dx,al]of[[off,'left'],[-off,'right']]){const b=al==='left'?[x+dx-2,y-sz*.7,x+dx+w+2,y+sz*.7]:[x+dx-w-2,y-sz*.7,x+dx+2,y+sz*.7];if((hit(b)||b[0]<0||b[2]>W)&&!(force&&al==='right'))continue;boxes.push(b);cx.textAlign=al;cx.textBaseline='middle';cx.lineWidth=3.5;cx.strokeStyle=C.halo;cx.strokeText(t,x+dx,y);cx.fillStyle=col;cx.fillText(t,x+dx,y);return}};
-  for(const m of o.marks){const[x,y]=m.s!==undefined?scr(T[m.s].x,T[m.s].y):scr(m.x,m.y);if(x<-20||y<-20||x>W+20||y>H+20)continue;const r=m.r||7;cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=css(m.c||'hot');cx.fill();cx.strokeStyle=C.halo;cx.lineWidth=2.5;cx.stroke();if(m.t){cx.fillStyle='#fff';cx.font='700 12px "Fira Sans",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(m.t,x,y+.5)}boxes.push([x-r,y-r,x+r,y+r]);if(m.n)m._=[x,y,r+4]}
+  const text=(t,x,y,sz,wt,col,force,off=8)=>{cx.font=`${wt} ${sz}px "IBM Plex Sans",system-ui,sans-serif`;const w=cx.measureText(t).width;for(const[dx,al]of[[off,'left'],[-off,'right']]){const b=al==='left'?[x+dx-2,y-sz*.7,x+dx+w+2,y+sz*.7]:[x+dx-w-2,y-sz*.7,x+dx+2,y+sz*.7];if((hit(b)||b[0]<0||b[2]>W)&&!(force&&al==='right'))continue;boxes.push(b);cx.textAlign=al;cx.textBaseline='middle';cx.lineWidth=3.5;cx.strokeStyle=C.halo;cx.strokeText(t,x+dx,y);cx.fillStyle=col;cx.fillText(t,x+dx,y);return}};
+  for(const m of o.marks){const[x,y]=m.s!==undefined?scr(T[m.s].x,T[m.s].y):scr(m.x,m.y);if(x<-20||y<-20||x>W+20||y>H+20)continue;const r=m.r||7;cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=css(m.c||'hot');cx.fill();cx.strokeStyle=C.halo;cx.lineWidth=2.5;cx.stroke();if(m.t){cx.fillStyle='#fff';cx.font='700 12px "IBM Plex Sans",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(m.t,x,y+.5)}boxes.push([x-r,y-r,x+r,y+r]);if(m.n)m._=[x,y,r+4]}
   for(const m of o.marks)if(m.n&&m._){text(m.n,m._[0],m._[1],14,600,C.ink,true,m._[2]);m._=null}
   if(o.names){const far=k<.2;for(const t of[1,2,3]){if(t===2&&k<.2||t===3&&k<.42)continue;for(const s of T)if(s.t===t&&!marked.has(s.i)&&(!far||s.pop>1.1e6||s.n==='Lisbon'||s.n==='Oslo'||s.n==='Athens')&&!(o.only&&!o.only.has(s.i))){const[x,y]=scr(s.x,s.y);if(x<0||y<0||x>W||y>H)continue;text(nm(s),x,y,t===1?13.5:13,t===1?500:400,C.ink)}}}
   if(o.over)o.over(cx,M)}
@@ -129,5 +128,5 @@ const zoomButtons=M=>{const d=document.createElement('div');d.id='zoom';d.innerH
 function legsHtml(j,N=net()){const d0=dayOf(j.dep,j.legs[0].s[0],N);return j.legs.map((g,gi)=>{const l=L[g.l],pv=j.legs[gi-1],a=g.s[0],b=g.s.at(-1),pd=(m,s)=>{const d=dayOf(m,s,N)-d0;return at(m,s,N)+(d?` <small>+${d} day${d>1?'s':''}</small>`:'')};
  return(pv?`<p class="change">Change at ${esc(nm(a))}, ${dur(g.dep-pv.arr)}</p>`:'')+`<div class="leg">${tag(l)}<div><b>${pd(g.dep,a)} ${esc(nm(a))}</b><small>${KIND[l.k]} towards ${esc(nm(TT_end(g)))}, ${dur(g.arr-g.dep)}</small><b>${pd(g.arr,b)} ${esc(nm(b))}</b></div></div>`}).join('')}
 const TT_end=g=>g.t.r.st[g.t.b];
-return{$,esc,store,NAMES,the,COUNTRIES,CAPS,CAPST,GAUGE,gauge,NB,JOIN,KIND,T,L,E,ek,byName,byCountry,nm,label,find,plain,TT,net,at,hhmm,dayOf,nowBase,todayIso,pad,dur,dist,lonlat,fmt,legKm,quick,fare,fareOf,RATE,PASSES,tripFor,tag,TAG,rng,pick,shuffle,toast,header,fillList,createMap,zoomButtons,legsHtml,ZONE,UTC,SPEED,get local(){return local}}
+return{$,esc,slug,store,NAMES,the,COUNTRIES,CAPS,CAPST,GAUGE,gauge,NB,JOIN,KIND,T,L,E,ek,byName,byCountry,nm,label,find,plain,TT,net,at,hhmm,dayOf,nowBase,todayIso,pad,dur,dist,lonlat,fmt,legKm,quick,fare,fareOf,RATE,PASSES,tripFor,tag,TAG,rng,pick,shuffle,toast,header,fillList,createMap,zoomButtons,legsHtml,ZONE,UTC,SPEED,get local(){return local}}
 })();

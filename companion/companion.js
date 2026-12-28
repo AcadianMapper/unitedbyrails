@@ -5,7 +5,8 @@ const N=()=>UBR.net(),at=(m,s)=>UBR.at(m,s);
 const act=(a,b,c='',off)=>`<button class="act ${c}" data-a="${a}"${off?' disabled':''}>${b}</button>`;
 const panel=h=>{$('panel').innerHTML=h};
 const base=(o={})=>M.set({fills:null,lines:'XI',faint:false,paths:[],marks:[],only:null,extra:null,over:null,names:true,dots:true,...o});
-const back='<button class="back" data-a="view:trip">Back</button>';
+const back='';
+const TABS=[['trip','Journey Planner'],['live','Live trains'],['board','Departures'],['passport','Passport'],['passes','Fare Advisor'],['words','Station words'],['poster','Poster Maker'],['tycoon','Rail Tycoon']];
 const stationField=(id,l,v)=>`<label for="${id}">${l}</label><input id="${id}" list="stations" autocomplete="off" value="${esc(v??'')}">`;
 const read=(id,what)=>{const v=$(id).value.trim(),i=find(v);if(i===null)UBR.toast(v?`No station called ${v}.`:`Fill in ${what} first.`);return i};
 const log=()=>store.get('passport',[]);
@@ -21,9 +22,7 @@ function know(j){const x=cross(j),seen=new Set(),cs=[...new Set(j.legs.flatMap(g
  return o.length?`<details open><summary>Good to know on the way</summary><ul class="know">${o.join('')}</ul></details>`:''}
 function trip(){const ex=[['Paris','Vienna'],['Dublin','Rome'],['Warsaw','Lisbon']];
  if(!S.js){panel(`<div class="home"><h2>Where are you going?</h2>${stationField('from','From',S.from)}${stationField('to','To',S.to)}${act('plan','Find trains','main wide')}</div>
- <p class="soft" style="margin-top:14px">Try ${ex.map(([a,b])=>`<button class="text" style="display:inline;min-height:32px;font-size:14px" data-a="go:${byName[a]}-${byName[b]}">${a} to ${b}</button>`).join(', ')}.</p>
- <h3 style="margin-top:26px">Also here</h3>${[['board','Departures','The next trains from any station'],['live','Trains right now','Watch them all move'],['passport','My passport','Stamps for the countries you have been to']].map(([k,n,b])=>`<button class="row" data-a="view:${k}"><span class="g"><b>${n}</b><small>${b}</small></span></button>`).join('')}
- <details><summary>More</summary>${[['passes','Which ticket?','Compare tickets and passes'],['words','Station words','Five words in 30 languages'],['poster','Make a poster','Your favourite line, for the wall'],['tycoon','Build the network','A small game: 20 years, one budget']].map(([k,n,b])=>`<button class="row" data-a="view:${k}"><span class="g"><b>${n}</b><small>${b}</small></span></button>`).join('')}<a class="row" href="../builder/index.html"><span class="g"><b>Rail Builder</b><small>Draw your own lines</small></span></a></details>`);base();if(!S.kept){M.home();S.kept=1}return}
+ <p class="soft" style="margin-top:14px">Try ${ex.map(([a,b])=>`<button class="text" style="display:inline;min-height:32px;font-size:14px" data-a="go:${byName[a]}-${byName[b]}">${a} to ${b}</button>`).join(', ')}.</p>`);base();if(!S.kept){M.home();S.kept=1}return}
  const j=S.js[S.pick],a=j.legs[0].s[0],b=j.legs.at(-1).s.at(-1);
  panel(`<button class="back" data-a="clear">New trip</button><h2>${esc(nm(a))} to ${esc(nm(b))}</h2><div class="acts" style="margin-top:0"><label for="ptime" style="align-self:center">Leave after</label><input type="time" id="ptime" value="${S.time}" style="width:130px;margin:0"></div>
  <div class="opts">${S.js.map((q,i)=>`<button data-a="pick:${i}" ${i===S.pick?'style="border-color:var(--link);background:var(--tint)"':''}><span class="pick"><b>${at(q.dep,a)} to ${at(q.arr,b)}${UBR.dayOf(q.arr,b)>UBR.dayOf(q.dep,a)?` <small>+${UBR.dayOf(q.arr,b)-UBR.dayOf(q.dep,a)} day</small>`:''}</b><span style="text-align:right">${dur(q.arr-q.dep)}</span><small>${q.ch?q.ch+(q.ch>1?' changes':' change'):'No changes'}</small><small style="text-align:right">€${UBR.fareOf(q)}</small></span></button>`).join('')}</div>
@@ -79,7 +78,7 @@ function words(){const c=W.c,cs=COUNTRIES.filter(c=>SPEAK[c]);panel(`${back}<h2>
 const PO={l:0,s:0,t:''},LOOK=[['#1b43bd','#ffffff','#ffd23c'],['#fffaf0','#12141c','#e2132f'],['#0d3b2e','#f3f6ee','#ff9d5c'],['#e2132f','#ffffff','#12141c']];
 function posterSvg(){const l=L[PO.l],[bg,fg,ac]=LOOK[PO.s],st=l.st,pts=l.s.map(s=>[T[s].x,T[s].y]),path=[];for(let i=1;i<l.s.length;i++){const e=ek[l.s[i-1]+'_'+l.s[i]],p=e.a===l.s[i-1]?e.p:[...e.p].reverse();path.push(...p)}
  const xs=path.map(p=>p[0]),ys=path.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0||1,h=Math.max(...ys)-y0||1,k=Math.min(420/w,430/h),ox=300-w*k/2,oy=370-h*k/2,q=p=>[ox+(p[0]-x0)*k,oy+(p[1]-y0)*k];
- const f='font-family="Fira Sans,Helvetica,Arial,sans-serif"',step=Math.max(1,Math.ceil(path.length/260)),d=path.filter((_,i)=>i%step===0||i===path.length-1).map((p,i)=>(i?'L':'M')+q(p).map(v=>v.toFixed(1)).join()).join('');
+ const f='font-family="IBM Plex Sans,Helvetica,Arial,sans-serif"',step=Math.max(1,Math.ceil(path.length/260)),d=path.filter((_,i)=>i%step===0||i===path.length-1).map((p,i)=>(i?'L':'M')+q(p).map(v=>v.toFixed(1)).join()).join('');
  const land=Object.entries(LAND).map(([,d])=>d).join('');const name=PO.t.trim()||l.n,size=Math.min(76,1020/Math.max(8,name.length));
  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 850" role="img" aria-label="Poster of the ${esc(l.n)} line"><rect width="600" height="850" fill="${bg}"/><clipPath id="c"><rect x="0" y="0" width="600" height="690"/></clipPath><g clip-path="url(#c)"><g transform="translate(${ox-x0*k} ${oy-y0*k}) scale(${k})"><path d="${land}" fill="${fg}" opacity=".13"/></g></g><path d="${d}" fill="none" stroke="${ac}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
  ${st.map((s,i)=>{const[x,y]=q([T[s].x,T[s].y]),end=i===0||i===st.length-1;return`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${end?9:5.5}" fill="${bg}" stroke="${fg}" stroke-width="3"/>`}).join('')}
@@ -89,4 +88,5 @@ function poster(){panel(`${back}<h2>Make a poster</h2><label for="pol">Line</lab
  $('stage').hidden=false;$('stage').innerHTML=posterSvg()}
 // ---------- moving between views ----------
 const VIEW={trip,board,live,passport,passes,words,poster,tycoon:()=>TY.show()};
-function show(v){V=VIEW[v]?v:'trip';$('stage').hidden=true;cancelAnimationFrame(tick);if(v==='live')LV.fit=0;if(v==='passport')P_.fit=0;if(v==='board')B.f=null;if(v==='trip'){S.fit=null;S.kept=0}try{history.replaceState(null,'','#'+V)}catch{}VIEW[V]();$('panel').scrollTop=0}
+function show(h){let v=h.split('-')[0];const slug=q=>T.find(s=>UBR.slug(s.n)===q)?.i;let go=null;if(v==='board'&&h!==v){const s=slug(h.slice(6));if(s!==undefined){B.s=s;B.n=10}}if(v==='trip'&&h!==v){const p=h.slice(5).split('--').map(slug);if(p[0]!==undefined&&p[1]!==undefined)go=p}
+ V=VIEW[v]?v:'trip';document.querySelectorAll('#tabs button').forEach(b=>{b.dataset.a==='view:'+V?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});$('stage').hidden=true;cancelAnimationFrame(tick);if(v==='live')LV.fit=0;if(v==='passport')P_.fit=0;if(v==='board')B.f=null;if(v==='trip'){S.fit=null;S.kept=0}try{history.replaceState(null,'','#'+V)}catch{}if(go){S.time='08:00';S.from=label(go[0]);S.to=label(go[1]);plan(...go)}else VIEW[V]();$('panel').scrollTop=0}

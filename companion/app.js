@@ -13,7 +13,7 @@ document.addEventListener('input',e=>{if(e.target.id==='pot'){PO.t=e.target.valu
 document.addEventListener('toggle',e=>{if(e.target.dataset?.d==='say')B.say=e.target.open},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&['from','to'].includes(e.target.id)&&$('to').value&&$('from').value)ACT.plan()});
 document.addEventListener('names',()=>VIEW[V]());
-UBR.header('Rail Companion','Companion');UBR.fillList();
+UBR.header('Rail Companion','Plan it, ride it, remember it','companion/');$('tabs').innerHTML=TABS.map(([k,n])=>`<button data-a="view:${k}">${n}</button>`).join('');UBR.fillList();
 M=UBR.createMap($('map'),{onTap(s,x,y){
  if(V==='live'){const[px,py]=M.scr(x,y);let b=null,bd=16;for(const[a,c,q]of LV.dots||[]){const d=Math.hypot(a-px,c-py);if(d<bd){bd=d;b=q}}LV.sel=b?b.t:null;selLive()}
  else if(V==='words'){if(s!==null){W.c=SPEAK[T[s].c]?T[s].c:W.c;words();return}let b=null,bd=600;for(const t of T){const d=Math.hypot(t.x-x,t.y-y);if(d<bd&&SPEAK[t.c]){bd=d;b=t.c}}if(b){W.c=b;words()}}
