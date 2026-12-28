@@ -1,6 +1,6 @@
 // The bar at the top of every page, and the list of pages that are open.
 const SITE=(()=>{
-const root=new URL('../',document.currentScript.src).href;
+const root=document.currentScript.getAttribute('src').replace(/suite\/site\.js.*/,'');
 const PAGES=[['','Home'],['map/','Map'],['country/','Countries'],['companion/','Companion'],['rush/','Rail Rush'],['wiki/','Wiki'],['builder/','Rail Builder']];
 // Name a page here to leave it out of every menu and of the home page.
 const CLOSED=[];
