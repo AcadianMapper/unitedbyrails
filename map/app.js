@@ -27,7 +27,7 @@ const colour=l=>S.colours&&l.col?l.col:`var(${kindVar[l.k]})`;
 const TAG={X:'#c8202d',I:'#0d6f8e',N:'#6b4fa3',B:'#00806f',F:'#1b43bd'},DARK={'#e8a900':'#946b00','#f07c00':'#b85800','#5aa800':'#3f7700'};
 const tag=l=>`<span class="tag" style="background:${S.colours&&l.col?DARK[l.col]||l.col:TAG[l.k]}">${l.i}</span>`;
 // ---------- state ----------
-const S={tab:'trip',colours:false,more:false,train:null,live:false,rate:1,clock:0,rev:false,date:'',time:'08:00',mode:'dep',pick:0,year:2050,line:null,station:null,need:null,from:'',to:'',on:{X:1,I:0,B:0,F:0,N:0},local:store.get('local')==='1',trip:null,q:''};
+const S={tab:'trip',colours:false,more:false,train:null,live:false,rate:1,clock:0,rev:false,date:'',time:'08:00',mode:'dep',pick:0,year:2050,line:null,station:null,need:null,from:'',to:'',on:{X:1,I:1,B:0,F:0,N:0},local:store.get('local')==='1',trip:null,q:''};
 const open=(l,e)=>S.year>=Math.max(l.y,e.y);
 const nm=s=>S.local&&s.l?s.l:s.n;
 const legMin=(l,e)=>{const km=l.k==='X'?Math.min(e.k,e.g*1.12):l.k==='N'||l.k==='I'||l.k==='B'?Math.min(e.k,e.g*1.6):e.k;return km/SPEED[l.k]*60};
