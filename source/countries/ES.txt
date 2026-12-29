@@ -9,6 +9,9 @@ trip: Around Mallorca|Palma|Sóller|Through orange groves and under the mountain
 big: Toledo, Burgos, Logroño, Tarragona, Cáceres, Albacete, Ronda, Castelló de la Plana, Segovia, Jaén, Cartagena
 name: Castelló de la Plana = @39.986,-0.050,ES||3
 name: Ribes de Freser = @42.305,2.168,ES||4
+line: Costa del Sol|express|Madrid,Córdoba,Málaga
+line: Turia|express|Madrid,Valencia,Alicante
+line: Finisterre|express|Madrid,Medina del Campo,Zamora,Ourense,Santiago,A Coruña
 line: Cantabrian Coast|local|Oviedo,Arriondas,Llanes,Torrelavega,Santander
 line: Green Hills|local|Santander,Laredo,Bilbao
 line: Basque Coast|local|Bilbao,Eibar,Zarautz,San Sebastián

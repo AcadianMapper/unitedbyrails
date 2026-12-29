@@ -14,6 +14,9 @@ name: Marburg = @50.819,8.774,DE||4
 name: Lübbenau = @51.862,13.962,DE||4
 name: Bingen = @49.968,7.898,DE||4
 name: Schierke = @51.766,10.665,DE||4
+line: Capitals|express|Berlin,Leipzig,Erfurt,Nuremberg,Munich
+line: Four Rivers|express|Hamburg,Hanover,Kassel,Frankfurt,Mannheim,Stuttgart,Ulm,Munich
+line: Westphalia|express|Cologne,Düsseldorf,Dortmund,Hanover,Berlin
 line: Rhine Gorge|main|Cologne,Bonn,Koblenz,Bingen,Mainz,Frankfurt
 line: Moselle Valley|main|Koblenz,Cochem,Wittlich,Trier
 line: Ruhr|fast|Düsseldorf,Duisburg,Essen,Bochum,Dortmund

@@ -36,7 +36,7 @@ def find(q,c,close):
     if close:o=sorted(o,key=lambda p:min(gc(p,z) for z in close))
     p=o[0];h=sorted((gc(p,z),z) for z in b)
     return h[0][1] if h and h[0][0]<9 else p
-KIND={'fast':(110,30),'main':(90,60),'local':(60,60),'mountain':(34,60)}
+KIND={'express':(0,60),'fast':(110,30),'main':(90,60),'local':(60,60),'mountain':(34,60)}
 out={};straight=[]
 for f in sorted(glob.glob('countries/*.txt')):
     c=os.path.basename(f)[:2];pk=dict(intro='',facts=[],trips=[],st=[],tr=[],ln=[],off=[]);names={};ids={};pos={};seen={};big=set();auto={};lost=[]
@@ -96,7 +96,7 @@ for f in sorted(glob.glob('countries/*.txt')):
                         for u,w in zip(q,q[1:]):fl+=[w[0]-u[0],w[1]-u[1]]
                         seen[key]=1;pk['tr'].append(dict(a=ids[a],b=ids[x],k=max(1,round(km)),g=max(1,round(g)),n=0,y=0,p=fl))
                 stops.append(x);via=[]
-            pk['ln'].append(dict(i=c+str(len(pk['ln'])+1),k='R',c=c,n=n,y=2030,v=sp,h=ev,s=[ids[x] for x in stops]));pk['off'].append(0)
+            pk['ln'].append(dict(i=('H'+str(1+sum(l['k']=='X' for l in pk['ln'])) if kd=='express' else c+str(len(pk['ln'])+1)),k='X' if kd=='express' else 'R',c=c,n=n,y=2030,v=sp,h=ev,s=[ids[x] for x in stops]));pk['off'].append(0)
     if lost:print('LOST',c,lost)
     for t in pk['trips']:
         for n in t[1:3]:

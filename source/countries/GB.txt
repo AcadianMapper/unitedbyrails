@@ -14,6 +14,8 @@ name: Durham = @54.779,-1.582,GB||4
 name: Mallaig = @57.006,-5.829,GB||4
 name: Kyle of Lochalsh = @57.280,-5.714,GB||4
 name: Crianlarich = @56.390,-4.618,GB||4
+line: Pennine Spine|express|London,Birmingham,Manchester,Carlisle,Glasgow
+line: Severn|express|London,Bristol,Cardiff
 line: West Highland|local|Glasgow,(Helensburgh),Crianlarich,Fort William,Mallaig
 line: Oban|local|Glasgow,Crianlarich,Oban
 line: Kyle|local|Inverness,Dingwall,Kyle of Lochalsh

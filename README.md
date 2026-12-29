@@ -35,7 +35,7 @@ The departure minutes are in `map/times.js`. After changing lines, run `npm run 
 
 ### Changing a country's local lines
 
-Each country has one file in `source/countries/`. Change it, and rebuild:
+Each country has one file in `source/countries/`. A line's kind is `express`, `fast`, `main`, `local` or `mountain`. Change it, and rebuild:
 
 ```sh
 curl -L -o geo/stations-eu.csv https://raw.githubusercontent.com/trainline-eu/stations/master/stations.csv

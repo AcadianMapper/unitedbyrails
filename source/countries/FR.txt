@@ -10,6 +10,9 @@ big: Orléans, Nîmes, Angers, Amiens, La Rochelle, Besançon, Toulon, Annecy, T
 name: Villefranche-de-Conflent = @42.592,2.368,FR||4
 name: Mont-Louis = @42.505,2.113,FR||4
 name: Latour-de-Carol = @42.462,1.907,FR||4
+line: Aquitaine|express|Paris,Tours,Poitiers,Bordeaux,Toulouse
+line: Finistère|express|Paris,Le Mans,Rennes,Brest FR
+line: Pays de la Loire|express|Paris,Le Mans,Nantes
 line: Loire Castles|main|Orléans,Blois,Amboise,Tours,Saumur,Angers,Nantes
 line: Yellow Train|mountain|Perpignan,Prades,Villefranche-de-Conflent,Mont-Louis,Bourg-Madame,Latour-de-Carol
 line: Cévennes|local|Clermont-Ferrand,Issoire,Brioude,Langogne,Alès,Nîmes

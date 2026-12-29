@@ -7,6 +7,9 @@ trip: To the ruins of Ephesus|İzmir|Selçuk|Down the Aegean line, the oldest in
 trip: To the white terraces|İzmir|Denizli|Up the Meander valley towards Pamukkale.
 trip: Fairy chimneys|Ankara|Nevşehir|A new line into Cappadocia.
 big: Kayseri, Gaziantep, Diyarbakır, Samsun, Denizli, Van, Malatya, Nevşehir, Çanakkale, Selçuk, Balıkesir
+line: Anatolia|express|Istanbul,Eskişehir,Ankara,Sivas
+line: Selçuk|express|Ankara,Konya,Adana
+line: Aegean|express|Ankara,Afyonkarahisar,Uşak,Manisa,İzmir
 line: Meander|main|İzmir,Selçuk,Aydın,Denizli
 line: Aegean|main|İzmir,Manisa,Balıkesir,Bandırma
 line: Phrygia|local|Manisa,Uşak,Afyonkarahisar,Konya

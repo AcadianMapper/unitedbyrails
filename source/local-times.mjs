@@ -18,9 +18,9 @@ T.forEach(s=>{const v=at[s.i],w=[0,3,1.7,1,.8][s.t];for(const a of v)for(const b
 const need=l=>L[l].k==='F'?40:7;
 const cost=(x,o)=>{const A=x.a.g*o[x.a.l],B=x.b.g*o[x.b.l];if(x.m){const h=Math.min(HW(x.a.l),HW(x.b.l)),g=M(x.b.d+B-x.a.d-A)%h,q=Math.min(g,h-g);return q<4?160*x.W:q<8?15*x.W:0}const h=Math.min(HW(x.a.l),HW(x.b.l)),w=M(x.b.d+B-x.a.a-A-need(x.b.l))%h;return x.W*w};
 const all=[...new Set(pairs.flat())],total=o=>all.reduce((s,x)=>s+cost(x,o),0);const waitAvg=o=>{let s=0,w=0;for(const x of all)if(!x.m){s+=cost(x,o);w+=x.W}return s/w};
-let seed=7;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;let best=[...c.OFFSETS];const local=U.map((l,i)=>i).filter(i=>U[i].k==='R'),lands=[...new Set(local.map(i=>c.LN[U[i].ix].c))];
+let seed=7;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;let best=[...c.OFFSETS];const local=U.map((l,i)=>i).filter(i=>U[i].c),lands=[...new Set(local.map(i=>c.LN[U[i].ix].c))];
 // changes on the trips each country page suggests matter most
-for(const k in c.DEPTH)for(const[,p,q]of c.DEPTH[k].trips){const at=n=>c.ST.findIndex(s=>s[0]===n),a=at(p),b=at(q),on=(l,s)=>L[l].k==='R'&&L[l].s.includes(s);
+for(const k in c.DEPTH)for(const[,p,q]of c.DEPTH[k].trips){const at=n=>c.ST.findIndex(s=>s[0]===n),a=at(p),b=at(q),on=(l,s)=>L[l].c&&L[l].s.includes(s);
  for(const x of new Set(pairs.flat()))if(!x.m&&(on(x.a.l,a)&&on(x.b.l,b)||on(x.a.l,b)&&on(x.b.l,a)))x.W*=8}
 // one country at a time, so adding a new one hardly moves the trains in the others
 for(const land of lands){const mine=local.filter(i=>c.LN[U[i].ix].c===land),part=[...new Set(mine.flatMap(i=>pairs[i]))],sum=o=>part.reduce((s,x)=>s+cost(x,o),0);let first=true,bv=1e18;const t0=Date.now();

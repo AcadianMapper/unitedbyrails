@@ -58,6 +58,8 @@ name: Porto Torres = Porto Torres Marittima||4
 name: Martina Franca = Martina Franca||4
 name: Bassano = Bassano del Grappa||4
 # Line: name|kind (fast 30 min, main, local, mountain)|stations, with places the track passes in brackets
+line: Peninsula|express|Turin,Milan,Bologna,Florence,Rome,Naples
+line: Puglia|express|Rome,Naples,Foggia,Bari,Lecce
 line: Po Plain|fast|Turin,Vercelli,Novara,Milan
 line: Emilia|fast|Milan,Piacenza,Parma,Reggio Emilia,Modena,Bologna
 line: Romagna|fast|Bologna,Faenza,Rimini,Pesaro,Ancona
