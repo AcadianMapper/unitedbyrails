@@ -1,0 +1,20 @@
+intro: Trains have never run the whole length of the coast. Here they do, and lines over the mountains tie the ports to Zagreb.
+fact: Zagreb got its first railway in 1862.
+fact: Dubrovnik lost its narrow-gauge railway in the 1970s.
+trip: Over to the Adriatic|Zagreb|Rijeka|Through forest and down to the sea in long loops.
+trip: To the lakes|Zagreb|Knin|Past Plitvice country and across the dry hills of Lika.
+trip: Through Istria|Pula|Pazin|Roman walls, then hill towns and vineyards.
+big: Pula, Šibenik, Varaždin, Slavonski Brod, Karlovac, Knin
+line: Mountains to Sea|main|Zagreb,Karlovac,Ogulin,Delnice,Rijeka
+line: Lika|main|Ogulin,Gospić,Knin,Split
+line: Krka|local|Knin,Šibenik
+line: Zadar|local|Knin,Zadar
+line: Zagreb to Lika|main|Zagreb,Karlovac,Ogulin,Gospić,Knin
+line: Istria|local|Pula,Pazin,Rijeka
+line: Zagorje|local|Zagreb,Krapina,Varaždin,Čakovec
+line: Drava|main|Varaždin,Koprivnica,Virovitica,Osijek
+line: Podravina|main|Zagreb,Križevci,Koprivnica
+line: Sava|main|Zagreb,Sisak,Slavonski Brod,Vinkovci
+line: Slavonia|local|Vinkovci,Osijek
+line: Vukovar|local|Vinkovci,Vukovar
+line: Makarska|local|Split,Makarska,Ploče,Dubrovnik

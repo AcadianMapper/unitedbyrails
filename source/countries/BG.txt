@@ -1,0 +1,24 @@
+intro: Lines run along both sides of the Balkan mountains and down to the Black Sea. The slowest one is the best loved.
+fact: The narrow line to Dobrinishte climbs to Avramovo, 1,267 m up, the highest station in the Balkans.
+fact: The country's first railway opened in 1866, between Ruse and Varna.
+trip: The little mountain train|Septemvri|Dobrinishte|Five slow hours of loops, tunnels and pine forest.
+trip: The old capital|Ruse|Veliko Tarnovo|To a town hung above a winding river.
+trip: The Rose Valley|Sofia|Burgas|Between two mountain ranges, all the way to the sea.
+big: Veliko Tarnovo, Pleven, Stara Zagora, Bansko, Blagoevgrad, Sliven, Shumen
+name: Dobrinishte = @41.822,23.563,BG||4
+name: Gorna Oryahovitsa = @43.128,25.701,BG||4
+name: Avramovo = @42.012,23.829,BG||4
+name: Kazanlak = @42.619,25.393,BG||4
+name: Mezdra = @43.143,23.712,BG||4
+line: Rhodope|mountain|Septemvri,Velingrad,Avramovo,Bansko,Dobrinishte
+line: Rose Valley|main|Sofia,Karlovo,Kazanlak,Sliven,Karnobat,Burgas
+line: Iskar|main|Sofia,Mezdra,Pleven,Gorna Oryahovitsa,Shumen,Varna
+line: Balkan Crossing|local|Ruse,Gorna Oryahovitsa,Veliko Tarnovo,Kazanlak,Stara Zagora
+line: Thrace|main|Sofia,Septemvri,Pazardzhik,Plovdiv,Stara Zagora,Karnobat,Burgas
+line: Struma|main|Sofia,Pernik,Blagoevgrad,Sandanski
+line: North-West|local|Mezdra,Vratsa,Montana,Vidin
+line: Arda|local|Stara Zagora,Dimitrovgrad,Haskovo,Kardzhali
+line: Dobrudja|local|Varna,Dobrich,Silistra
+line: First Line|local|Ruse,Razgrad,Shumen,Varna
+line: Black Sea|local|Varna,Nesebar,Burgas
+line: Rila|local|Sofia,Pernik,Kyustendil

@@ -5,7 +5,7 @@ One imagined passenger railway for all of Europe: 50 countries, 382 stations and
 | Folder | What it is |
 |---|---|
 | [`map/`](map/) | The network map: lines, trip planner, countries, and views of what Europe needs |
-| [`country/`](country/) | One country at a time. Switzerland, Austria and Italy have their towns and local lines, and more will follow |
+| [`country/`](country/) | All 50 countries, one at a time, each with its towns, local lines and trips |
 | [`companion/`](companion/) | Rail Companion: trips, live trains, departures, passport, tickets, station words, posters and a small tycoon game |
 | [`rush/`](rush/) | Rail Rush: travel games, daily puzzles, Case File and the Lisbon to Istanbul journey |
 | [`wiki/`](wiki/) | The Wiki: an article for every country, line and station |
@@ -33,16 +33,17 @@ npm run build
 
 The departure minutes are in `map/times.js`. After changing lines, run `npm run times` to choose new ones, so that trains still meet at the big stations. How the timetable works is in `map/timetable.js`.
 
-### Adding a country's local lines
+### Changing a country's local lines
 
-Copy `source/countries/CH.txt`, change it, and rebuild:
+Each country has one file in `source/countries/`. Change it, and rebuild:
 
 ```sh
 curl -L -o geo/stations-eu.csv https://raw.githubusercontent.com/trainline-eu/stations/master/stations.csv
+npm pack cities.json && tar xzf cities.json-*.tgz && python3 places.py package/cities.json
 npm run local
 ```
 
-That writes `map/depth.js`. The outlines in `country/shapes/` come from `node shapes.mjs`, which needs `geo/countries-10m.json` from the same place as the 50m file.
+That writes one file a country to `country/local/`. The outlines in `country/shapes/` come from `node shapes.mjs`, which needs `geo/countries-10m.json` from the same place as the 50m file.
 
 Run `sh source/stamp.sh` before each push, so browsers pick up the new files.
 
@@ -50,4 +51,4 @@ Each line is `id|name|opening year|stations`. IDs start with X for express, R fo
 
 ## Notes
 
-The network is fiction. Most lines follow real railway routes from [Natural Earth](https://www.naturalearthdata.com/), and lines that need new track are marked. The timetable is invented: running times come from distance and typical speeds.
+The network is fiction. Most lines follow real railway routes from [Natural Earth](https://www.naturalearthdata.com/), towns come from [GeoNames](https://www.geonames.org/) and [Trainline](https://github.com/trainline-eu/stations), and lines that need new track are marked. The timetable is invented: running times come from distance and typical speeds.

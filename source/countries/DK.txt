@@ -1,0 +1,20 @@
+intro: Bridges and tunnels stitch the islands together. Nowhere in Denmark is far from a beach or a station.
+fact: The Great Belt link opened to trains in 1997. Before that, whole trains crossed the water on ferries.
+fact: Denmark's first railway opened in 1847, from Copenhagen to Roskilde.
+trip: To the tip of Denmark|Aalborg|Skagen|Dunes, painters' cottages and two seas that meet.
+trip: The castle coast|Copenhagen|Helsingør|Up the sound to Hamlet's castle.
+trip: To the oldest town|Esbjerg|Ribe|Flat marshland beside the Wadden Sea.
+big: Randers, Kolding, Vejle, Roskilde, Helsingør, Skagen, Viborg
+line: Sound|fast|Copenhagen,Hillerød,Helsingør
+line: Zealand|main|Copenhagen,Roskilde,Ringsted,Slagelse,Odense
+line: Kalundborg|local|Roskilde,Holbæk,Kalundborg
+line: South Islands|local|Ringsted,Næstved,Vordingborg,Nykøbing Falster
+line: Funen|local|Odense,Svendborg
+line: East Jutland|fast|Kolding,Fredericia,Vejle,Horsens,Aarhus
+line: Little Belt|main|Odense,Fredericia,Kolding,Esbjerg
+line: Limfjord|main|Aarhus,Randers,Hobro,Aalborg
+line: Skagen|local|Aalborg,Hjørring,Frederikshavn,Skagen
+line: Marsh|local|Esbjerg,Ribe,Tønder
+line: West Coast|local|Esbjerg,Varde,Skjern,Ringkøbing,Holstebro,Struer,Thisted
+line: Heath|local|Aarhus,Silkeborg,Herning,Skjern
+line: Viborg|local|Randers,Viborg,Struer

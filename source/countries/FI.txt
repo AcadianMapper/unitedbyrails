@@ -1,0 +1,22 @@
+intro: Trains here run through lakes and birch forest, and overnight all the way to Lapland. New lines shorten the way west to Turku.
+fact: Finnish rails are 1,524 mm apart, the same width the first lines used in the 1860s.
+fact: The first line opened in 1862, from Helsinki to Hämeenlinna.
+trip: Into the lakes|Kouvola|Savonlinna|Water on both sides, and a castle at the end.
+trip: To the far east|Kouvola|Joensuu|Along lake Saimaa towards the forests of Karelia.
+trip: The old harbour|Helsinki|Hanko|To Finland's southernmost town and its beaches.
+big: Lahti, Jyväskylä, Vaasa, Joensuu, Savonlinna, Pori, Kokkola, Kajaani, Lappeenranta
+name: Parikkala = @61.551,29.503,FI||4
+line: Saimaa|main|Kouvola,Lappeenranta,Imatra,Parikkala,Joensuu
+line: Castle|local|Parikkala,Savonlinna
+line: Karelia|local|Joensuu,Lieksa,Nurmes,Kajaani
+line: Savo|main|Kouvola,Mikkeli,Pieksämäki,Kuopio,Iisalmi,Kajaani
+line: Kainuu|local|Kajaani,Oulu
+line: Lakes|main|Tampere,Jyväskylä,Pieksämäki
+line: Häme|fast|Helsinki,Riihimäki,Hämeenlinna,Tampere
+line: Lahti|fast|Helsinki,Lahti,Kouvola
+line: Hanko|local|Helsinki,Lohja,Raseborg,Hanko
+line: Satakunta|local|Tampere,Pori
+line: South-West|local|Turku,Loimaa,Tampere
+line: Ostrobothnia|main|Tampere,Seinäjoki,Kokkola,Ylivieska,Oulu
+line: Vaasa|local|Seinäjoki,Vaasa
+line: Porvoo|local|Helsinki,Porvoo,Kotka,Kouvola

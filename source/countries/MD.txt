@@ -1,0 +1,13 @@
+intro: Moldova's wide track meets Europe's standard track at the river Prut. New standard lines carry trains straight through.
+fact: Moldovan rails are 1,520 mm apart, so trains to Romania have had to change wheels at Ungheni.
+fact: Some of the largest wine cellars in the world are just outside Chișinău.
+trip: The old monastery road|Chișinău|Orhei|Cliffs, caves and a slow river.
+trip: To the north|Chișinău|Soroca|To a round stone fort above the Dniester.
+trip: The south|Chișinău|Comrat|Steppe and vineyards on the way to Gagauzia.
+big: Ungheni, Cahul, Soroca, Comrat, Tiraspol
+line: Codru|main|Chișinău,Strășeni,Călărași,Ungheni,Iași
+line: North|main|Chișinău,Orhei,Florești,Bălți,Edineț
+line: Dniester|local|Florești,Soroca
+line: South|local|Chișinău,Basarabeasca,Comrat,Cahul
+line: Bender|local|Chișinău,Bender,Tiraspol
+line: Prut|local|Bălți,Ungheni

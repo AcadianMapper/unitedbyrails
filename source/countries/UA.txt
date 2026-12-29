@@ -1,0 +1,30 @@
+intro: Railways have kept Ukraine moving through war. These lines assume peace, and join every region to the capital and to Europe.
+fact: Arsenalna, in Kyiv, is one of the deepest metro stations in the world, about 105 m down.
+fact: Lviv's first train arrived from Kraków's side in 1861.
+fact: Most Ukrainian rails are 1,520 mm apart. New lines to the west use standard track.
+trip: Over the Carpathians|Lviv|Uzhhorod|Long tunnels and high valleys on the way to Zakarpattia.
+trip: To the mountain villages|Lviv|Yaremche|Wooden churches and forest at the foot of Hoverla.
+trip: The castle road|Lviv|Kamianets-Podilskyi|To a fortress in a loop of the river.
+big: Poltava, Zhytomyr, Rivne, Ternopil, Ivano-Frankivsk, Khmelnytskyi, Cherkasy, Kryvyi Rih, Sumy, Kherson, Lutsk, Kropyvnytskyi, Kamianets-Podilskyi
+name: Kamianets-Podilskyi = @48.678,26.586,UA||3
+name: Yaremche = @48.455,24.555,UA||4
+name: Oleksandriia = @48.670,33.116,UA||4
+name: Kropyvnytskyi = @48.508,32.262,UA||3
+name: Kryvyi Rih = @47.910,33.391,UA||3
+name: Sloviansk = @48.853,37.605,UA||4
+line: Carpathian|main|Lviv,Stryi,Skole,Mukachevo,Uzhhorod
+line: Hutsul|local|Lviv,Ivano-Frankivsk,Yaremche,Rakhiv
+line: Bukovina|local|Ivano-Frankivsk,Kolomyia,Chernivtsi
+line: Podillia|main|Lviv,Ternopil,Khmelnytskyi,Vinnytsia
+line: Castle|local|Ternopil,Chortkiv,Kamianets-Podilskyi,Khmelnytskyi
+line: Volhynia|main|Lviv,Lutsk,Rivne,Zhytomyr,Kyiv
+line: Polissia|local|Lutsk,Kovel
+line: Dnipro Bank|main|Kyiv,Bila Tserkva,Cherkasy,Kremenchuk,Dnipro
+line: Poltava|main|Kyiv,Lubny,Poltava,Kharkiv
+line: Sloboda|local|Kyiv,Nizhyn,Konotop,Sumy,Kharkiv
+line: Siverian|main|Kyiv,Nizhyn,Chernihiv
+line: Steppe|main|Kremenchuk,Oleksandriia,Kropyvnytskyi,Mykolaiv
+line: Iron|main|Dnipro,Kryvyi Rih,Mykolaiv,Kherson
+line: Uman|local|Vinnytsia,Uman,Kropyvnytskyi
+line: Donets|local|Kharkiv,Izium,Sloviansk,Kramatorsk
+line: Southern Bug|local|Odesa,Voznesensk,Pervomaisk,Uman

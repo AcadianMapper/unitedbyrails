@@ -1,0 +1,23 @@
+intro: The main line runs from the Caspian to Georgia. New branches follow the coast and climb towards the Caucasus.
+fact: The first electric trains in the Soviet Union ran here in 1926, on a suburban line from Baku.
+fact: The line between Baku and Tbilisi opened in 1883, to carry oil to the Black Sea.
+trip: The silk road|Baku|Şəki|To a painted palace below the mountains.
+trip: Down the Caspian|Baku|Lənkəran|Along the shore to tea gardens near Iran.
+trip: To the mountain towns|Baku|Quba|North between the sea and the Caucasus.
+big: Şəki, Lənkəran, Quba, Mingəçevir, Sumqayıt
+name: Şəki = @41.192,47.170,AZ||3
+name: Lənkəran = @38.754,48.851,AZ||3
+name: Quba = @41.361,48.513,AZ||3
+name: Sumqayıt = @40.590,49.669,AZ||3
+name: Yevlax = @40.617,47.150,AZ||4
+name: Mingəçevir = @40.764,47.060,AZ||3
+name: Qəbələ = @40.982,47.846,AZ||4
+name: Şamaxı = @40.630,48.641,AZ||4
+name: Ələt = @39.945,49.400,AZ||4
+name: Astara = @38.456,48.875,AZ||4
+name: Kürdəmir = @40.345,48.151,AZ||4
+line: Main Line|main|Baku,Ələt,Kürdəmir,Yevlax,Gəncə
+line: Caspian South|local|Baku,Ələt,Lənkəran,Astara
+line: Caspian North|local|Baku,Sumqayıt,Quba
+line: Silk Road|local|Baku,Şamaxı,Qəbələ,Şəki
+line: Kura|local|Yevlax,Mingəçevir,Şəki

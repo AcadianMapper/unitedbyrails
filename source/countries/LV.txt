@@ -1,0 +1,16 @@
+intro: Every line leads to Riga, a short ride from miles of white beach. Rail Baltica adds a new way north and south.
+fact: Trains between Gulbene and Alūksne run on rails just 750 mm apart.
+fact: The Baltic beaches at Jūrmala are about half an hour from Riga by train.
+trip: To the beach|Riga|Jūrmala|Pine trees and wooden villas behind the dunes.
+trip: The Gauja valley|Riga|Cēsis|Sandstone cliffs and castles in the woods.
+trip: The little train|Gulbene|Alūksne|A narrow-gauge line through forest and farms.
+big: Jūrmala, Cēsis, Jelgava, Ventspils, Rēzekne, Valmiera
+line: Seaside|fast|Riga,Jūrmala,Tukums
+line: Gauja|main|Riga,Sigulda,Cēsis,Valmiera,Valka
+line: Kurzeme|main|Riga,Jelgava,Tukums,Kuldīga,Ventspils
+line: Amber|local|Jelgava,Saldus,Liepāja
+line: Daugava|main|Riga,Ogre,Aizkraukle,Jēkabpils,Daugavpils
+line: Latgale|main|Jēkabpils,Rēzekne,Ludza
+line: Border Lakes|local|Daugavpils,Rēzekne,Balvi,Gulbene
+line: Alūksne|mountain|Gulbene,Alūksne
+line: Vidzeme|local|Riga,Madona,Gulbene

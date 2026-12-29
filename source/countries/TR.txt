@@ -1,0 +1,26 @@
+intro: Trains pass under the Bosphorus and out across Anatolia. The long line east to Kars takes a day, and people book it for the view.
+fact: The Marmaray tunnel has carried trains under the Bosphorus since 2013.
+fact: The Orient Express ended at Istanbul's Sirkeci station, which opened in 1890.
+fact: The Varda viaduct near Adana has stood since the early 1900s, on the line planned to reach Baghdad.
+trip: The Eastern Express|Ankara|Kars|Gorges, snow and high plains across the whole country.
+trip: To the ruins of Ephesus|İzmir|Selçuk|Down the Aegean line, the oldest in Anatolia.
+trip: To the white terraces|İzmir|Denizli|Up the Meander valley towards Pamukkale.
+trip: Fairy chimneys|Ankara|Nevşehir|A new line into Cappadocia.
+big: Kayseri, Gaziantep, Diyarbakır, Samsun, Denizli, Van, Malatya, Nevşehir, Çanakkale, Selçuk, Balıkesir
+line: Meander|main|İzmir,Selçuk,Aydın,Denizli
+line: Aegean|main|İzmir,Manisa,Balıkesir,Bandırma
+line: Phrygia|local|Manisa,Uşak,Afyonkarahisar,Konya
+line: Lake Van|main|Malatya,Elazığ,Muş,Tatvan,Van
+line: Eastern|main|Ankara,Kayseri,Sivas,Erzincan,Erzurum,Kars
+line: Cappadocia|local|Ankara,Kırşehir,Nevşehir,Kayseri
+line: Black Sea|main|Sivas,Tokat,Amasya,Samsun
+line: Tigris|main|Malatya,Elazığ,Diyarbakır,Batman
+line: Taurus|main|Adana,Osmaniye,Gaziantep,Şanlıurfa,Mardin
+line: Euphrates|local|Sivas,Malatya,Kahramanmaraş,Osmaniye
+line: Taurus Pass|local|Kayseri,Niğde,Adana
+line: Dardanelles|local|Balıkesir,Çanakkale
+line: Coal Coast|local|Ankara,Karabük,Zonguldak
+line: Marmara|fast|Istanbul,İzmit,Adapazarı
+line: Thrace|main|Istanbul,Çorlu,Lüleburgaz,Edirne
+line: Hazelnut Coast|main|Samsun,Ordu,Giresun,Trabzon
+line: Southern Lakes|local|Afyonkarahisar,Isparta,Antalya

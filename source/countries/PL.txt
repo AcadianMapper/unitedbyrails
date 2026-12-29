@@ -1,0 +1,36 @@
+intro: Old stations are filling up again. Fast lines join the big cities, and local ones reach the Tatras, the lakes and the Baltic beaches.
+fact: At Wolsztyn, steam engines still pull some ordinary passenger trains.
+fact: The Hel peninsula is about 35 km long and has a railway along its whole length.
+fact: Trains from Ukraine change from wide to standard track at the border.
+trip: To the Tatras|Kraków|Zakopane|Wooden houses and the highest mountains in Poland.
+trip: Out along the sand|Gdańsk|Hel|Sea on both sides of the train.
+trip: The lake country|Olsztyn|Suwałki|Through the lakes and forests of Masuria.
+trip: The Sudeten foothills|Wrocław|Jelenia Góra|Old spa towns and castles at the edge of the hills.
+big: Toruń, Bydgoszcz, Zakopane, Częstochowa, Opole, Jelenia Góra, Kielce, Gdynia, Przemyśl, Zamość
+line: Baltic Bay|fast|Gdańsk,Sopot,Gdynia
+line: Hel|local|Gdańsk,Gdynia,Puck,Władysławowo,Hel
+line: Pomerania Coast|main|Gdynia,Lębork,Słupsk,Koszalin,Kołobrzeg
+line: Szczecin Bay|local|Szczecin,Goleniów,Świnoujście
+line: Vistula Mouth|main|Gdańsk,Tczew,Malbork,Elbląg,Olsztyn
+line: Masuria|local|Olsztyn,Mrągowo,Giżycko,Ełk,Suwałki
+line: Kuyavia|main|Gdańsk,Tczew,Bydgoszcz,Inowrocław,Poznań
+line: Copernicus|main|Bydgoszcz,Toruń,Włocławek,Kutno,Łódź
+line: Greater Poland|main|Poznań,Gniezno,Inowrocław,Toruń
+line: Steam|local|Poznań,Wolsztyn,Zielona Góra
+line: Lubusz|main|Poznań,Zielona Góra
+line: Lower Silesia|main|Wrocław,Legnica,Bolesławiec,Görlitz
+line: Giant Mountains|local|Wrocław,Wałbrzych,Jelenia Góra,Szklarska Poręba
+line: Kłodzko|local|Wrocław,Kłodzko,Kudowa-Zdrój
+line: Opole|fast|Wrocław,Opole,Gliwice,Katowice
+line: Upper Silesia|fast|Gliwice,Katowice,Kraków
+line: Black Madonna|main|Katowice,Częstochowa,Piotrków Trybunalski,Łódź
+line: Beskids|local|Katowice,Bielsko-Biała,Żywiec
+line: Tatra|local|Kraków,Sucha Beskidzka,Nowy Targ,Zakopane
+line: Poprad|local|Kraków,Tarnów,Nowy Sącz,Krynica-Zdrój
+line: Galicia|main|Kraków,Tarnów,Rzeszów,Przemyśl
+line: Holy Cross|main|Kraków,Kielce,Radom,Warsaw
+line: Bieszczady|local|Rzeszów,Krosno,Sanok
+line: Roztocze|local|Lublin,Chełm,Zamość
+line: Lublin Upland|main|Warsaw,Puławy,Lublin
+line: Mazovia|fast|Warsaw,Żyrardów,Skierniewice,Łódź
+line: Bison|local|Białystok,Bielsk Podlaski,Hajnówka

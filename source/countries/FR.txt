@@ -1,0 +1,48 @@
+intro: High-speed lines fan out from Paris, but the country's best rides are the slow ones: along the Loire, up into the Pyrenees and through the Cévennes.
+fact: The first TGV line opened in 1981, between Paris and Lyon.
+fact: A French test train holds the record for a train on ordinary rails: 574.8 km/h, in 2007.
+fact: The Yellow Train in the Pyrenees has run since 1910. It stops at Bolquère, 1,593 m up.
+trip: The Yellow Train|Perpignan|Latour-de-Carol|Up from the sea on to a high plateau in the Pyrenees.
+trip: Down the Loire|Orléans|Saumur|Riverside towns and one royal castle after another.
+trip: Through the Cévennes|Clermont-Ferrand|Nîmes|Gorges, viaducts and chestnut woods, with hardly a road in sight.
+trip: The Blue Coast|Marseille|Martigues|Little coves seen from a line cut into the cliffs.
+big: Orléans, Nîmes, Angers, Amiens, La Rochelle, Besançon, Toulon, Annecy, Troyes, Saint-Étienne, Le Havre, Quimper, Lorient
+name: Villefranche-de-Conflent = @42.592,2.368,FR||4
+name: Mont-Louis = @42.505,2.113,FR||4
+name: Latour-de-Carol = @42.462,1.907,FR||4
+line: Loire Castles|main|Orléans,Blois,Amboise,Tours,Saumur,Angers,Nantes
+line: Yellow Train|mountain|Perpignan,Prades,Villefranche-de-Conflent,Mont-Louis,Bourg-Madame,Latour-de-Carol
+line: Cévennes|local|Clermont-Ferrand,Issoire,Brioude,Langogne,Alès,Nîmes
+line: Blue Coast|local|Marseille,Carry-le-Rouet,Martigues,Miramas
+line: Riviera|fast|Marseille,Toulon,Les Arcs,Fréjus,Cannes,Antibes,Nice,Menton
+line: Rhône Bank|main|Lyon,Vienne,Valence,Montélimar,Orange,Avignon,Arles,Marseille
+line: Languedoc|main|Avignon,Nîmes,Montpellier,Sète,Béziers,Narbonne,Perpignan
+line: Two Seas|main|Bordeaux,Agen,Montauban,Toulouse,Carcassonne,Narbonne
+line: South Brittany|main|Rennes,Redon,Vannes,Lorient,Quimper,Brest FR
+line: North Brittany|main|Rennes,Lamballe,Saint-Brieuc,Guingamp,Morlaix,Brest FR
+line: Emerald Coast|local|Rennes,Dol-de-Bretagne,Saint-Malo
+line: Bay of the Mount|local|Caen,Coutances,Pontorson,Dol-de-Bretagne
+line: Seine Mouth|main|Paris,Rouen,Yvetot,Le Havre
+line: Picardy|main|Paris,Creil,Amiens,Abbeville,Boulogne-sur-Mer,Calais
+line: North Star|fast|Lille,Douai,Arras,Amiens
+line: Champagne|main|Paris,Château-Thierry,Épernay,Reims,Charleville-Mézières
+line: Upper Marne|main|Paris,Troyes,Chaumont,Vesoul,Belfort,Mulhouse
+line: Alsace Wine|fast|Strasbourg,Sélestat,Colmar,Mulhouse
+line: Jura Swallows|mountain|Besançon,Morez,Saint-Claude
+line: Franche-Comté|main|Dijon,Dole,Besançon,Montbéliard,Belfort
+line: Burgundy|main|Dijon,Beaune,Chalon-sur-Saône,Mâcon,Lyon
+line: Upper Loire|main|Orléans,Bourges,Nevers,Moulins,Clermont-Ferrand
+line: Auvergne|local|Clermont-Ferrand,Thiers,Saint-Étienne,Lyon
+line: Savoy|main|Lyon,Aix-les-Bains,Annecy,Saint-Gervais-les-Bains
+line: Alps|local|Grenoble,Veynes,Gap,Briançon
+line: Pine Cone|mountain|Nice,Puget-Théniers,Digne-les-Bains
+line: Dordogne|local|Bordeaux,Libourne,Bergerac,Sarlat-la-Canéda
+line: Périgord|main|Bordeaux,Périgueux,Brive-la-Gaillarde,Limoges
+line: Causses|main|Brive-la-Gaillarde,Cahors,Montauban,Toulouse
+line: Aveyron|local|Toulouse,Albi,Rodez,Millau,Béziers
+line: Atlantic Coast|main|Nantes,La Roche-sur-Yon,La Rochelle,Rochefort,Saintes,Bordeaux
+line: Basque Hills|local|Bayonne,Cambo-les-Bains,Saint-Jean-Pied-de-Port
+line: Pilgrim|local|Pau,Lourdes,Tarbes,Saint-Gaudens,Toulouse
+line: Ariège|local|Toulouse,Foix,Ax-les-Thermes,Latour-de-Carol
+line: Corsica|mountain|Bastia,Corte,Ajaccio
+line: Balagne|mountain|Corte,L'Île-Rousse,Calvi

@@ -1,0 +1,45 @@
+intro: One fast line joins Athens and Thessaloniki. The rest climb to monasteries, gorges and beaches, and a new one crosses Crete.
+fact: The rack railway from Diakofto to Kalavryta opened in 1896 and squeezes through a gorge on rails 750 mm apart.
+fact: The country's first railway opened in 1869, between Athens and Piraeus.
+trip: The gorge train|Diakofto|Kalavryta|Through a narrow gorge on a rack railway.
+trip: Monasteries in the air|Athens|Kalambaka|To the rocks of Meteora.
+trip: Around the Peloponnese|Corinth|Kalamata|Ancient sites, orange groves and the southern sea.
+trip: Across Crete|Heraklion|Chania|A new line along the north of the island.
+big: Volos, Kalamata, Chania, Corinth, Kavala, Olympia, Kalambaka, Rethymno
+name: Diakofto = @38.190,22.200,GR||4
+name: Kalavryta = @38.032,22.110,GR||4
+name: Kalambaka = @39.704,21.626,GR||3
+name: Corinth = @37.938,22.932,GR||3
+name: Kalamata = @37.039,22.114,GR||3
+name: Olympia = @37.645,21.625,GR||3
+name: Pyrgos = @37.672,21.439,GR||4
+name: Nafplio = @37.567,22.801,GR||4
+name: Tripoli = @37.510,22.373,GR||4
+name: Chania = @35.512,24.018,GR||3
+name: Rethymno = @35.366,24.482,GR||3
+name: Agios Nikolaos = @35.191,25.716,GR||4
+name: Volos = @39.361,22.942,GR||3
+name: Lamia = @38.900,22.434,GR||4
+name: Palaiofarsalos = @39.310,22.249,GR||4
+name: Thebes = @38.319,23.318,GR||4
+name: Chalcis = @38.463,23.595,GR||4
+name: Drama = @41.151,24.147,GR||4
+name: Serres = @41.086,23.548,GR||4
+name: Xanthi = @41.135,24.888,GR||4
+name: Komotini = @41.119,25.405,GR||4
+name: Kavala = @40.940,24.412,GR||3
+name: Florina = @40.782,21.410,GR||4
+name: Edessa = @40.800,22.044,GR||4
+name: Veria = @40.524,22.203,GR||4
+line: Meteora|main|Athens,Thebes,Lamia,Palaiofarsalos,Kalambaka
+line: Pelion|local|Larissa,Volos
+line: Vouraikos|mountain|Diakofto,Kalavryta
+line: Gulf of Corinth|main|Athens,Corinth,Diakofto,Patras
+line: Olympia|local|Patras,Pyrgos,Olympia
+line: Ionian Shore|local|Pyrgos,Kalamata
+line: Peloponnese|local|Corinth,Nafplio,Tripoli,Kalamata
+line: Euboea|local|Athens,Thebes,Chalcis
+line: Macedonia|local|Thessaloniki,Veria,Edessa,Florina
+line: Strymon|main|Thessaloniki,Serres,Drama,Xanthi,Komotini,Alexandroupoli
+line: Kavala|local|Drama,Kavala,Xanthi
+line: Crete|main|Chania,Rethymno,Heraklion,Agios Nikolaos

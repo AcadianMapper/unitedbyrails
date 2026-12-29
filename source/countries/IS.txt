@@ -1,0 +1,22 @@
+intro: Iceland has no railway today. A new ring line crosses the north, and short lines reach the hot springs and the south coast.
+fact: Iceland has never had a public railway. Two small steam engines helped to build Reykjavík's harbour from 1913.
+fact: The North Atlantic ferry to Denmark leaves from Seyðisfjörður.
+trip: The south coast|Reykjavík|Vík|Waterfalls, glaciers and black sand.
+trip: To the whales|Akureyri|Húsavík|Across to a small harbour in the far north.
+trip: Around Snæfellsnes|Reykjavík|Stykkishólmur|Lava, fishing villages and ferries to the Westfjords.
+big: Selfoss, Húsavík, Vík, Höfn
+name: Vík = @63.419,-19.006,IS||3
+name: Höfn = @64.254,-15.208,IS||3
+name: Húsavík = @66.045,-17.338,IS||3
+name: Stykkishólmur = @65.075,-22.730,IS||4
+name: Selfoss = @63.933,-20.997,IS||3
+name: Borgarnes = @64.538,-21.921,IS||4
+name: Hvolsvöllur = @63.750,-20.224,IS||4
+name: Djúpivogur = @64.657,-14.283,IS||4
+name: Klaustur = @63.790,-18.060,IS|Kirkjubæjarklaustur|4
+name: Skaftafell = @64.016,-16.966,IS||4
+name: Akranes = @64.322,-22.075,IS||4
+line: South Coast|main|Reykjavík,Selfoss,Hvolsvöllur,Vík
+line: Glacier|local|Vík,Klaustur,Skaftafell,Höfn,Djúpivogur,Egilsstaðir
+line: Whale|local|Akureyri,Húsavík
+line: Snæfellsnes|local|Reykjavík,Akranes,Borgarnes,Stykkishólmur

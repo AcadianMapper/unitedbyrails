@@ -1,0 +1,47 @@
+intro: Spain has Europe's longest high-speed network. Its local lines cross olive hills, dry plains and a green northern coast.
+fact: The first railway on the Spanish mainland opened in 1848, between Barcelona and Mataró.
+fact: Most older Spanish lines use rails 1,668 mm apart, so some trains change the width of their wheels.
+fact: High-speed trains began in 1992, between Madrid and Seville.
+trip: The green coast|Santander|Bilbao|Narrow-gauge trains between hills and the sea.
+trip: Through the olive hills|Granada|Ronda|White villages, then a town on a cliff.
+trip: Up to Montserrat country|Barcelona|Puigcerdà|From the city into the high Pyrenees.
+trip: Around Mallorca|Palma|Sóller|Through orange groves and under the mountains.
+big: Toledo, Burgos, Logroño, Tarragona, Cáceres, Albacete, Ronda, Castelló de la Plana, Segovia, Jaén, Cartagena
+name: Castelló de la Plana = @39.986,-0.050,ES||3
+name: Ribes de Freser = @42.305,2.168,ES||4
+line: Cantabrian Coast|local|Oviedo,Arriondas,Llanes,Torrelavega,Santander
+line: Green Hills|local|Santander,Laredo,Bilbao
+line: Basque Coast|local|Bilbao,Eibar,Zarautz,San Sebastián
+line: Rías Altas|local|A Coruña,Ferrol,Viveiro,Ribadeo,Avilés,Gijón
+line: Rías Baixas|fast|A Coruña,Santiago,Pontevedra,Vigo
+line: Miño|local|Vigo,Ourense,Monforte de Lemos,Ponferrada,León
+line: Lugo|local|A Coruña,Lugo,Monforte de Lemos
+line: Castile|main|Madrid,Ávila,Medina del Campo,Valladolid,Palencia,Burgos,Miranda de Ebro
+line: Rioja|main|Bilbao,Miranda de Ebro,Logroño,Calahorra,Tudela,Zaragoza
+line: Navarre|main|Zaragoza,Tudela,Pamplona,Vitoria
+line: Guadarrama|local|Madrid,Segovia
+line: Salamanca|main|Ávila,Salamanca,Zamora
+line: Silver Route|main|Salamanca,Plasencia,Cáceres,Mérida,Zafra,Seville
+line: Extremadura|main|Madrid,Talavera de la Reina,Plasencia,Cáceres,Mérida,Badajoz
+line: Tagus|fast|Madrid,Aranjuez,Toledo
+line: La Mancha|main|Madrid,Aranjuez,Alcázar de San Juan,Albacete,Alicante
+line: Don Quixote|main|Alcázar de San Juan,Ciudad Real,Puertollano,Córdoba
+line: Hanging Houses|local|Aranjuez,Cuenca,Requena,Valencia
+line: Teruel|local|Zaragoza,Teruel,Segorbe,Valencia
+line: Orange Coast|main|Valencia,Castelló de la Plana,Benicarló,Tortosa,Tarragona,Barcelona
+line: Maresme|fast|Barcelona,Mataró,Blanes,Girona
+line: Costa Brava|local|Girona,Figueres,Portbou
+line: Catalan Pyrenees|local|Barcelona,Vic,Ripoll,Puigcerdà
+line: Priorat|local|Lleida,Reus,Tarragona
+line: Pallars|local|Lleida,Balaguer,Tremp,La Pobla de Segur
+line: Aragon|local|Zaragoza,Huesca,Jaca
+line: Costa Blanca|local|Alicante,Benidorm,Denia,Gandia,Valencia
+line: Mar Menor|local|Murcia,Cartagena
+line: Olive Line|main|Córdoba,Jaén,Linares,Alcázar de San Juan
+line: White Villages|local|Granada,Antequera,Ronda,Algeciras
+line: Costa del Sol|fast|Málaga,Torremolinos,Fuengirola,Marbella
+line: Sherry|main|Seville,Jerez de la Frontera,El Puerto de Santa María,Cádiz
+line: Desert|local|Granada,Guadix,Almería
+line: Wetlands|local|Seville,Huelva,Ayamonte
+line: Tramuntana|mountain|Palma,Bunyola,Sóller
+line: Mallorca Plain|local|Palma,Inca,Manacor

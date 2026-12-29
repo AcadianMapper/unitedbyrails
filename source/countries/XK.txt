@@ -1,0 +1,19 @@
+intro: Pristina and Prizren are on the lines across Europe. Local trains fill the space between.
+fact: Kosovo's first railway came in the 1870s, up from Thessaloniki.
+fact: The station at Fushë Kosovë is where the country's lines cross.
+trip: To the mountains|Pristina|Peja|Across the plain to the foot of the Accursed Mountains.
+trip: Old streets|Pristina|Prizren|South to a riverside town of mosques and bridges.
+trip: The mountain gate|Pristina|Ferizaj|A short hop on the way to Skopje.
+big: Peja, Mitrovica, Gjakova
+name: Peja = @42.659,20.288,XK|Pejë|3
+name: Mitrovica = @42.883,20.867,XK|Mitrovicë|3
+name: Gjakova = @42.380,20.431,XK|Gjakovë|3
+name: Ferizaj = @42.370,21.155,XK||4
+name: Fushë Kosovë = @42.638,21.096,XK||4
+name: Klina = @42.622,20.578,XK|Klinë|4
+name: Gjilan = @42.463,21.469,XK||4
+line: Dukagjin|main|Pristina,Fushë Kosovë,Klina,Peja
+line: White Drin|local|Peja,Gjakova,Prizren
+line: Ibar|local|Pristina,Fushë Kosovë,Mitrovica
+line: Lepenc|main|Pristina,Fushë Kosovë,Ferizaj,Skopje
+line: Morava|local|Ferizaj,Gjilan

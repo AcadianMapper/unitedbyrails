@@ -1,0 +1,23 @@
+intro: So many trains run between Dutch cities that nobody needs to look at a timetable. The quieter lines reach the islands and the far north.
+fact: The first Dutch train ran in 1839, from Amsterdam to Haarlem.
+fact: Since 2017 the electricity for Dutch electric trains has been matched by wind power.
+trip: To the islands|Amsterdam|Den Helder|North through bulb fields to the ferry for Texel.
+trip: Across the old sea|Amsterdam|Leeuwarden|Over land that was water a century ago, then into Friesland.
+trip: Down to Zeeland|Rotterdam|Vlissingen|Dikes, islands and the mouth of the Scheldt.
+big: Arnhem, Nijmegen, Leeuwarden, Haarlem, Breda, Zwolle, Vlissingen, Den Helder
+name: Almere = @52.375,5.218,NL||4
+name: 's-Hertogenbosch = @51.690,5.294,NL|Den Bosch|4
+line: Randstad|fast|Amsterdam,Haarlem,Leiden,The Hague,Delft,Rotterdam
+line: Green Heart|fast|Rotterdam,Gouda,Utrecht,Amersfoort
+line: Dunes|main|Amsterdam,Alkmaar,Den Helder
+line: Golden Age|local|Amsterdam,Hoorn,Enkhuizen
+line: Flevoland|main|Amsterdam,Almere,Lelystad,Zwolle,Meppel,Leeuwarden
+line: Drenthe|main|Zwolle,Meppel,Assen,Groningen
+line: Frisian Towns|local|Leeuwarden,Sneek,Stavoren
+line: Wadden|local|Leeuwarden,Groningen,Delfzijl
+line: IJssel|main|Zwolle,Deventer,Zutphen,Arnhem,Nijmegen,'s-Hertogenbosch
+line: Veluwe|main|Utrecht,Amersfoort,Apeldoorn,Deventer,Enschede
+line: Brabant|fast|Utrecht,'s-Hertogenbosch,Eindhoven
+line: Zeeland|main|Rotterdam,Dordrecht,Roosendaal,Goes,Middelburg,Vlissingen
+line: South Brabant|main|Rotterdam,Breda,Tilburg,Eindhoven,Venlo
+line: Maas|local|Nijmegen,Venlo,Roermond,Maastricht

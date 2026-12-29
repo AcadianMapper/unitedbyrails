@@ -1,0 +1,55 @@
+intro: Railways began here, and the old lines still reach fishing ports, slate valleys and Highland lochs.
+fact: The Stockton and Darlington Railway opened in 1825. It was the first public railway to use steam engines.
+fact: The Ribblehead Viaduct, on the line between Settle and Carlisle, has 24 arches.
+fact: The Forth Bridge near Edinburgh has carried trains since 1890.
+trip: The West Highlands|Glasgow|Mallaig|Across an empty moor and over the curved viaduct at Glenfinnan.
+trip: Settle to Carlisle|Leeds|Carlisle|High fells, long viaducts and very few people.
+trip: Down into Cornwall|Plymouth|Penzance|Over the Tamar and on to the end of the line.
+trip: The Welsh coast|Shrewsbury|Pwllheli|Between the mountains and the sea, nearly on the beach.
+big: Carlisle, Oxford, Cambridge, Norwich, Nottingham, Sheffield, Swansea, Portsmouth, Brighton, Dundee, Perth, Leicester, Penzance, Bath, Hull, Aberystwyth
+name: Hull = @53.744,-0.346,GB||3
+name: Bath = @51.378,-2.357,GB||3
+name: Fort William = @56.820,-5.106,GB||4
+name: Durham = @54.779,-1.582,GB||4
+name: Mallaig = @57.006,-5.829,GB||4
+name: Kyle of Lochalsh = @57.280,-5.714,GB||4
+name: Crianlarich = @56.390,-4.618,GB||4
+line: West Highland|local|Glasgow,(Helensburgh),Crianlarich,Fort William,Mallaig
+line: Oban|local|Glasgow,Crianlarich,Oban
+line: Kyle|local|Inverness,Dingwall,Kyle of Lochalsh
+line: Far North|local|Inverness,Dingwall,Tain,Wick,Thurso
+line: Highland|main|Edinburgh,Perth,Pitlochry,Aviemore,Inverness
+line: Tay|main|Glasgow,Stirling,Perth,Dundee,Aberdeen
+line: Moray|local|Aberdeen,Elgin,Inverness
+line: Borders|local|Edinburgh,Galashiels,Hawick,Carlisle
+line: Galloway|local|Glasgow,Ayr,Girvan,Stranraer
+line: Settle and Carlisle|local|Leeds,Settle,Appleby-in-Westmorland,Carlisle
+line: Hadrian|local|Newcastle,Hexham,Carlisle
+line: Lakes|main|Manchester,Preston,Lancaster,Kendal,Windermere
+line: West Coast|main|Birmingham,Stafford,Crewe,Preston,Lancaster,Carlisle,Glasgow
+line: Transpennine|fast|Liverpool,Manchester,Huddersfield,Leeds,York
+line: Humber|main|Leeds,Hull
+line: Yorkshire Coast|local|York,Scarborough,Whitby,Middlesbrough,Newcastle
+line: Peak|local|Manchester,Buxton,Derby,Nottingham
+line: Midland|main|London,Luton,Bedford,Leicester,Nottingham,Sheffield,Leeds
+line: Lincoln|local|Nottingham,Lincoln,Grimsby
+line: Fens|main|London,Cambridge,Ely,King's Lynn
+line: Anglia|main|London,Colchester,Ipswich,Norwich,Great Yarmouth
+line: Varsity|main|Oxford,Milton Keynes,Bedford,Cambridge
+line: Chilterns|main|London,High Wycombe,Banbury,Oxford
+line: Cotswolds|main|Oxford,Moreton in Marsh,Worcester,Hereford
+line: Great Western|fast|London,Reading,Swindon,Bath,Bristol
+line: Kent|main|London,Canterbury,Dover,Folkestone,Ashford,London
+line: South Downs|main|London,Brighton,Worthing,Portsmouth,Southampton
+line: New Forest|main|Southampton,Bournemouth,Dorchester,Weymouth
+line: Wessex|local|London,Salisbury,Yeovil,Exeter
+line: Cornwall|main|Plymouth,Bodmin,Truro,Penzance
+line: North Devon|local|Exeter,Barnstaple,Bideford
+line: South Wales|main|Cardiff,Swansea,Carmarthen,Haverfordwest
+line: Marches|main|Cardiff,Hereford,Shrewsbury,Chester,Liverpool
+line: Cambrian|local|Shrewsbury,Machynlleth,Aberystwyth
+line: Cambrian Coast|local|Machynlleth,Barmouth,Porthmadog,Pwllheli
+line: Welsh Spine|local|Swansea,Carmarthen,Aberystwyth
+line: North Wales|main|Chester,Llandudno,Bangor,Holyhead
+line: Antrim Coast|local|Belfast,Ballymena,Coleraine,Portrush
+line: Armagh|local|Belfast,Portadown,Armagh,Enniskillen

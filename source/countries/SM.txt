@@ -1,0 +1,8 @@
+intro: San Marino gets its mountain railway back, from the beach at Rimini up to the old walls.
+fact: An electric railway climbed from Rimini to San Marino from 1932 until 1944.
+fact: One of the old train cars still stands near a tunnel in the city.
+trip: Up to the towers|Rimini|San Marino|From sand to clifftop in one short ride.
+trip: Down to the market|San Marino|Borgo Maggiore|The first stop below the walls.
+name: Borgo Maggiore = @43.942,12.447,SM||4
+name: Serravalle = @43.970,12.481,SM||4
+line: White and Blue|mountain|Rimini,Serravalle,Borgo Maggiore,San Marino

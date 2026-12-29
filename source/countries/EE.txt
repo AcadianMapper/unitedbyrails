@@ -1,0 +1,13 @@
+intro: Estonia's trains are few but new. Standard-width track arrives with Rail Baltica, and local lines fan out from Tallinn and Tartu.
+fact: The first line opened in 1870, from Paldiski through Tallinn and Narva towards St Petersburg.
+fact: Older Estonian lines use wide track, 1,520 mm across.
+trip: To the seaside|Tallinn|Haapsalu|A line long closed, back to its long covered platform.
+trip: Lakes of the south|Tartu|Võru|Low green hills near the Latvian border.
+trip: East to the border|Tallinn|Narva|Past the forests of Lahemaa to a castle above the river.
+big: Haapsalu, Viljandi, Võru, Rakvere
+line: Haapsalu|local|Tallinn,Keila,Haapsalu
+line: Paldiski|local|Tallinn,Keila,Paldiski
+line: Lahemaa|main|Tallinn,Tapa,Rakvere,Jõhvi,Narva
+line: Emajõgi|main|Tallinn,Tapa,Jõgeva,Tartu
+line: Viljandi|local|Tallinn,Rapla,Türi,Viljandi,Tartu
+line: Võromaa|local|Tartu,Põlva,Võru,Valga

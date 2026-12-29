@@ -1,0 +1,26 @@
+intro: Lines spread out from Budapest like spokes. New ones around the edge mean fewer trips through the capital.
+fact: Line 1 of the Budapest metro opened in 1896. It is the oldest metro in mainland Europe.
+fact: Children run most of the jobs on one Budapest railway, with adults driving the trains.
+fact: Hungary's first railway opened in 1846, from Pest to Vác.
+trip: Around the lake|Budapest|Keszthely|Along the shore of Lake Balaton.
+trip: To the wine cellars|Budapest|Eger|A baroque town and its red wine.
+trip: Out on the plain|Budapest|Hortobágy|Grassland, grey cattle and huge skies.
+big: Eger, Miskolc, Székesfehérvár, Szombathely, Sopron, Kecskemét, Nyíregyháza, Szolnok, Keszthely
+line: Balaton South|main|Budapest,Székesfehérvár,Siófok,Balatonszentgyörgy,Keszthely
+line: Balaton North|local|Székesfehérvár,Balatonfüred,Badacsonytomaj,Tapolca,Keszthely
+line: Bakony|main|Budapest,Székesfehérvár,Veszprém,Celldömölk,Szombathely
+line: Leitha|main|Győr,Csorna,Sopron
+line: West|local|Sopron,Szombathely,Körmend,Zalaegerszeg
+line: Danube Bend|fast|Budapest,Vác,Szob
+line: Esztergom|local|Budapest,Esztergom
+line: Matra|main|Budapest,Hatvan,Füzesabony,Miskolc
+line: Eger|local|Budapest,Hatvan,Füzesabony,Eger
+line: Tokaj|main|Miskolc,Tokaj,Nyíregyháza,Debrecen
+line: Puszta|local|Füzesabony,Hortobágy,Debrecen
+line: Great Plain|main|Budapest,Cegléd,Szolnok,Püspökladány,Debrecen
+line: Southern Plain|main|Budapest,Cegléd,Kecskemét,Kiskunfélegyháza,Szeged
+line: Körös|main|Szolnok,Békéscsaba
+line: Mecsek|main|Budapest,Dombóvár,Pécs
+line: Drava|local|Pécs,Szigetvár,Barcs,Nagykanizsa
+line: South Cross|local|Pécs,Mohács,Baja,Szeged,Békéscsaba
+line: Zemplén|local|Miskolc,Sárospatak,Sátoraljaújhely

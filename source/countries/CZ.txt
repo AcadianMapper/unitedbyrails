@@ -1,0 +1,29 @@
+intro: Few countries have so much railway in so little space. Small trains stop in almost every valley.
+fact: Czechia has one of the densest railway networks in the world.
+fact: A horse-drawn railway linked České Budějovice and Linz from 1832.
+fact: The line from Tábor to Bechyně has been electric since 1903.
+trip: To the spas|Plzeň|Karlovy Vary|Grand old spa towns in wooded valleys.
+trip: To the painted town|Prague|Český Krumlov|South to a castle above a loop in the river.
+trip: Sandstone country|Prague|Děčín|Down the Elbe to tall cliffs at the border.
+trip: Wine country|Brno|Břeclav|Vineyards and palaces in the far south.
+big: České Budějovice, Karlovy Vary, Olomouc, Pardubice, Hradec Králové, Zlín, Český Krumlov, Jihlava, Ústí nad Labem
+line: Elbe|main|Prague,Mělník,Ústí nad Labem,Děčín
+line: Bohemian Spas|local|Plzeň,Mariánské Lázně,Cheb,Karlovy Vary
+line: Ore Foothills|main|Karlovy Vary,Chomutov,Most,Teplice,Ústí nad Labem
+line: South Bohemia|main|Prague,Benešov,Tábor,České Budějovice
+line: Šumava|mountain|České Budějovice,Český Krumlov
+line: Bechyně|mountain|Tábor,Bechyně
+line: Royal Towns|main|Plzeň,Strakonice,Písek,Tábor,Jihlava,Brno
+line: Domažlice|local|Plzeň,Klatovy,Domažlice
+line: Prague to Pardubice|fast|Prague,Kolín,Pardubice,Hradec Králové
+line: Silver|local|Kolín,Kutná Hora,Havlíčkův Brod,Jihlava
+line: Bohemian Paradise|local|Prague,Mladá Boleslav,Turnov,Liberec
+line: Giant Mountains|local|Hradec Králové,Trutnov
+line: Haná|main|Pardubice,Česká Třebová,Olomouc,Přerov,Ostrava
+line: South Moravia|main|Brno,Břeclav,Uherské Hradiště,Přerov
+line: Brno Uplands|main|Brno,Česká Třebová
+line: Moravian Heart|main|Brno,Prostějov,Olomouc
+line: Zlín|local|Přerov,Zlín,Vsetín
+line: Jeseníky|local|Olomouc,Šumperk,Jeseník
+line: Silesia|local|Ostrava,Opava,Krnov
+line: Podyjí|local|Brno,Znojmo

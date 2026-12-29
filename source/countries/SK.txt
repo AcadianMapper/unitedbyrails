@@ -1,0 +1,24 @@
+intro: One main line runs from Bratislava to Košice below the Tatras. Branch lines climb to ski villages and mining towns.
+fact: Electric trains have run from Poprad up to Starý Smokovec in the High Tatras since 1908.
+fact: Forest trains still run at Čierny Balog.
+trip: Up into the Tatras|Poprad|Štrbské Pleso|From the valley to a lake below the peaks.
+trip: The mining towns|Zvolen|Banská Štiavnica|A slow climb to an old silver town.
+trip: The castle country|Bratislava|Trenčín|Up the Váh, with a ruin on every second hill.
+big: Poprad, Banská Bystrica, Nitra, Trenčín, Prešov, Zvolen
+name: Čierny Balog = @48.747,19.652,SK||4
+name: Štrbské Pleso = @49.119,20.063,SK||4
+name: Dedinky = @48.862,20.385,SK||4
+line: Tatra|mountain|Poprad,Starý Smokovec,Štrbské Pleso
+line: Lomnica|mountain|Starý Smokovec,Tatranská Lomnica,Kežmarok
+line: Váh|main|Bratislava,Trnava,Piešťany,Trenčín,Považská Bystrica,Žilina
+line: Below the Tatras|main|Žilina,Liptovský Mikuláš,Poprad,Spišská Nová Ves,Košice
+line: Nitra|local|Bratislava,Trnava,Nitra
+line: Hron|main|Bratislava,Nitra,Levice,Zvolen,Banská Bystrica
+line: Silver|local|Zvolen,Banská Štiavnica
+line: Heart of Slovakia|local|Banská Bystrica,Brezno,Dedinky,Košice
+line: Forest|mountain|Brezno,Čierny Balog
+line: Turiec|local|Žilina,Martin,Banská Bystrica
+line: Šariš|main|Košice,Prešov,Bardejov
+line: Zemplín|local|Košice,Michalovce,Humenné
+line: Gemer|local|Zvolen,Lučenec,Rimavská Sobota,Rožňava,Košice
+line: Danube|local|Bratislava,Dunajská Streda,Komárno

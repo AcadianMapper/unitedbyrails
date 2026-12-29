@@ -1,0 +1,21 @@
+intro: Belgrade is the crossroads. Fast trains go north, and one of Europe's great mountain lines goes south to the sea.
+fact: Trains between Belgrade and Novi Sad have run at up to 200 km/h since 2022.
+fact: The narrow-gauge Šargan Eight loops over itself near Mokra Gora to gain height.
+fact: The line from Belgrade to Bar opened in 1976, after decades of building.
+trip: Towards the sea|Belgrade|Prijepolje|The first half of the mountain line to Montenegro.
+trip: The art nouveau town|Belgrade|Subotica|Flat farmland, then a bright painted town.
+trip: To the Danube gorge|Belgrade|Negotin|East towards the Iron Gates.
+big: Subotica, Kragujevac, Zrenjanin, Kraljevo, Bor
+line: Vojvodina|fast|Belgrade,Novi Sad,Subotica
+line: Banat|local|Belgrade,Pančevo,Vršac
+line: Tisza|local|Novi Sad,Zrenjanin,Kikinda
+line: Srem|local|Belgrade,Ruma,Sremska Mitrovica,Šid
+line: Mountain Line|main|Belgrade,Valjevo,Užice,Prijepolje
+line: Morava|main|Belgrade,Mladenovac,Jagodina,Ćuprija,Niš
+line: Šumadija|local|Mladenovac,Kragujevac,Kraljevo
+line: West Morava|local|Užice,Čačak,Kraljevo,Kruševac,Niš
+line: Ibar|local|Kraljevo,Raška,Novi Pazar
+line: Timok|local|Niš,Knjaževac,Zaječar,Negotin
+line: Iron Gates|local|Belgrade,Požarevac,Bor,Zaječar,Negotin
+line: South Morava|main|Niš,Leskovac,Vranje
+line: Nišava|local|Niš,Pirot,Dimitrovgrad

@@ -1,0 +1,28 @@
+intro: Lines run north to south near the Atlantic, and one goes up the Douro between terraces of vines.
+fact: The entrance hall of Porto's São Bento station is covered in about 20,000 painted tiles.
+fact: Portugal's first train ran in 1856, from Lisbon to Carregado.
+fact: Portugal and Spain share the same wide track, 1,668 mm across.
+trip: Up the Douro|Porto|Pocinho|Along the river, below the port wine terraces.
+trip: Along the Algarve|Lagos|Vila Real de Santo António|Beach towns from one end of the south coast to the other.
+trip: Over to the high plains|Lisbon|Beja|Cork oaks, wheat and whitewashed towns.
+big: Beja, Viana do Castelo, Lagos, Viseu, Castelo Branco, Guimarães, Vila Real, Setúbal
+name: Pocinho = @41.134,-7.112,PT||4
+name: Entroncamento = @39.464,-8.473,PT||4
+name: Pinhão = @41.190,-7.546,PT||4
+name: Régua = @41.158,-7.785,PT||4
+name: Tunes = @37.165,-8.257,PT||4
+name: Vila Real = @41.296,-7.744,PT||3
+line: Douro|local|Porto,Penafiel,Régua,Pinhão,Pocinho
+line: Corgo|mountain|Régua,Vila Real,Chaves
+line: Minho|main|Porto,Barcelos,Viana do Castelo,Valença,Vigo
+line: Ave|local|Porto,Guimarães
+line: Vouga|mountain|Aveiro,Águeda,Viseu
+line: Beira Alta|main|Coimbra,Mangualde,Guarda
+line: Beira Baixa|main|Lisbon,Santarém,Entroncamento,Abrantes,Castelo Branco,Covilhã,Guarda
+line: Mondego|local|Coimbra,Figueira da Foz
+line: West|local|Lisbon,Torres Vedras,Caldas da Rainha,Leiria,Figueira da Foz
+line: Sintra|fast|Lisbon,Sintra
+line: Cascais|fast|Lisbon,Cascais
+line: Alentejo|main|Lisbon,Setúbal,Beja,Tunes,Faro
+line: Marble Towns|local|Évora,Estremoz,Portalegre
+line: Algarve|local|Lagos,Portimão,Tunes,Faro,Tavira,Vila Real de Santo António

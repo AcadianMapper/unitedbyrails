@@ -1,0 +1,17 @@
+intro: A small country with Alps, caves and a strip of coast. The Bohinj line crosses the best of it.
+fact: The Solkan bridge has the longest stone arch of any railway bridge, 85 m across.
+fact: Trains have carried visitors into Postojna Cave since 1872.
+trip: The Bohinj line|Jesenice|Nova Gorica|Lakes, a long tunnel and the emerald Soča.
+trip: To the old town|Ljubljana|Ptuj|East to Slovenia's oldest town.
+trip: To the coast|Ljubljana|Koper|Past the caves and down to the Adriatic.
+big: Celje, Jesenice, Nova Gorica, Novo Mesto, Postojna
+name: Bohinjska Bistrica = @46.274,13.957,SI||4
+line: Bohinj|local|Jesenice,Bled,Bohinjska Bistrica,Most na Soči,Nova Gorica
+line: Sava|main|Ljubljana,Kranj,Jesenice
+line: Karst|main|Ljubljana,Postojna,Divača,Koper
+line: Vipava|local|Divača,Sežana,Nova Gorica
+line: Styria|main|Ljubljana,Zidani Most,Celje,Maribor
+line: Drava|local|Celje,Pragersko,Ptuj,Ormož,Murska Sobota
+line: Lower Sava|main|Ljubljana,Zidani Most,Krško,Zagreb
+line: Dolenjska|local|Ljubljana,Grosuplje,Novo Mesto
+line: Carinthia|local|Maribor,Dravograd,Klagenfurt

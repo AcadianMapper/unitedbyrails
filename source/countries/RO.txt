@@ -1,0 +1,28 @@
+intro: The Carpathians curl through the middle, and lines cross them by one pass after another. Transylvania's towns sit inside the curve.
+fact: The line from Oravița to Anina opened in 1863. It was Romania's first mountain railway.
+fact: Wood-burning steam trains still work in the forest at Vișeu de Sus.
+trip: Over the Carpathians|Bucharest|Brașov|Past Sinaia and its castle, under the peaks.
+trip: Saxon towns|Brașov|Sighișoara|Fortified churches and a walled hilltop town.
+trip: To the wooden churches|Cluj-Napoca|Sighetu Marmației|Deep into the valleys of Maramureș.
+trip: The oldest mountain line|Timișoara|Anina|Viaducts and tunnels hidden in the forest.
+big: Sighișoara, Alba Iulia, Ploiești, Baia Mare, Târgu Mureș, Bacău, Satu Mare, Tulcea, Pitești, Sighetu Marmației
+line: Prahova|main|Bucharest,Ploiești,Sinaia,Predeal,Brașov
+line: Transylvania|main|Brașov,Sighișoara,Mediaș,Alba Iulia,Cluj-Napoca
+line: Saxon|main|Brașov,Făgăraș,Sibiu
+line: Mureș|main|Alba Iulia,Deva,Arad
+line: Someș|main|Cluj-Napoca,Dej,Bistrița
+line: Maramureș|local|Cluj-Napoca,Dej,Vișeu de Sus,Sighetu Marmației
+line: North-West|main|Oradea,Satu Mare,Baia Mare,Dej
+line: Szekler|local|Brașov,Sfântu Gheorghe,Miercurea Ciuc,Gheorgheni,Târgu Mureș
+line: Bukovina|local|Suceava,Gura Humorului,Câmpulung Moldovenesc,Vatra Dornei,Bistrița
+line: Siret|main|Bucharest,Ploiești,Buzău,Focșani,Bacău,Pașcani,Suceava
+line: Moldavia|main|Iași,Pașcani,Suceava
+line: Bicaz|local|Bacău,Piatra Neamț,Bicaz
+line: Olt|main|Sibiu,Râmnicu Vâlcea,Slatina,Craiova
+line: Wallachia|main|Bucharest,Pitești,Slatina,Craiova
+line: Jiu|local|Craiova,Târgu Jiu,Petroșani,Deva
+line: Iron Gates|main|Craiova,Drobeta-Turnu Severin,Orșova,Caransebeș,Timișoara
+line: Banat|local|Timișoara,Reșița,Oravița,Anina
+line: Danube Delta|local|Constanța,Medgidia,Babadag,Tulcea
+line: Black Sea|fast|Constanța,Mangalia
+line: Lower Danube|main|Buzău,Brăila,Galați

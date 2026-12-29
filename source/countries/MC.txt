@@ -1,0 +1,9 @@
+intro: The whole country has one station, cut into the rock. Trains leave for Nice and Italy all day.
+fact: Monaco's station has been underground since 1999.
+fact: The country is smaller than many city parks, so everywhere is a walk from the train.
+trip: The Riviera west|Monaco|Nice|Cliffs, coves and pastel villages.
+trip: Lemons and gardens|Monaco|Menton|The last town before Italy.
+big: Menton
+name: Menton = @43.774,7.493,FR||4
+name: Ventimiglia = @43.792,7.609,IT||4
+line: Riviera|fast|Nice,Monaco,Menton,Ventimiglia

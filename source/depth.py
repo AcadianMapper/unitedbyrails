@@ -1,5 +1,6 @@
-# Builds ../map/depth.js: each country's own towns and local lines, from countries/*.txt
-import csv,json,math,glob,os,re
+# Builds geo/depth.js: each country's own towns and local lines, from countries/*.txt. local-times.mjs then writes ../country/local/.
+# Towns come from geo/stations-eu.csv (trainline) and geo/places.txt (GeoNames, through cities.json).
+import csv,json,math,glob,os,re,unicodedata,collections
 from rail import gc,route
 S=12742;L0=math.radians(14);P0=math.radians(51)
 def proj(p):
@@ -22,20 +23,34 @@ for l in open('lines.txt'):
 csvs={}
 for r in csv.DictReader(open('geo/stations-eu.csv'),delimiter=';'):
     if r['latitude']:csvs.setdefault((r['country'],r['name']),(float(r['longitude']),float(r['latitude'])))
+fold=lambda s:re.sub(r'[^a-z0-9]+',' ',unicodedata.normalize('NFD',s.replace('ł','l').replace('Ł','L').replace('ø','o').replace('Ø','O').replace('ı','i').replace('ß','ss').replace('đ','d').replace('æ','ae')).encode('ascii','ignore').decode().lower()).strip()
+towns=collections.defaultdict(list);halts=collections.defaultdict(list)
+for l in open('geo/places.txt'):
+    cc,n,la,lo=l.rstrip('\n').split('|');towns[cc,fold(n)].append((float(lo),float(la)))
+for (cc,n),p in csvs.items():
+    halts[cc,fold(re.sub(r' (Hbf|Hauptbahnhof|Bahnhof|hl\.n\.|Główny|St|C)$','',n))].append(p)
+def find(q,c,close):
+    # a town by its name: the one nearest to its neighbours on the line, and its station when that is known
+    n,_,cc=q.partition('@');cc=cc or c;a,b=towns[cc,fold(n)],halts[cc,fold(n)];o=a or b
+    if not o:return None
+    if close:o=sorted(o,key=lambda p:min(gc(p,z) for z in close))
+    p=o[0];h=sorted((gc(p,z),z) for z in b)
+    return h[0][1] if h and h[0][0]<9 else p
 KIND={'fast':(110,30),'main':(90,60),'local':(60,60),'mountain':(34,60)}
-out={}
+out={};straight=[]
 for f in sorted(glob.glob('countries/*.txt')):
-    c=os.path.basename(f)[:2];pk=dict(intro='',facts=[],trips=[],st=[],tr=[],ln=[],off=[]);names={};ids={};pos={};seen={}
+    c=os.path.basename(f)[:2];pk=dict(intro='',facts=[],trips=[],st=[],tr=[],ln=[],off=[]);names={};ids={};pos={};seen={};big=set();auto={};lost=[]
     def look(q):
         if q[0]=='@':
             la,lo,cc=q[1:].split(',');return (float(lo),float(la)),cc
+        if q in auto:return auto[q],(q.partition('@')[2] or c)
         n,_,cc=q.partition('@');cc=cc or c
         return csvs[(cc,n)],cc
     def sid(n):
         if n in ids:return ids[n]
         if n in nat:ids[n]=nat[n][0];pos[n]=nat[n][1];return ids[n]
-        src,loc,t=names.get(n,(n,'',4));p,cc=look(src);x,y=proj(p);ids[n]=10000+len(pk['st']);pos[n]=p
-        pk['st'].append([n,loc,cc,round(x),round(y),t]);return ids[n]
+        src,loc,t=names.get(n,(n,'',3 if n in big else 4));p,cc=look(src);n0=n;n=n.partition('@')[0];x,y=proj(p);ids[n0]=ids[n]=10000+len(pk['st']);pos[n0]=pos[n]=p
+        pk['st'].append([n,loc,cc,round(x),round(y),t]);return ids[n0]
     for raw in open(f):
         l=raw.strip()
         if not l or l[0]=='#':continue
@@ -45,7 +60,20 @@ for f in sorted(glob.glob('countries/*.txt')):
         elif k=='trip':pk['trips'].append(v.split('|'))
         elif k=='name':
             n,r=v.split(' = ');a,loc,t=r.split('|');names[n]=(a,loc,int(t))
+        elif k=='big':big=set(v.split(', '))
         elif k=='line':
+            if c not in('AT','CH','IT'):
+                xs=[x.strip('()') for x in v.split('|')[2].split(',')]
+                kn=lambda x:nat[x][1] if x in nat else look(names[x][0])[0] if x in names else auto.get(x)
+                for turn in(1,2):
+                    for i,x in enumerate(xs):
+                        if x in nat or x in names or x in auto:continue
+                        near_=[p for p in map(kn,xs[max(0,i-1):i]+xs[i+1:i+2]) if p] or [p for p in map(kn,xs) if p]
+                        if not near_ and turn==1:continue
+                        p=find(x,c,near_)
+                        if p:auto[x]=p
+                        elif x not in lost:lost.append(x)
+                if any(x in lost for x in xs):continue
             n,kd,s=v.split('|');sp,ev=KIND[kd];stops=[];via=[]
             for x in s.split(','):
                 if x[0]=='(':via.append(look(x[1:-1])[0]);continue
@@ -62,16 +90,20 @@ for f in sorted(glob.glob('countries/*.txt')):
                                 d=gc(u,z);r=route(u,z) if via else None
                                 if r and r[1]<d*1.6+3:pts+=r[0][1:];km+=r[1]
                                 else:pts.append(z);km+=d*(1.22 if via else 1.15)
-                            (via or print(c,'straight',a,x,round(g)))
+                            (via or straight.append((c,a,x,round(g))))
+                        if g>(330 if c in('RU','TR','SE','NO') else 190):print('FAR',c,n,a,x,round(g))
                         q=[[round(z) for z in w] for w in dp([proj(w) for w in pts],.6)];fl=q[0][:]
                         for u,w in zip(q,q[1:]):fl+=[w[0]-u[0],w[1]-u[1]]
                         seen[key]=1;pk['tr'].append(dict(a=ids[a],b=ids[x],k=max(1,round(km)),g=max(1,round(g)),n=0,y=0,p=fl))
                 stops.append(x);via=[]
             pk['ln'].append(dict(i=c+str(len(pk['ln'])+1),k='R',c=c,n=n,y=2030,v=sp,h=ev,s=[ids[x] for x in stops]));pk['off'].append(0)
+    if lost:print('LOST',c,lost)
     for t in pk['trips']:
-        for n in t[1:3]: assert n in ids or n in nat,n
+        for n in t[1:3]:
+            if not(n in ids or n in nat):print('TRIP',c,n)
+    for b in big-set(ids):print('BIG',c,b)
     out[c]=pk;print(c,len(pk['st']),'stations',len(pk['ln']),'lines')
-js='// Towns and local lines for each country, built by source/depth.py. Loading this after data.js and times.js adds them to the network.\n// Station numbers from 10000 are the country\'s own.\nconst DEPTH={\n'+',\n'.join(json.dumps(c)+':'+json.dumps(p,ensure_ascii=False,separators=(',',':')) for c,p in out.items())+'\n};\n'
+js='const DEPTH={\n'+',\n'.join(json.dumps(c)+':'+json.dumps(p,ensure_ascii=False,separators=(',',':')) for c,p in out.items())+'\n};\n'
 js+='''for(const c in DEPTH){const p=DEPTH[c],own=p.st.map(s=>{const i=ST.findIndex(t=>t[0]===s[0]&&t[2]===s[2]);return i<0?ST.push(s)-1:i}),z=i=>i<10000?i:own[i-10000];TR.push(...p.tr.map(e=>({...e,a:z(e.a),b:z(e.b)})));LN.push(...p.ln.map(l=>({...l,s:l.s.map(z)})));OFFSETS.push(...p.off)}
 '''
-open('../map/depth.js','w').write(js)
+open('geo/depth.js','w').write(js);print(len(js),'bytes');print('straight',len(straight),[x for x in straight if x[3]>60])

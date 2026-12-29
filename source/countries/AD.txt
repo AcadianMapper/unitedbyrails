@@ -1,0 +1,13 @@
+intro: Andorra gets its first railway, by tunnel from France and Spain. A short mountain line joins the ski villages.
+fact: Andorra has never had a railway. The nearest station today is just over the border in France.
+fact: Andorra has no airport either, so trains make a big difference here.
+trip: Up to the snow|Andorra la Vella|Pas de la Casa|Through the valley to the highest village.
+trip: The north valley|Andorra la Vella|Ordino|Stone houses and the start of the big walks.
+big: Encamp
+name: Pas de la Casa = @42.543,1.733,AD||4
+name: Canillo = @42.567,1.600,AD||4
+name: Encamp = @42.536,1.580,AD||4
+name: Ordino = @42.556,1.533,AD||4
+name: La Massana = @42.545,1.515,AD||4
+line: Valira East|mountain|Andorra la Vella,Encamp,Canillo,Pas de la Casa
+line: Valira North|mountain|Andorra la Vella,La Massana,Ordino

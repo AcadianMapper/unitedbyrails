@@ -1,0 +1,17 @@
+intro: Rivers cut deep valleys here, and the railway follows them. New links reopen the way to every neighbour.
+fact: The line from Sarajevo to Mostar loops down the mountains before following the Neretva.
+fact: Trams have run in Sarajevo since 1885, first behind horses.
+trip: Down the Neretva|Sarajevo|Mostar|Loops, tunnels and a green river, to the old bridge.
+trip: Along the Una|Banja Luka|Bihać|Waterfalls and clear water in the far northwest.
+trip: To the old frontier|Sarajevo|Višegrad|To a famous bridge over the Drina.
+big: Zenica, Bihać, Doboj, Višegrad, Trebinje, Jajce
+name: Novi Grad = @45.047,16.377,BA||4
+line: Neretva|main|Sarajevo,Konjic,Jablanica,Mostar,Čapljina
+line: Bosna|main|Sarajevo,Zenica,Doboj
+line: Vrbas|local|Zenica,Travnik,Jajce,Banja Luka
+line: Una|local|Banja Luka,Prijedor,Novi Grad,Bihać
+line: Doboj Cross|main|Banja Luka,Doboj,Tuzla
+line: Drina|local|Sarajevo,Goražde,Višegrad,Užice
+line: Ćiro|local|Čapljina,Trebinje,Dubrovnik
+line: Posavina|local|Tuzla,Brčko
+line: Semberija|local|Tuzla,Zvornik,Bijeljina

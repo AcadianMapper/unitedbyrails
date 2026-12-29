@@ -1,0 +1,29 @@
+intro: Everything is close here. Ghent, Bruges and Antwerp are all within about an hour of Brussels, and the Ardennes are not much further.
+fact: The first public steam railway in mainland Europe opened here in 1835, from Brussels to Mechelen.
+fact: The Coast Tram links the whole Belgian seaside. It is 67 km long.
+trip: To the sea|Brussels|Ostend|Through Ghent and Bruges to the beach.
+trip: Into the Ardennes|Namur|Dinant|Up the Meuse to a town under a cliff.
+trip: Forest and hills|Liège|Luxembourg|Down the length of the Ardennes.
+big: Bruges, Ostend, Leuven, Mons, Charleroi, Kortrijk, Hasselt
+name: Bruges = Brugge|Brugge|3
+name: Ostend = Oostende|Oostende|3
+name: Coo = @50.393,5.877,BE||4
+name: Knokke = @51.340,3.285,BE||4
+name: De Panne = @51.077,2.601,BE||4
+name: Aalst = @50.943,4.039,BE||4
+name: Libramont = @49.920,5.379,BE||4
+line: Coast Express|fast|Brussels,Aalst,Ghent,Bruges,Ostend
+line: First Line|fast|Brussels,Mechelen,Antwerp
+line: Flanders Fields|local|Ghent,Kortrijk,Ieper,Poperinge
+line: Coast Tram|local|Knokke,Blankenberge,Ostend,Nieuwpoort,De Panne
+line: Waas|main|Antwerp,Sint-Niklaas,Ghent
+line: Limburg|main|Brussels,Leuven,Diest,Hasselt,Genk
+line: Kempen|local|Antwerp,Lier,Turnhout
+line: Hesbaye|main|Brussels,Leuven,Tienen,Liège
+line: Wallonia|main|Liège,Huy,Namur,Charleroi,Mons,Tournai
+line: Hainaut|main|Brussels,Mons
+line: Meuse|local|Namur,Dinant
+line: Ardennes|main|Namur,Ciney,Marloie,Libramont,Arlon,Luxembourg
+line: Ourthe|local|Liège,Coo,Vielsalm,Clervaux@LU,Luxembourg
+line: Vesdre|local|Liège,Verviers,Eupen
+line: Semois|local|Libramont,Bertrix,Dinant

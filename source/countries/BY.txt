@@ -1,0 +1,28 @@
+intro: Belarus joins last, and only once it has an agreement with its neighbours. Its wide-gauge lines all meet in Minsk.
+fact: At Brest, trains have long been lifted up to swap wheels between wide and standard track.
+fact: Belarusian rails are 1,520 mm apart.
+trip: To the old forest|Minsk|Brest|West towards the forest where wild bison live.
+trip: The painter's town|Minsk|Vitebsk|North to the town where Marc Chagall grew up.
+trip: Castle towns|Minsk|Grodno|Past Mir country to old streets near Poland.
+big: Vitebsk, Grodno, Mogilev, Babruysk, Pinsk, Polotsk
+name: Vitebsk = @55.190,30.205,BY||3
+name: Grodno = @53.678,23.830,BY||3
+name: Mogilev = @53.917,30.345,BY||3
+name: Baranovichi = @53.133,26.014,BY||4
+name: Orsha = @54.508,30.417,BY||4
+name: Babruysk = @53.138,29.221,BY||3
+name: Maladzyechna = @54.317,26.854,BY||4
+name: Lida = @53.888,25.300,BY||4
+name: Pinsk = @52.122,26.095,BY||3
+name: Polotsk = @55.488,28.786,BY||3
+name: Luninets = @52.247,26.805,BY||4
+name: Zhlobin = @52.893,30.024,BY||4
+name: Mazyr = @52.049,29.246,BY||4
+line: West|main|Minsk,Baranovichi,Brest
+line: Nemunas|main|Minsk,Maladzyechna,Lida,Grodno
+line: Dvina|main|Minsk,Orsha,Vitebsk,Polotsk
+line: Berezina|main|Minsk,Babruysk,Zhlobin,Gomel
+line: Dnieper|local|Orsha,Mogilev,Zhlobin
+line: Marshes|local|Brest,Pinsk,Luninets,Mazyr,Gomel
+line: Lakes|local|Maladzyechna,Polotsk
+line: Middle|local|Baranovichi,Luninets

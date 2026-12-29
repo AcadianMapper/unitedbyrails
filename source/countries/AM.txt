@@ -1,0 +1,18 @@
+intro: Trains here climb between volcanoes and monasteries. New lines reach the high lake and the far south.
+fact: The first line reached Gyumri in 1899, from Tbilisi.
+fact: Lake Sevan lies about 1,900 m above the sea.
+trip: To the high lake|Yerevan|Sevan|Up to blue water and two old churches on a hill.
+trip: The deep valley|Gyumri|Alaverdi|Down the Debed gorge past ancient monasteries.
+trip: The far south|Yerevan|Goris|Below Mount Ararat, then over the passes.
+big: Vanadzor, Sevan, Goris
+name: Alaverdi = @41.097,44.660,AM||4
+name: Goris = @39.511,46.339,AM||3
+name: Sevan = @40.548,44.949,AM||3
+name: Yeghegnadzor = @39.762,45.333,AM||4
+name: Dilijan = @40.741,44.863,AM||4
+name: Vanadzor = @40.807,44.497,AM||3
+name: Armavir = @40.155,44.038,AM||4
+line: Ararat|main|Yerevan,Armavir,Gyumri
+line: Debed|local|Gyumri,Vanadzor,Alaverdi,Tbilisi
+line: Sevan|local|Yerevan,Hrazdan,Sevan,Dilijan,Vanadzor
+line: South|local|Yerevan,Yeghegnadzor,Goris

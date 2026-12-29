@@ -1,0 +1,12 @@
+intro: A small country with one spectacular line, from the mountains down to the Adriatic. New branches reach the bay and the north.
+fact: The Mala Rijeka viaduct carries trains about 198 m above the river.
+fact: There are more than 100 tunnels on the Montenegrin half of the line to Belgrade.
+trip: Down the mountains|Bijelo Polje|Bar|Over the high viaduct and across Lake Skadar.
+trip: To the monastery|Podgorica|Nikšić|Up a side valley below the cliff of Ostrog.
+trip: Around the bay|Podgorica|Kotor|A new line to old walls and still water.
+big: Kotor, Nikšić, Budva, Bijelo Polje
+line: Mountain Line|main|Bijelo Polje,Kolašin,Podgorica,Bar
+line: Ostrog|local|Podgorica,Danilovgrad,Nikšić
+line: Bay of Kotor|local|Podgorica,Cetinje,Budva,Kotor,Herceg Novi
+line: Riviera|local|Budva,Bar,Ulcinj
+line: Durmitor|local|Nikšić,Žabljak,Pljevlja

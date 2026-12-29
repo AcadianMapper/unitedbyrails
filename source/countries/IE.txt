@@ -1,0 +1,19 @@
+intro: The sea joins Ireland to the rest of the network, first by ferry and then by tunnel in 2050. On land, lines closed long ago return to the west.
+fact: Irish rails are 1,600 mm apart, wider than in most of Europe.
+fact: The first railway in Ireland opened in 1834, from Dublin to what is now Dún Laoghaire.
+trip: To the edge of Kerry|Cork|Tralee|Past the lakes at Killarney.
+trip: Up the west coast|Limerick|Sligo|The Western Corridor, open again from end to end.
+trip: The Irish Sea coast|Dublin|Wexford|Cliffs, beaches and a line built right on the shore.
+big: Waterford, Killarney, Tralee, Kilkenny, Athlone, Westport
+name: Limerick Junction = @52.501,-8.200,IE||4
+line: Western Corridor|main|Limerick,Ennis,Athenry,Tuam,Claremorris,Sligo
+line: Kerry|local|Cork,Mallow,Killarney,Tralee
+line: Midlands|main|Dublin,Mullingar,Longford,Carrick-on-Shannon,Sligo
+line: Shannon|main|Dublin,Portlaoise,Tullamore,Athlone,Athenry,Galway
+line: Clew Bay|local|Athlone,Roscommon,Claremorris,Castlebar,Westport
+line: Barrow|main|Dublin,Kildare,Carlow,Kilkenny,Waterford
+line: Munster|main|Dublin,Portlaoise,Thurles,Limerick Junction,Mallow,Cork
+line: Irish Sea|local|Dublin,Bray,Wicklow,Arklow,Enniscorthy,Wexford,Rosslare
+line: Suir|local|Rosslare,Waterford,Clonmel,Limerick Junction,Limerick
+line: West Cork|local|Cork,Bandon,Clonakilty
+line: Donegal|local|Sligo,Donegal,Letterkenny

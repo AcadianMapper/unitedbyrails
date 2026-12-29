@@ -1,0 +1,26 @@
+intro: Fast trains link the southern cities, and long quiet lines run through forest all the way to the Arctic.
+fact: The Inland Line runs about 1,300 km through the middle of the country, to Gällivare in the far north.
+fact: Trains between Stockholm and Gothenburg began in 1862.
+trip: The Inland Line|Östersund|Mora|Forest, lakes and the odd reindeer on the way south.
+trip: Around Lake Siljan|Falun|Mora|Red cottages and folk music country.
+trip: To the crystal lands|Växjö|Kalmar|Glassmaking villages and a castle by the sea.
+big: Uppsala, Västerås, Norrköping, Kalmar, Växjö, Gävle, Falun, Halmstad, Borås, Karlskrona
+line: Inland South|local|Östersund,Sveg,Mora
+line: Inland North|local|Östersund,Strömsund,Vilhelmina,Storuman,Arvidsjaur,Jokkmokk,Gällivare
+line: Siljan|local|Gävle,Falun,Borlänge,Leksand,Mora
+line: Dalarna|main|Stockholm,Uppsala,Sala,Avesta,Borlänge
+line: Mälaren|fast|Stockholm,Västerås,Örebro
+line: Sörmland|main|Stockholm,Södertälje,Eskilstuna,Örebro
+line: Uppland|fast|Stockholm,Uppsala,Gävle
+line: High Coast|main|Gävle,Söderhamn,Hudiksvall,Sundsvall
+line: Göta|main|Stockholm,Södertälje,Nyköping,Norrköping,Linköping
+line: Vänern|main|Gothenburg,Trollhättan,Åmål,Karlstad
+line: Bohuslän|local|Gothenburg,Uddevalla,Strömstad
+line: West Sweden|fast|Gothenburg,Alingsås,Skövde
+line: Sjuhärad|main|Gothenburg,Borås,Jönköping
+line: West Coast|main|Gothenburg,Varberg,Halmstad,Helsingborg
+line: Skåne|fast|Malmö,Lund,Helsingborg
+line: Österlen|local|Malmö,Ystad,Simrishamn
+line: Blekinge|main|Malmö,Lund,Kristianstad,Karlshamn,Karlskrona
+line: Glass Kingdom|main|Halmstad,Växjö,Nybro,Kalmar
+line: Småland|local|Linköping,Vimmerby,Oskarshamn,Kalmar

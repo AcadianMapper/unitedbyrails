@@ -1,0 +1,17 @@
+intro: Malta joins by ferry from Sicily, on the same ticket. Its old railway comes back, and carries on to the Gozo boats.
+fact: Malta had a railway from 1883 to 1931, between Valletta and the old capital, Mdina.
+fact: Nowhere on the island is more than about an hour from Valletta.
+trip: The silent city|Valletta|Rabat|Back on the old line to the walls of Mdina.
+trip: To the Gozo boat|Valletta|Ċirkewwa|North past the bays to the ferry.
+trip: The fishing harbour|Valletta|Marsaxlokk|Painted boats at the south end of the island.
+big: Rabat
+name: Rabat = @35.882,14.399,MT||3
+name: Ċirkewwa = @35.988,14.329,MT||4
+name: Marsaxlokk = @35.842,14.543,MT||4
+name: Birkirkara = @35.896,14.463,MT||4
+name: St. Paul's Bay = @35.949,14.400,MT||4
+name: Mosta = @35.909,14.426,MT||4
+name: Sliema = @35.912,14.502,MT||4
+line: Mdina|local|Valletta,Birkirkara,Rabat
+line: Bays|local|Valletta,Birkirkara,Mosta,St. Paul's Bay,Ċirkewwa
+line: Harbour|local|Sliema,Valletta,Marsaxlokk

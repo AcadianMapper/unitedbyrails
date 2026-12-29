@@ -1,0 +1,25 @@
+intro: One main line runs between the Black Sea and Tbilisi. Branches climb towards the Caucasus, the vineyards and the ski slopes.
+fact: The narrow-gauge line from Borjomi up to Bakuriani opened in 1902.
+fact: Georgian rails are 1,520 mm apart.
+trip: Up to the snow|Borjomi|Bakuriani|A little train through spruce forest to a ski village.
+trip: Wine country|Tbilisi|Telavi|Over the hills to the vineyards of Kakheti.
+trip: To the tower villages|Kutaisi|Mestia|A new line into the high valleys of Svaneti.
+big: Kutaisi, Borjomi, Telavi, Gori, Zugdidi, Mestia
+name: Bakuriani = @41.751,43.529,GE||4
+name: Borjomi = @41.843,43.390,GE||3
+name: Mestia = @43.045,42.728,GE||3
+name: Telavi = @41.919,45.473,GE||3
+name: Khashuri = @41.994,43.600,GE||4
+name: Samtredia = @42.153,42.342,GE||4
+name: Kutaisi = @42.267,42.700,GE||3
+name: Zugdidi = @42.509,41.870,GE||3
+name: Akhaltsikhe = @41.639,42.986,GE||4
+name: Stepantsminda = @42.657,44.643,GE||4
+line: Main Line|main|Tbilisi,Gori,Khashuri,Kutaisi,Samtredia,Batumi
+line: Cuckoo|mountain|Borjomi,Bakuriani
+line: Mtkvari|local|Khashuri,Borjomi,Akhaltsikhe
+line: Kakheti|local|Tbilisi,Telavi
+line: Svaneti|local|Samtredia,Zugdidi,Mestia
+line: Kutaisi to Zugdidi|local|Kutaisi,Samtredia,Zugdidi
+line: Kazbek|local|Tbilisi,Stepantsminda
+line: Black Sea|local|Batumi,Poti,Zugdidi

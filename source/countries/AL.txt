@@ -1,0 +1,13 @@
+intro: Albania's trains almost disappeared. The network comes back from Tirana to the coast, the lakes and the far south.
+fact: Albania's first passenger line opened in 1947.
+fact: Until now the country's only link to foreign railways was a freight line to Montenegro.
+trip: To the Riviera|Tirana|Sarandë|Down the valleys to blue water opposite Corfu.
+trip: The town of windows|Tirana|Berat|White Ottoman houses stacked up a hillside.
+trip: To the lake|Tirana|Pogradec|Through the mountains to Lake Ohrid.
+big: Elbasan, Berat, Korçë, Sarandë, Gjirokastër
+line: First Line|main|Tirana,Durrës,Kavajë,Lushnjë,Fier,Vlorë
+line: Shkumbin|local|Tirana,Elbasan,Librazhd,Pogradec,Korçë
+line: Drin|local|Tirana,Lezhë,Shkodër
+line: Stone Cities|local|Fier,Tepelenë,Gjirokastër,Sarandë
+line: Berat|local|Lushnjë,Berat
+line: Peqin|local|Durrës,Peqin,Elbasan

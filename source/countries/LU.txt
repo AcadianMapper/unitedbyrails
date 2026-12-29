@@ -1,0 +1,13 @@
+intro: Every train, tram and bus in Luxembourg is free to ride in second class. No town is more than about an hour from the capital.
+fact: Luxembourg made public transport free in 2020. It was the first country to do so everywhere.
+fact: Trains run over tall stone viaducts right through the middle of the capital.
+trip: Up to the Ardennes|Luxembourg|Clervaux|Woods, castles and river bends.
+trip: To the old mines|Luxembourg|Esch-sur-Alzette|Red earth and tall furnaces at Belval.
+trip: The Sûre valley|Luxembourg|Echternach|A new line to the country's oldest town.
+big: Ettelbruck, Esch-sur-Alzette
+line: North|main|Luxembourg,Mersch,Ettelbruck,Clervaux,Troisvierges
+line: Red Lands|fast|Luxembourg,Bettembourg,Esch-sur-Alzette,Differdange
+line: Sûre|local|Ettelbruck,Diekirch,Echternach
+line: Müllerthal|local|Luxembourg,Junglinster,Echternach
+line: Wiltz|local|Ettelbruck,Wiltz
+line: Wine|local|Luxembourg,Remich

@@ -1,0 +1,28 @@
+intro: Lines here climb over bare mountains and follow deep fjords. New ones carry on north past the end of today's track.
+fact: The Bergen line reaches 1,222 m at Finse, where there is a station but no public road.
+fact: The Flåm line climbs 866 m in just 20 km.
+fact: The Nordland line crosses the Arctic Circle.
+trip: Down to the fjord|Bergen|Flåm|Up to a cold plateau, then steeply down past waterfalls.
+trip: To the Troll Wall|Dombås|Åndalsnes|Under Europe's tallest vertical rock face.
+trip: The copper town|Hamar|Røros|Along the quiet eastern valley to wooden streets.
+big: Lillehammer, Røros, Hamar, Drammen, Ålesund, Flåm, Molde
+name: Dombås = @62.075,9.126,NO||4
+name: Myrdal = @60.735,7.123,NO||4
+name: Flåm = @60.863,7.114,NO||3
+name: Åndalsnes = @62.567,7.690,NO||4
+name: Gol = @60.700,8.950,NO||4
+name: Stjørdal = @63.470,10.918,NO||4
+name: Voss = @60.629,6.410,NO||4
+line: Bergen Local|main|Bergen,Voss,Myrdal
+line: Flåm|mountain|Myrdal,Flåm
+line: Hallingdal|main|Oslo,Hønefoss,Gol,Myrdal
+line: Rauma|local|Dombås,Åndalsnes,Molde
+line: Sunnmøre|local|Åndalsnes,Ålesund
+line: Røros|local|Hamar,Elverum,Tynset,Røros,Støren,Trondheim
+line: Gudbrandsdal|main|Oslo,Hamar,Lillehammer,Otta,Dombås
+line: Oslo Fjord|fast|Oslo,Drammen,Tønsberg,Sandefjord,Larvik,Skien
+line: Østfold|fast|Oslo,Moss,Fredrikstad,Sarpsborg,Halden
+line: Telemark|local|Drammen,Kongsberg,Notodden,Skien
+line: Jæren|main|Stavanger,Bryne,Egersund
+line: Haukeli|local|Notodden,Odda,Haugesund
+line: Trøndelag|main|Trondheim,Stjørdal,Levanger,Steinkjer,Namsos

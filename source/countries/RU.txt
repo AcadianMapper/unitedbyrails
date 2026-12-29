@@ -1,0 +1,35 @@
+intro: Russia joins last, and only with peace and an agreement with its neighbours. This page covers the old towns nearest to Europe's network.
+fact: Russia's first public railway opened in 1837, from St Petersburg to Tsarskoye Selo.
+fact: The line from Moscow to Vladivostok is 9,289 km long, the longest in the world.
+fact: The Moscow to St Petersburg line opened in 1851.
+trip: To an old republic|St Petersburg|Veliky Novgorod|A red kremlin and some of the oldest churches in Russia.
+trip: The Golden Ring|Moscow|Yaroslavl|Monasteries and onion domes north of the capital.
+trip: Out on the sandbar|Kaliningrad|Zelenogradsk|Amber beaches at the end of a short line.
+big: Tver, Yaroslavl, Veliky Novgorod, Pskov, Vladimir, Tula, Vyborg, Petrozavodsk
+name: Veliky Novgorod = @58.521,31.275,RU||3
+name: Pskov = @57.819,28.332,RU||3
+name: Tver = @56.860,35.900,RU||3
+name: Yaroslavl = @57.626,39.884,RU||3
+name: Vladimir = @56.129,40.407,RU||3
+name: Tula = @54.193,37.617,RU||3
+name: Vyborg = @60.710,28.749,RU||3
+name: Petrozavodsk = @61.785,34.347,RU||3
+name: Zelenogradsk = @54.960,20.475,RU||4
+name: Bologoye = @57.885,34.049,RU||4
+name: Sergiyev Posad = @56.310,38.130,RU||4
+name: Luga = @58.737,29.845,RU||4
+name: Vyazma = @55.210,34.295,RU||4
+name: Volkhov = @59.900,32.350,RU||4
+name: Kaluga = @54.514,36.261,RU||4
+name: Lodeynoye Pole = @60.727,33.553,RU||4
+line: Tsars|main|Moscow,Tver,Bologoye,St Petersburg
+line: Golden Ring|main|Moscow,Sergiyev Posad,Yaroslavl
+line: Vladimir|main|Moscow,Vladimir,Nizhny Novgorod
+line: Novgorod|local|St Petersburg,Veliky Novgorod
+line: Pskov|main|St Petersburg,Luga,Pskov
+line: Karelia|main|St Petersburg,Volkhov,Lodeynoye Pole,Petrozavodsk
+line: Bay|fast|St Petersburg,Vyborg
+line: Oka|main|Moscow,Tula
+line: Kaluga|local|Moscow,Kaluga
+line: Smolensk|main|Moscow,Vyazma,Smolensk
+line: Amber|local|Kaliningrad,Zelenogradsk

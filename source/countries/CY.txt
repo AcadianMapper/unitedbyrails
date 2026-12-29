@@ -1,0 +1,14 @@
+intro: Ferries from Rhodes and Mersin bring Cyprus into the network. New lines run between the coast and the capital.
+fact: Cyprus had a government railway from 1905 to 1951.
+fact: There has been no passenger train on the island since then.
+trip: Along the south coast|Larnaca|Paphos|Beaches, ruins and a mosaic floor or two.
+trip: Up to the mountains|Limassol|Troodos|A steep new line into the pines.
+trip: To the capital|Larnaca|Nicosia|Across the plain to the walled city.
+big: Larnaca, Paphos
+name: Larnaca = @34.917,33.630,CY||3
+name: Paphos = @34.775,32.424,CY||3
+name: Troodos = @34.921,32.881,CY||4
+name: Ayia Napa = @34.989,34.000,CY||4
+line: South Coast|main|Ayia Napa,Larnaca,Limassol,Paphos
+line: Mesaoria|main|Nicosia,Larnaca
+line: Troodos|mountain|Limassol,Troodos

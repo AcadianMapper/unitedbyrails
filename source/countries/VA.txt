@@ -1,0 +1,8 @@
+intro: The smallest country in the world has its own station. Here it gets regular trains, a short hop from the rest of Rome.
+fact: The Vatican's railway is only a few hundred metres long, the shortest national railway in the world.
+fact: The station opened in the 1930s, just behind St Peter's Basilica.
+trip: To the Pope's summer town|Vatican City|Castel Gandolfo|A palace above a round lake.
+trip: Into Rome|Vatican City|Rome|Two countries in a few minutes.
+name: Castel Gandolfo = @41.746,12.650,IT||4
+name: Albano Laziale = @41.729,12.660,IT||4
+line: Castelli|local|Vatican City,Rome,Castel Gandolfo,Albano Laziale

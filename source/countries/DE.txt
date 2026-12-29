@@ -1,0 +1,61 @@
+intro: Big cities sit close together, so trains here run in every direction at once. Follow a river and the country slows down.
+fact: Germany's first railway opened in 1835, between Nuremberg and Fürth.
+fact: Steam trains still climb to the top of the Brocken, the highest mountain in the Harz.
+fact: Wuppertal's trains hang from their track. The line has run since 1901.
+trip: The Rhine gorge|Mainz|Koblenz|Castles on both banks and vineyards in between.
+trip: Over the Black Forest|Offenburg|Konstanz|Tunnels and tight loops, then down to the lake.
+trip: To the chalk cliffs|Rostock|Sassnitz|Old brick ports along the Baltic, then over the water to Rügen.
+trip: Into the Harz|Halberstadt|Goslar|Half-timbered towns at the foot of the mountains.
+big: Mainz, Koblenz, Würzburg, Augsburg, Magdeburg, Schwerin, Chemnitz, Heidelberg, Potsdam, Bielefeld, Braunschweig, Essen, Bonn, Halle, Konstanz, Bamberg
+name: Halle = Halle (Saale) Hbf||3
+name: Schwerin = Schwerin Hbf||3
+name: Villingen = @48.058,8.465,DE||4
+name: Marburg = @50.819,8.774,DE||4
+name: Lübbenau = @51.862,13.962,DE||4
+name: Bingen = @49.968,7.898,DE||4
+name: Schierke = @51.766,10.665,DE||4
+line: Rhine Gorge|main|Cologne,Bonn,Koblenz,Bingen,Mainz,Frankfurt
+line: Moselle Valley|main|Koblenz,Cochem,Wittlich,Trier
+line: Ruhr|fast|Düsseldorf,Duisburg,Essen,Bochum,Dortmund
+line: Wupper|fast|Düsseldorf,Wuppertal,Hagen,Dortmund
+line: Black Forest|main|Karlsruhe,Baden-Baden,Offenburg,Triberg,Villingen,Donaueschingen,Singen,Konstanz
+line: Rhine Plain|main|Karlsruhe,Offenburg,Freiburg
+line: High Black Forest|local|Freiburg,Titisee,Donaueschingen
+line: Neckar|main|Mannheim,Heidelberg,Heilbronn,Stuttgart
+line: Swabia|main|Stuttgart,Reutlingen,Tübingen
+line: Lake Constance|main|Ulm,Biberach an der Riß,Ravensburg,Friedrichshafen,Lindau
+line: Allgäu|main|Augsburg,Buchloe,Kempten,Immenstadt,Oberstdorf
+line: Fairy Castle|local|Augsburg,Buchloe,Marktoberdorf,Füssen
+line: Alps Gate|main|Munich,Tutzing,Murnau,Garmisch-Partenkirchen
+line: Chiemsee|main|Munich,Rosenheim,Prien am Chiemsee,Traunstein,Berchtesgaden
+line: Bavarian Swabia|fast|Munich,Augsburg,Ulm
+line: Lower Bavaria|main|Munich,Landshut,Plattling,Passau
+line: Bavarian Forest|local|Plattling,Zwiesel,Bayerisch Eisenstein
+line: Altmühl|main|Munich,Ingolstadt,Treuchtlingen,Nuremberg
+line: Franconia|main|Nuremberg,Bamberg,Schweinfurt,Würzburg
+line: Main|main|Frankfurt,Aschaffenburg,Würzburg,Ansbach,Nuremberg
+line: Upper Franconia|local|Bamberg,Bayreuth,Hof
+line: Lahn|local|Koblenz,Limburg an der Lahn,Gießen,Marburg,Kassel
+line: Fulda|main|Frankfurt,Hanau,Fulda,Bad Hersfeld,Kassel
+line: Palatinate|local|Mannheim,Neustadt an der Weinstraße,Kaiserslautern,Saarbrücken
+line: Thuringia|main|Eisenach,Gotha,Erfurt,Weimar,Jena,Gera,Chemnitz
+line: Saale|main|Leipzig,Halle,Naumburg,Weimar,Erfurt
+line: Ore Mountains|main|Leipzig,Zwickau,Chemnitz,Freiberg,Dresden
+line: Saxon Switzerland|local|Dresden,Pirna,Bad Schandau
+line: Lusatia|local|Dresden,Bautzen,Görlitz
+line: Spree Forest|local|Berlin,Lübbenau,Cottbus,Görlitz
+line: Elbe Plain|main|Berlin,Potsdam,Brandenburg an der Havel,Magdeburg,Braunschweig,Hanover
+line: Wittenberg|main|Berlin,Lutherstadt Wittenberg,Bitterfeld,Halle
+line: Harz|local|Magdeburg,Halberstadt,Wernigerode,Goslar,Hildesheim,Hanover
+line: Brocken|mountain|Wernigerode,Schierke
+line: Weser|main|Hanover,Hameln,Paderborn,Soest,Dortmund
+line: Teutoburg|main|Hanover,Minden,Bielefeld,Gütersloh,Hamm,Münster
+line: Heath|main|Hanover,Celle,Uelzen,Lüneburg,Hamburg
+line: Jade|local|Bremen,Oldenburg,Wilhelmshaven
+line: Ems|main|Münster,Rheine,Lingen,Leer,Emden,Norddeich
+line: Wadden Sea|main|Hamburg,Itzehoe,Heide,Husum,Niebüll,Westerland
+line: Elbe Mouth|local|Hamburg,Stade,Cuxhaven,Bremerhaven,Bremen
+line: Mecklenburg|main|Hamburg,Schwerin,Rostock
+line: Hanseatic Coast|main|Lübeck,Wismar,Rostock,Stralsund,Sassnitz
+line: Usedom|local|Stralsund,Greifswald,Wolgast,Świnoujście@PL
+line: Lakes|main|Berlin,Neustrelitz,Waren,Rostock

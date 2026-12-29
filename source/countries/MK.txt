@@ -1,0 +1,15 @@
+intro: The Vardar valley carries the main line. A new line west finally brings trains to Lake Ohrid.
+fact: Trains first reached Skopje in 1873, from Thessaloniki.
+fact: The Skopje station clock still shows 5:17, the time of the 1963 earthquake.
+trip: To the lake|Skopje|Ohrid|Through the western mountains to one of Europe's oldest lakes.
+trip: The south-west|Skopje|Bitola|Through a tight gorge to a town of grand cafés.
+trip: Wine country|Skopje|Gevgelija|Down the Vardar to the Greek border.
+big: Bitola, Tetovo, Veles, Prilep
+name: Gradsko = @41.577,21.943,MK||4
+name: Štip = @41.746,22.194,MK||4
+name: Kočani = @41.916,22.412,MK||4
+line: Vardar|main|Skopje,Veles,Gradsko,Gevgelija
+line: Pelagonia|main|Skopje,Veles,Prilep,Bitola
+line: Polog|local|Skopje,Tetovo,Gostivar,Kičevo,Ohrid
+line: Bregalnica|local|Veles,Štip,Kočani
+line: Kumanovo|local|Skopje,Kumanovo,Kriva Palanka

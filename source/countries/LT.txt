@@ -1,0 +1,15 @@
+intro: Fast trains come up from Poland through Kaunas. Local ones carry on to lakes, castles and the Baltic coast.
+fact: Trains first reached Vilnius in 1860, on the line from St Petersburg to Warsaw.
+fact: Standard-width track from Poland reached Kaunas in 2015.
+trip: The island castle|Vilnius|Trakai|A short ride to a red castle in a lake.
+trip: To the sea|Šiauliai|Palanga|Across the west to the dunes.
+trip: The southern spas|Vilnius|Druskininkai|Pine forest and mineral springs by the Nemunas.
+big: Šiauliai, Panevėžys, Trakai, Palanga, Druskininkai, Marijampolė
+line: Capitals|fast|Vilnius,Trakai,Kaunas
+line: Samogitia|main|Vilnius,Radviliškis,Šiauliai,Telšiai,Plungė,Kretinga,Klaipėda
+line: Coast|local|Klaipėda,Kretinga,Palanga
+line: Aukštaitija|local|Radviliškis,Panevėžys,Utena,Ignalina,Visaginas
+line: Lakes|local|Vilnius,Ignalina,Visaginas,Daugavpils
+line: Dzūkija|local|Vilnius,Varėna,Druskininkai
+line: Nemunas|local|Kaunas,Marijampolė,Alytus,Druskininkai
+line: Middle|main|Kaunas,Kėdainiai,Šiauliai

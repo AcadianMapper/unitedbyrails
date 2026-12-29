@@ -1,0 +1,13 @@
+intro: A fast link between Zurich and Innsbruck stops at Vaduz. One local line serves the villages.
+fact: Only about 9 km of railway crosses Liechtenstein today, and Austria's railway runs it.
+fact: The country is only about 25 km long.
+trip: End to end|Balzers|Schaan|The whole Rhine valley side of the country in minutes.
+trip: Over to Austria|Vaduz|Feldkirch|Across the border before you finish a coffee.
+big: Schaan
+name: Schaan = @47.168,9.510,LI||3
+name: Balzers = @47.066,9.503,LI||4
+name: Nendeln = @47.199,9.543,LI||4
+name: Feldkirch = @47.241,9.604,AT||3
+name: Buchs = @47.168,9.479,CH||4
+line: Rhine Valley|local|Balzers,Vaduz,Schaan,Nendeln,Feldkirch
+line: Rhine Bridge|local|Buchs,Schaan
